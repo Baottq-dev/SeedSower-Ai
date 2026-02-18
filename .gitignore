@@ -1,0 +1,56 @@
+# AI Model files (downloaded at runtime, not version controlled)
+*.gguf
+*.onnx
+*.tflite
+*.bin
+app/assets/models/
+
+# Flutter/Dart (app subfolder)
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/.pub-cache/
+app/.pub/
+app/build/
+app/coverage/
+app/**/doc/api/
+app/.packages
+app/.flutter-plugins
+
+# Android
+app/android/app/debug
+app/android/app/profile
+app/android/app/release
+app/android/.gradle/
+app/android/local.properties
+
+# iOS
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/.last_build_id
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# Environment / Secrets
+.env
+.env.*
+*.key
+credentials.json
+
+# Generated Dart files (rebuild with build_runner)
+*.g.dart
+*.freezed.dart
+
+# Misc
+*.log
+*.pyc
+*.class
