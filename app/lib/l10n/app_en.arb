@@ -1,0 +1,59 @@
+{
+  "@@locale": "en",
+  "appTitle": "SeedSower AI",
+  "homeTitle": "English Farm",
+  "settingsTitle": "Settings",
+  "deviceInfoTitle": "Device Information",
+  "deviceTierLabel": "Device Tier: {tier}",
+  "@deviceTierLabel": {
+    "placeholders": {
+      "tier": { "type": "String" }
+    }
+  },
+  "totalRamLabel": "Total RAM: {ram} GB",
+  "@totalRamLabel": {
+    "placeholders": {
+      "ram": { "type": "String" }
+    }
+  },
+  "availableRamLabel": "Available RAM: {ram} GB",
+  "@availableRamLabel": {
+    "placeholders": {
+      "ram": { "type": "String" }
+    }
+  },
+  "tier1Name": "Standard (6GB)",
+  "tier2Name": "Optimal (8GB)",
+  "tier3Name": "Basic (4GB)",
+  "tierUnsupported": "Unsupported Device",
+  "modelListTitle": "AI Models for this device",
+  "modelName": "Model: {name}",
+  "@modelName": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "modelSize": "Size: {size} MB",
+  "@modelSize": {
+    "placeholders": {
+      "size": { "type": "String" }
+    }
+  },
+  "totalDownloadSize": "Total download: {size} MB",
+  "@totalDownloadSize": {
+    "placeholders": {
+      "size": { "type": "String" }
+    }
+  },
+  "peakRam": "Peak RAM usage: {ram} GB",
+  "@peakRam": {
+    "placeholders": {
+      "ram": { "type": "String" }
+    }
+  },
+  "languageLabel": "Language",
+  "loading": "Loading...",
+  "errorGeneric": "Something went wrong",
+  "retry": "Retry",
+  "deviceWarningUnsupported": "This device does not have enough RAM to run AI models."
+}
