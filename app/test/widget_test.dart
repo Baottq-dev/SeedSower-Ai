@@ -1,30 +1,33 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:seedsower_ai/main.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:seedsower_ai/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App launches without crashing', (tester) async {
+    // Mock platform channel for device info
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('com.seedsower.seedsower_ai/device_info'),
+      (call) async {
+        if (call.method == 'getMemoryInfo') {
+          return {
+            'totalRam': 6 * 1024 * 1024 * 1024,
+            'availableRam': 3 * 1024 * 1024 * 1024,
+            'isLowMemory': false,
+            'threshold': 200 * 1024 * 1024,
+          };
+        }
+        return null;
+      },
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      const ProviderScope(child: SeedSowerApp()),
+    );
+    await tester.pumpAndSettle();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // App should show home screen title
+    expect(find.text('Nông trại Tiếng Anh'), findsWidgets);
   });
 }
