@@ -2,7 +2,6 @@
 *.gguf
 *.onnx
 *.tflite
-*.bin
 app/assets/models/
 
 # Flutter/Dart (app subfolder)
@@ -47,8 +46,9 @@ Thumbs.db
 credentials.json
 
 # Generated Dart files (rebuild with build_runner)
-*.g.dart
-*.freezed.dart
+# Uncomment if team prefers not committing generated files:
+# *.g.dart
+# *.freezed.dart
 
 # Misc
 *.log

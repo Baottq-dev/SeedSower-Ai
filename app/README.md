@@ -1,17 +1,33 @@
-# seedsower_ai
+# SeedSower AI — Flutter App
 
-A new Flutter project.
+Flutter app cho du an SeedSower AI. Xem [README goc](../README.md) de biet tong quan du an.
 
-## Getting Started
+## Commands
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get              # Cai dependencies
+flutter test                 # Chay toan bo tests
+flutter analyze              # Static analysis
+flutter run                  # Chay tren thiet bi
+dart run build_runner build --delete-conflicting-outputs  # Code gen (drift, freezed)
+```
 
-A few resources to get you started if this is your first Flutter project:
+## Cau truc
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+lib/
+  main.dart          # Entry point
+  app.dart           # MaterialApp.router, theme, l10n
+  core/              # Constants, error handling, theme, router, utils
+  features/          # Feature-first: conversation, onboarding, settings, ...
+  l10n/              # Localization (vi/en)
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Thiet bi ho tro
+
+| Tier | RAM | Mo hinh SLM |
+|------|-----|-------------|
+| Tier 2 (optimal) | 8GB+ | Qwen3-4B Q5_K_M |
+| Tier 1 (target) | 6GB | Qwen3-4B Q4_K_M |
+| Tier 3 (fallback) | 4GB | Qwen3-0.6B Q4 |
+| Unsupported | <3GB | — |
