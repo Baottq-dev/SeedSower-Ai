@@ -3,29 +3,81 @@ import 'package:seedsower_ai/core/utils/device_info.dart';
 /// AI model type.
 enum AiModelType { stt, slm, tts }
 
-/// Metadata for a single AI model file.
-class ModelInfo {
-  const ModelInfo({
-    required this.name,
-    required this.type,
+/// A single downloadable file within a model.
+class ModelFileEntry {
+  const ModelFileEntry({
     required this.fileName,
     required this.downloadUrl,
     required this.fileSizeBytes,
     required this.sha256Hash,
-    required this.requiredRamBytes,
-    required this.description,
   });
 
-  final String name;
-  final AiModelType type;
   final String fileName;
   final String downloadUrl;
   final int fileSizeBytes;
   final String sha256Hash;
+
+  double get fileSizeMb => fileSizeBytes / (1024 * 1024);
+}
+
+/// Info for models distributed as a compressed archive (e.g. Kokoro tar.bz2).
+class ArchiveInfo {
+  const ArchiveInfo({
+    required this.downloadUrl,
+    required this.fileSizeBytes,
+    required this.sha256Hash,
+    required this.extractedDirName,
+  });
+
+  /// URL of the archive file.
+  final String downloadUrl;
+
+  /// Size of the compressed archive in bytes.
+  final int fileSizeBytes;
+
+  /// SHA-256 hash of the archive file.
+  final String sha256Hash;
+
+  /// Directory name after extraction (e.g. "kokoro-int8-en-v0_19").
+  final String extractedDirName;
+}
+
+/// Metadata for an AI model (may consist of multiple files).
+class ModelInfo {
+  const ModelInfo({
+    required this.name,
+    required this.type,
+    required this.files,
+    required this.requiredRamBytes,
+    required this.description,
+    this.archive,
+  });
+
+  final String name;
+  final AiModelType type;
+
+  /// Individual files that make up this model on disk.
+  final List<ModelFileEntry> files;
+
   final int requiredRamBytes;
   final String description;
 
-  double get fileSizeMb => fileSizeBytes / (1024 * 1024);
+  /// If non-null, the model is downloaded as an archive and extracted.
+  /// [files] then describes the expected contents for verification.
+  final ArchiveInfo? archive;
+
+  /// Whether this model is downloaded as a compressed archive.
+  bool get isArchive => archive != null;
+
+  /// Total bytes to download (archive size if archived, sum of files otherwise).
+  int get downloadSizeBytes =>
+      archive?.fileSizeBytes ??
+      files.fold(0, (sum, f) => sum + f.fileSizeBytes);
+
+  /// Total bytes on disk after download + extraction.
+  int get diskSizeBytes => files.fold(0, (sum, f) => sum + f.fileSizeBytes);
+
+  double get downloadSizeMb => downloadSizeBytes / (1024 * 1024);
   double get requiredRamGb => requiredRamBytes / (1024 * 1024 * 1024);
 }
 
@@ -39,7 +91,9 @@ sealed class TierManifest {
   ModelInfo get ttsModel;
 
   int get totalDownloadSizeBytes =>
-      sttModel.fileSizeBytes + slmModel.fileSizeBytes + ttsModel.fileSizeBytes;
+      sttModel.downloadSizeBytes +
+      slmModel.downloadSizeBytes +
+      ttsModel.downloadSizeBytes;
 
   int get peakRamBytes;
 
@@ -49,7 +103,11 @@ sealed class TierManifest {
   List<ModelInfo> get allModels => [ttsModel, sttModel, slmModel];
 }
 
-/// Tier 1: 6GB device — Qwen3-4B Q4_K_M + Whisper Small + Kokoro-82M INT8
+// ---------------------------------------------------------------------------
+// Tier 1: 6GB device
+// ---------------------------------------------------------------------------
+
+/// Tier 1: 6GB device — Qwen3-4B Q4_K_M + Whisper Small INT8 + Kokoro INT8
 final class Tier1Manifest extends TierManifest {
   const Tier1Manifest();
 
@@ -58,24 +116,48 @@ final class Tier1Manifest extends TierManifest {
 
   @override
   ModelInfo get sttModel => const ModelInfo(
-        name: 'Whisper Small ONNX',
+        name: 'Whisper Small INT8',
         type: AiModelType.stt,
-        fileName: 'whisper-small.onnx',
-        downloadUrl: '', // TODO: fill in Sprint 2
-        fileSizeBytes: 300 * 1024 * 1024, // ~300MB
-        sha256Hash: '', // TODO: fill in Sprint 2
+        files: [
+          ModelFileEntry(
+            fileName: 'small-encoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-encoder.int8.onnx',
+            fileSizeBytes: 112 * 1024 * 1024, // ~112MB
+            sha256Hash: '', // TODO: compute after first download
+          ),
+          ModelFileEntry(
+            fileName: 'small-decoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-decoder.int8.onnx',
+            fileSizeBytes: 262 * 1024 * 1024, // ~262MB
+            sha256Hash: '', // TODO: compute after first download
+          ),
+          ModelFileEntry(
+            fileName: 'small-tokens.txt',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-tokens.txt',
+            fileSizeBytes: 817 * 1024, // ~817KB
+            sha256Hash: '', // TODO: compute after first download
+          ),
+        ],
         requiredRamBytes: 500 * 1024 * 1024, // ~500MB
-        description: 'OpenAI Whisper Small — English STT',
+        description: 'Whisper Small INT8 — English STT via sherpa_onnx',
       );
 
   @override
   ModelInfo get slmModel => const ModelInfo(
         name: 'Qwen3-4B Q4_K_M',
         type: AiModelType.slm,
-        fileName: 'qwen3-4b-q4_k_m.gguf',
-        downloadUrl: '', // TODO: fill in Sprint 2
-        fileSizeBytes: 2500 * 1024 * 1024, // ~2.5GB
-        sha256Hash: '', // TODO: fill in Sprint 2
+        files: [
+          ModelFileEntry(
+            fileName: 'Qwen3-4B-Q4_K_M.gguf',
+            downloadUrl:
+                'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf',
+            fileSizeBytes: 2500 * 1024 * 1024, // ~2.5GB
+            sha256Hash: '', // TODO: compute after first download
+          ),
+        ],
         requiredRamBytes: 3972844748, // ~3.7GB
         description: 'Qwen3-4B Q4_K_M — Bilingual Vietnamese/English SLM',
       );
@@ -84,19 +166,46 @@ final class Tier1Manifest extends TierManifest {
   ModelInfo get ttsModel => const ModelInfo(
         name: 'Kokoro-82M INT8',
         type: AiModelType.tts,
-        fileName: 'kokoro-v0_19-int8.onnx',
-        downloadUrl: '', // TODO: fill in Sprint 2
-        fileSizeBytes: 80 * 1024 * 1024, // ~80MB
-        sha256Hash: '', // TODO: fill in Sprint 2
+        files: [
+          ModelFileEntry(
+            fileName: 'model.int8.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 88 * 1024 * 1024, // ~88MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'voices.bin',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024 * 1024, // ~6MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'tokens.txt',
+            downloadUrl: '',
+            fileSizeBytes: 1024, // ~1KB
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2',
+          fileSizeBytes: 98 * 1024 * 1024, // ~98MB compressed
+          sha256Hash: '', // TODO: compute after first download
+          extractedDirName: 'kokoro-int8-en-v0_19',
+        ),
         requiredRamBytes: 150 * 1024 * 1024, // ~150MB
-        description: 'Kokoro-82M INT8 — 11 English voices',
+        description: 'Kokoro-82M INT8 — 11 English voices via sherpa_onnx',
       );
 
   @override
-  int get peakRamBytes => 4133852774; // ~3.85GB
+  int get peakRamBytes => 4133852774; // ~3.85GB (SLM + TTS coexist briefly)
 }
 
-/// Tier 2: 8GB+ device — Qwen3-4B Q5_K_M + Whisper Small + Kokoro-82M
+// ---------------------------------------------------------------------------
+// Tier 2: 8GB+ device
+// ---------------------------------------------------------------------------
+
+/// Tier 2: 8GB+ device — Qwen3-4B Q5_K_M + Whisper Small INT8 + Kokoro FP32
 final class Tier2Manifest extends TierManifest {
   const Tier2Manifest();
 
@@ -105,45 +214,96 @@ final class Tier2Manifest extends TierManifest {
 
   @override
   ModelInfo get sttModel => const ModelInfo(
-        name: 'Whisper Small ONNX',
+        name: 'Whisper Small INT8',
         type: AiModelType.stt,
-        fileName: 'whisper-small.onnx',
-        downloadUrl: '',
-        fileSizeBytes: 300 * 1024 * 1024,
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'small-encoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-encoder.int8.onnx',
+            fileSizeBytes: 112 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'small-decoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-decoder.int8.onnx',
+            fileSizeBytes: 262 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'small-tokens.txt',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/small-tokens.txt',
+            fileSizeBytes: 817 * 1024,
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 500 * 1024 * 1024,
-        description: 'OpenAI Whisper Small — English STT',
+        description: 'Whisper Small INT8 — English STT via sherpa_onnx',
       );
 
   @override
   ModelInfo get slmModel => const ModelInfo(
         name: 'Qwen3-4B Q5_K_M',
         type: AiModelType.slm,
-        fileName: 'qwen3-4b-q5_k_m.gguf',
-        downloadUrl: '',
-        fileSizeBytes: 2800 * 1024 * 1024, // ~2.8GB
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'Qwen3-4B-Q5_K_M.gguf',
+            downloadUrl:
+                'https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q5_K_M.gguf',
+            fileSizeBytes: 2800 * 1024 * 1024, // ~2.8GB
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 4187593113, // ~3.9GB
         description: 'Qwen3-4B Q5_K_M — Higher quality bilingual SLM',
       );
 
   @override
   ModelInfo get ttsModel => const ModelInfo(
-        name: 'Kokoro-82M',
+        name: 'Kokoro-82M FP32',
         type: AiModelType.tts,
-        fileName: 'kokoro-v0_19.onnx',
-        downloadUrl: '',
-        fileSizeBytes: 80 * 1024 * 1024,
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'model.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 346 * 1024 * 1024, // ~346MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'voices.bin',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'tokens.txt',
+            downloadUrl: '',
+            fileSizeBytes: 1024,
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2',
+          fileSizeBytes: 304 * 1024 * 1024, // ~304MB compressed
+          sha256Hash: '',
+          extractedDirName: 'kokoro-en-v0_19',
+        ),
         requiredRamBytes: 150 * 1024 * 1024,
-        description: 'Kokoro-82M — 11 English voices',
+        description: 'Kokoro-82M FP32 — Higher quality 11 English voices',
       );
 
   @override
   int get peakRamBytes => 4348824166; // SLM+TTS coexist
 }
 
-/// Tier 3: 4GB fallback — Qwen3-0.6B Q4 + Whisper Tiny + Kokoro-82M INT8
+// ---------------------------------------------------------------------------
+// Tier 3: 4GB fallback
+// ---------------------------------------------------------------------------
+
+/// Tier 3: 4GB fallback — Qwen3-0.6B Q4 + Whisper Tiny INT8 + Kokoro INT8
 final class Tier3Manifest extends TierManifest {
   const Tier3Manifest();
 
@@ -152,24 +312,47 @@ final class Tier3Manifest extends TierManifest {
 
   @override
   ModelInfo get sttModel => const ModelInfo(
-        name: 'Whisper Tiny INT8 ONNX',
+        name: 'Whisper Tiny INT8',
         type: AiModelType.stt,
-        fileName: 'whisper-tiny-int8.onnx',
-        downloadUrl: '',
-        fileSizeBytes: 75 * 1024 * 1024, // ~75MB
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'tiny-encoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-encoder.int8.onnx',
+            fileSizeBytes: 12 * 1024 * 1024, // ~12MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'tiny-decoder.int8.onnx',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-decoder.int8.onnx',
+            fileSizeBytes: 44 * 1024 * 1024, // ~44MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'tiny-tokens.txt',
+            downloadUrl:
+                'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-tokens.txt',
+            fileSizeBytes: 817 * 1024,
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 150 * 1024 * 1024,
-        description: 'OpenAI Whisper Tiny INT8 — Lightweight STT',
+        description: 'Whisper Tiny INT8 — Lightweight STT',
       );
 
   @override
   ModelInfo get slmModel => const ModelInfo(
         name: 'Qwen3-0.6B Q4',
         type: AiModelType.slm,
-        fileName: 'qwen3-0.6b-q4.gguf',
-        downloadUrl: '',
-        fileSizeBytes: 400 * 1024 * 1024, // ~400MB
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'qwen3-0.6b-q4.gguf',
+            downloadUrl: '',
+            fileSizeBytes: 400 * 1024 * 1024, // ~400MB
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 700 * 1024 * 1024, // ~700MB
         description: 'Qwen3-0.6B Q4 — Compact bilingual SLM',
       );
@@ -178,10 +361,33 @@ final class Tier3Manifest extends TierManifest {
   ModelInfo get ttsModel => const ModelInfo(
         name: 'Kokoro-82M INT8',
         type: AiModelType.tts,
-        fileName: 'kokoro-v0_19-int8.onnx',
-        downloadUrl: '',
-        fileSizeBytes: 80 * 1024 * 1024,
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'model.int8.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 88 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'voices.bin',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'tokens.txt',
+            downloadUrl: '',
+            fileSizeBytes: 1024,
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-en-v0_19.tar.bz2',
+          fileSizeBytes: 98 * 1024 * 1024,
+          sha256Hash: '',
+          extractedDirName: 'kokoro-int8-en-v0_19',
+        ),
         requiredRamBytes: 150 * 1024 * 1024,
         description: 'Kokoro-82M INT8 — 11 English voices',
       );

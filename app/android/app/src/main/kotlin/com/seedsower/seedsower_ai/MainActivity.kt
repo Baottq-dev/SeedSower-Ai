@@ -2,6 +2,7 @@ package com.seedsower.seedsower_ai
 
 import android.app.ActivityManager
 import android.content.Context
+import android.os.StatFs
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -27,6 +28,11 @@ class MainActivity : FlutterActivity() {
                                 "threshold" to memInfo.threshold
                             )
                         )
+                    }
+                    "getAvailableStorage" -> {
+                        val path = applicationContext.filesDir.path
+                        val stat = StatFs(path)
+                        result.success(stat.availableBytes)
                     }
                     else -> result.notImplemented()
                 }

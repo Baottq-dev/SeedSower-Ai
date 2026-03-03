@@ -166,7 +166,7 @@ class _ModelInfoTile extends StatelessWidget {
       leading: Icon(icon, color: AppColors.primaryGreen),
       title: Text(l10n.modelName(model.name)),
       subtitle: Text(
-        '${l10n.modelSize(model.fileSizeMb.toStringAsFixed(0))}\n${model.description}',
+        '${l10n.modelSize(model.downloadSizeMb.toStringAsFixed(0))}\n${model.description}',
       ),
       isThreeLine: true,
     );

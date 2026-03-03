@@ -29,4 +29,11 @@ abstract final class AppConstants {
   // -- Download --
   static const int downloadRetries = 3;
   static const double storageBufferMultiplier = 1.1; // need 10% extra space
+  static const Duration downloadConnectTimeout = Duration(seconds: 30);
+  static const Duration downloadReceiveTimeout = Duration(seconds: 30);
+  static const Duration retryBaseDelay = Duration(seconds: 2);
+  static const int hashChunkSizeBytes = 1024 * 1024; // 1MB for SHA-256
+  static const String modelSubdirectory = 'models';
+  static const String partFileExtension = '.part';
+  static const String sideloadDirectory = 'SeedSowerAI/models';
 }
