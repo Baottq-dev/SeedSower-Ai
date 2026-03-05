@@ -85,4 +85,108 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deviceWarningUnsupported =>
       'This device does not have enough RAM to run AI models.';
+
+  @override
+  String get downloadTitle => 'Download AI Models';
+
+  @override
+  String get downloadExplanation =>
+      'The app needs to download AI models for offline use. This requires a stable internet connection.';
+
+  @override
+  String storageRequired(String size) {
+    return 'Required: $size';
+  }
+
+  @override
+  String storageAvailable(String size) {
+    return 'Available: $size';
+  }
+
+  @override
+  String storageInsufficient(String size) {
+    return 'Not enough storage. Need $size more.';
+  }
+
+  @override
+  String get wifiConnected => 'Connected';
+
+  @override
+  String get wifiNotConnected => 'No internet connection';
+
+  @override
+  String get startDownload => 'Start Download';
+
+  @override
+  String get downloading => 'Downloading...';
+
+  @override
+  String get pauseDownload => 'Pause';
+
+  @override
+  String get skipDownload => 'Skip';
+
+  @override
+  String get skipDownloadConfirm =>
+      'Skip model download? The app will only work in text mode without AI voice features.';
+
+  @override
+  String get skipDownloadYes => 'Skip';
+
+  @override
+  String get skipDownloadNo => 'Cancel';
+
+  @override
+  String get modelStatusWaiting => 'Waiting';
+
+  @override
+  String get modelStatusDownloading => 'Downloading';
+
+  @override
+  String get modelStatusVerifying => 'Verifying...';
+
+  @override
+  String get modelStatusExtracting => 'Extracting...';
+
+  @override
+  String get modelStatusComplete => 'Complete';
+
+  @override
+  String get modelStatusFailed => 'Failed';
+
+  @override
+  String downloadSpeed(String speed) {
+    return '$speed';
+  }
+
+  @override
+  String downloadProgress(String downloaded, String total) {
+    return '$downloaded/$total MB';
+  }
+
+  @override
+  String downloadEta(String eta) {
+    return '$eta remaining';
+  }
+
+  @override
+  String get downloadAllComplete => 'All models downloaded successfully!';
+
+  @override
+  String get downloadRetrying => 'Retrying...';
+
+  @override
+  String get downloadCorrupted => 'File corrupted. Re-downloading...';
+
+  @override
+  String get downloadContinue => 'Continue';
+
+  @override
+  String get sttModelLabel => 'Speech Recognition (STT)';
+
+  @override
+  String get slmModelLabel => 'Language Model (SLM)';
+
+  @override
+  String get ttsModelLabel => 'Text to Speech (TTS)';
 }

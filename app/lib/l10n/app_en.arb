@@ -55,5 +55,57 @@
   "loading": "Loading...",
   "errorGeneric": "Something went wrong",
   "retry": "Retry",
-  "deviceWarningUnsupported": "This device does not have enough RAM to run AI models."
+  "deviceWarningUnsupported": "This device does not have enough RAM to run AI models.",
+
+  "downloadTitle": "Download AI Models",
+  "downloadExplanation": "The app needs to download AI models for offline use. This requires a stable internet connection.",
+  "storageRequired": "Required: {size}",
+  "@storageRequired": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "storageAvailable": "Available: {size}",
+  "@storageAvailable": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "storageInsufficient": "Not enough storage. Need {size} more.",
+  "@storageInsufficient": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "wifiConnected": "Connected",
+  "wifiNotConnected": "No internet connection",
+  "startDownload": "Start Download",
+  "downloading": "Downloading...",
+  "pauseDownload": "Pause",
+  "skipDownload": "Skip",
+  "skipDownloadConfirm": "Skip model download? The app will only work in text mode without AI voice features.",
+  "skipDownloadYes": "Skip",
+  "skipDownloadNo": "Cancel",
+  "modelStatusWaiting": "Waiting",
+  "modelStatusDownloading": "Downloading",
+  "modelStatusVerifying": "Verifying...",
+  "modelStatusExtracting": "Extracting...",
+  "modelStatusComplete": "Complete",
+  "modelStatusFailed": "Failed",
+  "downloadSpeed": "{speed}",
+  "@downloadSpeed": {
+    "placeholders": { "speed": { "type": "String" } }
+  },
+  "downloadProgress": "{downloaded}/{total} MB",
+  "@downloadProgress": {
+    "placeholders": {
+      "downloaded": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "downloadEta": "{eta} remaining",
+  "@downloadEta": {
+    "placeholders": { "eta": { "type": "String" } }
+  },
+  "downloadAllComplete": "All models downloaded successfully!",
+  "downloadRetrying": "Retrying...",
+  "downloadCorrupted": "File corrupted. Re-downloading...",
+  "downloadContinue": "Continue",
+  "sttModelLabel": "Speech Recognition (STT)",
+  "slmModelLabel": "Language Model (SLM)",
+  "ttsModelLabel": "Text to Speech (TTS)"
 }

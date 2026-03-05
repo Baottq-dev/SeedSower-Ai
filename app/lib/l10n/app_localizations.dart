@@ -223,6 +223,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This device does not have enough RAM to run AI models.'**
   String get deviceWarningUnsupported;
+
+  /// No description provided for @downloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download AI Models'**
+  String get downloadTitle;
+
+  /// No description provided for @downloadExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The app needs to download AI models for offline use. This requires a stable internet connection.'**
+  String get downloadExplanation;
+
+  /// No description provided for @storageRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required: {size}'**
+  String storageRequired(String size);
+
+  /// No description provided for @storageAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {size}'**
+  String storageAvailable(String size);
+
+  /// No description provided for @storageInsufficient.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage. Need {size} more.'**
+  String storageInsufficient(String size);
+
+  /// No description provided for @wifiConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get wifiConnected;
+
+  /// No description provided for @wifiNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get wifiNotConnected;
+
+  /// No description provided for @startDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Download'**
+  String get startDownload;
+
+  /// No description provided for @downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading...'**
+  String get downloading;
+
+  /// No description provided for @pauseDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseDownload;
+
+  /// No description provided for @skipDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipDownload;
+
+  /// No description provided for @skipDownloadConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip model download? The app will only work in text mode without AI voice features.'**
+  String get skipDownloadConfirm;
+
+  /// No description provided for @skipDownloadYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skipDownloadYes;
+
+  /// No description provided for @skipDownloadNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get skipDownloadNo;
+
+  /// No description provided for @modelStatusWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get modelStatusWaiting;
+
+  /// No description provided for @modelStatusDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get modelStatusDownloading;
+
+  /// No description provided for @modelStatusVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying...'**
+  String get modelStatusVerifying;
+
+  /// No description provided for @modelStatusExtracting.
+  ///
+  /// In en, this message translates to:
+  /// **'Extracting...'**
+  String get modelStatusExtracting;
+
+  /// No description provided for @modelStatusComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get modelStatusComplete;
+
+  /// No description provided for @modelStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get modelStatusFailed;
+
+  /// No description provided for @downloadSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}'**
+  String downloadSpeed(String speed);
+
+  /// No description provided for @downloadProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{downloaded}/{total} MB'**
+  String downloadProgress(String downloaded, String total);
+
+  /// No description provided for @downloadEta.
+  ///
+  /// In en, this message translates to:
+  /// **'{eta} remaining'**
+  String downloadEta(String eta);
+
+  /// No description provided for @downloadAllComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'All models downloaded successfully!'**
+  String get downloadAllComplete;
+
+  /// No description provided for @downloadRetrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Retrying...'**
+  String get downloadRetrying;
+
+  /// No description provided for @downloadCorrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'File corrupted. Re-downloading...'**
+  String get downloadCorrupted;
+
+  /// No description provided for @downloadContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get downloadContinue;
+
+  /// No description provided for @sttModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech Recognition (STT)'**
+  String get sttModelLabel;
+
+  /// No description provided for @slmModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language Model (SLM)'**
+  String get slmModelLabel;
+
+  /// No description provided for @ttsModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to Speech (TTS)'**
+  String get ttsModelLabel;
 }
 
 class _AppLocalizationsDelegate

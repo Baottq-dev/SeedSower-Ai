@@ -85,4 +85,108 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get deviceWarningUnsupported =>
       'Thiết bị này không đủ RAM để chạy mô hình AI.';
+
+  @override
+  String get downloadTitle => 'Tải mô hình AI';
+
+  @override
+  String get downloadExplanation =>
+      'Ứng dụng cần tải mô hình AI để hoạt động ngoại tuyến. Cần kết nối internet ổn định.';
+
+  @override
+  String storageRequired(String size) {
+    return 'Cần: $size';
+  }
+
+  @override
+  String storageAvailable(String size) {
+    return 'Trống: $size';
+  }
+
+  @override
+  String storageInsufficient(String size) {
+    return 'Không đủ bộ nhớ. Cần thêm $size.';
+  }
+
+  @override
+  String get wifiConnected => 'Đã kết nối';
+
+  @override
+  String get wifiNotConnected => 'Không có kết nối internet';
+
+  @override
+  String get startDownload => 'Bắt đầu tải';
+
+  @override
+  String get downloading => 'Đang tải...';
+
+  @override
+  String get pauseDownload => 'Tạm dừng';
+
+  @override
+  String get skipDownload => 'Bỏ qua';
+
+  @override
+  String get skipDownloadConfirm =>
+      'Bỏ qua tải mô hình? Ứng dụng chỉ hoạt động ở chế độ văn bản, không có tính năng giọng nói AI.';
+
+  @override
+  String get skipDownloadYes => 'Bỏ qua';
+
+  @override
+  String get skipDownloadNo => 'Hủy';
+
+  @override
+  String get modelStatusWaiting => 'Chờ tải';
+
+  @override
+  String get modelStatusDownloading => 'Đang tải';
+
+  @override
+  String get modelStatusVerifying => 'Đang xác minh...';
+
+  @override
+  String get modelStatusExtracting => 'Đang giải nén...';
+
+  @override
+  String get modelStatusComplete => 'Hoàn tất';
+
+  @override
+  String get modelStatusFailed => 'Thất bại';
+
+  @override
+  String downloadSpeed(String speed) {
+    return '$speed';
+  }
+
+  @override
+  String downloadProgress(String downloaded, String total) {
+    return '$downloaded/$total MB';
+  }
+
+  @override
+  String downloadEta(String eta) {
+    return 'Còn $eta';
+  }
+
+  @override
+  String get downloadAllComplete => 'Tất cả mô hình đã tải thành công!';
+
+  @override
+  String get downloadRetrying => 'Đang thử lại...';
+
+  @override
+  String get downloadCorrupted => 'Tập tin bị lỗi. Đang tải lại...';
+
+  @override
+  String get downloadContinue => 'Tiếp tục';
+
+  @override
+  String get sttModelLabel => 'Nhận dạng giọng nói (STT)';
+
+  @override
+  String get slmModelLabel => 'Mô hình ngôn ngữ (SLM)';
+
+  @override
+  String get ttsModelLabel => 'Chuyển văn bản thành giọng nói (TTS)';
 }
