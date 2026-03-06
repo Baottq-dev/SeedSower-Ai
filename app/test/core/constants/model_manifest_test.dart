@@ -31,7 +31,7 @@ void main() {
   group('Tier1Manifest', () {
     const manifest = Tier1Manifest();
 
-    test('has exactly 3 models ordered TTS → STT → SLM', () {
+    test('has exactly 3 models ordered TTS -> STT -> SLM', () {
       final models = manifest.allModels;
       expect(models.length, 3);
       expect(models[0].type, AiModelType.tts);
@@ -42,9 +42,9 @@ void main() {
     test('totalDownloadSizeBytes equals sum of all models', () {
       expect(
         manifest.totalDownloadSizeBytes,
-        manifest.sttModel.fileSizeBytes +
-            manifest.slmModel.fileSizeBytes +
-            manifest.ttsModel.fileSizeBytes,
+        manifest.sttModel.downloadSizeBytes +
+            manifest.slmModel.downloadSizeBytes +
+            manifest.ttsModel.downloadSizeBytes,
       );
     });
 
@@ -55,19 +55,51 @@ void main() {
 
     test('SLM uses Qwen3-4B Q4_K_M', () {
       expect(manifest.slmModel.name, contains('Q4_K_M'));
-      expect(manifest.slmModel.fileName, contains('q4_k_m'));
+      expect(manifest.slmModel.files.first.fileName, contains('Q4_K_M'));
     });
 
-    test('all models have non-empty fileName', () {
-      for (final model in manifest.allModels) {
-        expect(model.fileName, isNotEmpty);
-      }
+    test('STT has 3 files (encoder + decoder + tokens)', () {
+      expect(manifest.sttModel.files.length, 3);
+      expect(manifest.sttModel.isArchive, false);
+    });
+
+    test('SLM has 1 file (single GGUF)', () {
+      expect(manifest.slmModel.files.length, 1);
+      expect(manifest.slmModel.isArchive, false);
+    });
+
+    test('TTS is an archive download', () {
+      expect(manifest.ttsModel.isArchive, true);
+      expect(manifest.ttsModel.archive!.extractedDirName, isNotEmpty);
+    });
+
+    test('TTS download size is archive size, not sum of files', () {
+      // Archive is 98MB, but extracted files total ~94MB
+      expect(manifest.ttsModel.downloadSizeBytes,
+          manifest.ttsModel.archive!.fileSizeBytes);
     });
 
     test('all models have non-empty name and description', () {
       for (final model in manifest.allModels) {
         expect(model.name, isNotEmpty);
         expect(model.description, isNotEmpty);
+      }
+    });
+
+    test('all files have non-empty fileName', () {
+      for (final model in manifest.allModels) {
+        for (final file in model.files) {
+          expect(file.fileName, isNotEmpty);
+        }
+      }
+    });
+
+    test('STT and SLM files have download URLs', () {
+      for (final file in manifest.sttModel.files) {
+        expect(file.downloadUrl, isNotEmpty);
+      }
+      for (final file in manifest.slmModel.files) {
+        expect(file.downloadUrl, isNotEmpty);
       }
     });
   });
@@ -79,12 +111,16 @@ void main() {
       expect(manifest.slmModel.name, contains('Q5_K_M'));
     });
 
-    test('SLM file size is larger than Tier1', () {
+    test('SLM download size is larger than Tier1', () {
       const tier1 = Tier1Manifest();
       expect(
-        manifest.slmModel.fileSizeBytes,
-        greaterThan(tier1.slmModel.fileSizeBytes),
+        manifest.slmModel.downloadSizeBytes,
+        greaterThan(tier1.slmModel.downloadSizeBytes),
       );
+    });
+
+    test('TTS uses FP32 Kokoro (higher quality than Tier1 INT8)', () {
+      expect(manifest.ttsModel.name, contains('FP32'));
     });
   });
 
@@ -114,28 +150,63 @@ void main() {
   });
 
   group('ModelInfo', () {
-    test('fileSizeMb computes correctly', () {
+    test('downloadSizeMb computes correctly for single-file model', () {
       const model = ModelInfo(
         name: 'test',
-        type: AiModelType.stt,
-        fileName: 'test.onnx',
-        downloadUrl: '',
-        fileSizeBytes: 300 * 1024 * 1024,
-        sha256Hash: '',
+        type: AiModelType.slm,
+        files: [
+          ModelFileEntry(
+            fileName: 'test.gguf',
+            downloadUrl: '',
+            fileSizeBytes: 300 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 500 * 1024 * 1024,
         description: 'test model',
       );
-      expect(model.fileSizeMb, closeTo(300.0, 0.01));
+      expect(model.downloadSizeMb, closeTo(300.0, 0.01));
+    });
+
+    test('downloadSizeBytes uses archive size when archive is present', () {
+      const model = ModelInfo(
+        name: 'test archive',
+        type: AiModelType.tts,
+        files: [
+          ModelFileEntry(
+            fileName: 'model.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 88 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl: 'https://example.com/archive.tar.bz2',
+          fileSizeBytes: 50 * 1024 * 1024,
+          sha256Hash: 'abc',
+          extractedDirName: 'extracted',
+        ),
+        requiredRamBytes: 150 * 1024 * 1024,
+        description: 'archived model',
+      );
+      // downloadSizeBytes should be the archive size, not file size
+      expect(model.downloadSizeBytes, 50 * 1024 * 1024);
+      expect(model.diskSizeBytes, 88 * 1024 * 1024);
+      expect(model.isArchive, true);
     });
 
     test('requiredRamGb computes correctly', () {
       const model = ModelInfo(
         name: 'test',
         type: AiModelType.slm,
-        fileName: 'test.gguf',
-        downloadUrl: '',
-        fileSizeBytes: 2500 * 1024 * 1024,
-        sha256Hash: '',
+        files: [
+          ModelFileEntry(
+            fileName: 'test.gguf',
+            downloadUrl: '',
+            fileSizeBytes: 2500 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+        ],
         requiredRamBytes: 3 * 1024 * 1024 * 1024,
         description: 'test model',
       );
