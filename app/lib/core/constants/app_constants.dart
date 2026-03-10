@@ -1,3 +1,5 @@
+import 'package:seedsower_ai/core/utils/device_info.dart';
+
 /// App-wide constants: thresholds, timeouts, limits.
 abstract final class AppConstants {
   // -- RAM thresholds (bytes) --
@@ -35,5 +37,46 @@ abstract final class AppConstants {
   static const int hashChunkSizeBytes = 1024 * 1024; // 1MB for SHA-256
   static const String modelSubdirectory = 'models';
   static const String partFileExtension = '.part';
-  static const String sideloadDirectory = 'SeedSowerAI/models';
+
+  // -- SLM defaults --
+  static const double slmDefaultTemperature = 0.7;
+  static const int slmDefaultMaxTokens = 512;
+  static const double slmDefaultTopP = 0.95;
+
+  /// Returns tier-specific SLM configuration.
+  static SlmTierConfig slmConfigForTier(DeviceTier tier) => switch (tier) {
+        DeviceTier.tier2Optimal => const SlmTierConfig(
+            contextSize: 8192,
+            gpuLayers: 0,
+            batchSize: 512,
+          ),
+        DeviceTier.tier1Standard => const SlmTierConfig(
+            contextSize: 4096,
+            gpuLayers: 0,
+            batchSize: 512,
+          ),
+        DeviceTier.tier3Basic => const SlmTierConfig(
+            contextSize: 2048,
+            gpuLayers: 0,
+            batchSize: 256,
+          ),
+        DeviceTier.unsupported => const SlmTierConfig(
+            contextSize: 2048,
+            gpuLayers: 0,
+            batchSize: 256,
+          ),
+      };
+}
+
+/// Per-tier SLM loading parameters.
+class SlmTierConfig {
+  const SlmTierConfig({
+    required this.contextSize,
+    required this.gpuLayers,
+    required this.batchSize,
+  });
+
+  final int contextSize;
+  final int gpuLayers;
+  final int batchSize;
 }

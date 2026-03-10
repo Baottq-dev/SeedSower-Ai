@@ -74,3 +74,13 @@ flutter:
     - assets/animations/
     - assets/missions/a1/
     - assets/missions/a2/
+
+# llamadart native backend configuration
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_backends:
+        platforms:
+          android-arm64:
+            backends: [cpu]
+            cpu_profile: full
