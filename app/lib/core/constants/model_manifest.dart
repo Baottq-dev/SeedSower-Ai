@@ -140,6 +140,13 @@ final class Tier1Manifest extends TierManifest {
             fileSizeBytes: 817 * 1024, // ~817KB
             sha256Hash: '', // TODO: compute after first download
           ),
+          ModelFileEntry(
+            fileName: 'silero_vad.onnx',
+            downloadUrl:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx',
+            fileSizeBytes: 2 * 1024 * 1024, // ~2MB
+            sha256Hash: '',
+          ),
         ],
         requiredRamBytes: 500 * 1024 * 1024, // ~500MB
         description: 'Whisper Small INT8 — English STT via sherpa_onnx',
@@ -238,6 +245,13 @@ final class Tier2Manifest extends TierManifest {
             fileSizeBytes: 817 * 1024,
             sha256Hash: '',
           ),
+          ModelFileEntry(
+            fileName: 'silero_vad.onnx',
+            downloadUrl:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx',
+            fileSizeBytes: 2 * 1024 * 1024,
+            sha256Hash: '',
+          ),
         ],
         requiredRamBytes: 500 * 1024 * 1024,
         description: 'Whisper Small INT8 — English STT via sherpa_onnx',
@@ -334,6 +348,13 @@ final class Tier3Manifest extends TierManifest {
             downloadUrl:
                 'https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny/resolve/main/tiny-tokens.txt',
             fileSizeBytes: 817 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'silero_vad.onnx',
+            downloadUrl:
+                'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx',
+            fileSizeBytes: 2 * 1024 * 1024,
             sha256Hash: '',
           ),
         ],
