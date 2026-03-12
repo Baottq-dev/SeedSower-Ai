@@ -51,5 +51,17 @@
   "downloadContinue": "Tiếp tục",
   "sttModelLabel": "Nhận dạng giọng nói (STT)",
   "slmModelLabel": "Mô hình ngôn ngữ (SLM)",
-  "ttsModelLabel": "Chuyển văn bản thành giọng nói (TTS)"
+  "ttsModelLabel": "Chuyển văn bản thành giọng nói (TTS)",
+
+  "micPermissionTitle": "Quyền truy cập Microphone",
+  "micPermissionMessage": "Ứng dụng cần truy cập microphone để nghe bạn nói tiếng Anh.",
+  "micPermissionDenied": "Không có quyền microphone. Vào Cài đặt → Quyền ứng dụng → Microphone.",
+  "micPermissionGrant": "Cho phép",
+  "recordingListening": "Đang nghe...",
+  "recordingProcessing": "Đang xử lý giọng nói...",
+  "recordingEmpty": "Không nhận được giọng nói. Hãy thử lại.",
+  "sttModelLoading": "Đang tải nhận dạng giọng nói...",
+  "sttModelReady": "Sẵn sàng nghe",
+  "sttError": "Nhận dạng giọng nói thất bại. Thử lại.",
+  "textInputFallback": "Nhập văn bản"
 }

@@ -107,5 +107,17 @@
   "downloadContinue": "Continue",
   "sttModelLabel": "Speech Recognition (STT)",
   "slmModelLabel": "Language Model (SLM)",
-  "ttsModelLabel": "Text to Speech (TTS)"
+  "ttsModelLabel": "Text to Speech (TTS)",
+
+  "micPermissionTitle": "Microphone Access",
+  "micPermissionMessage": "The app needs microphone access to hear you speak English.",
+  "micPermissionDenied": "Microphone permission denied. Go to Settings → App Permissions → Microphone.",
+  "micPermissionGrant": "Allow",
+  "recordingListening": "Listening...",
+  "recordingProcessing": "Processing speech...",
+  "recordingEmpty": "No speech detected. Please try again.",
+  "sttModelLoading": "Loading speech recognition...",
+  "sttModelReady": "Ready to listen",
+  "sttError": "Speech recognition failed. Try again.",
+  "textInputFallback": "Type instead"
 }
