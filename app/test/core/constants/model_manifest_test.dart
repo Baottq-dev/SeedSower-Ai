@@ -58,8 +58,8 @@ void main() {
       expect(manifest.slmModel.files.first.fileName, contains('Q4_K_M'));
     });
 
-    test('STT has 3 files (encoder + decoder + tokens)', () {
-      expect(manifest.sttModel.files.length, 3);
+    test('STT has 4 files (encoder + decoder + tokens + vad)', () {
+      expect(manifest.sttModel.files.length, 4);
       expect(manifest.sttModel.isArchive, false);
     });
 
