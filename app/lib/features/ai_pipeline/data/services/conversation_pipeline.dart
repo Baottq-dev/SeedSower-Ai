@@ -1,0 +1,259 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:seedsower_ai/core/error/failures.dart';
+import 'package:seedsower_ai/core/safety/content_filter.dart';
+import 'package:seedsower_ai/core/safety/prompt_guard.dart';
+import 'package:seedsower_ai/features/ai_pipeline/data/prompt_templates.dart';
+import 'package:seedsower_ai/features/ai_pipeline/data/services/model_manager.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/models/conversation_turn_event.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/slm_repository.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/stt_repository.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/tts_repository.dart';
+
+/// Orchestrates a full conversation turn: STT → SLM → TTS.
+///
+/// Emits [ConversationTurnEvent]s so the UI can show phase-specific
+/// indicators (recording, transcribing, thinking, speaking).
+///
+/// Integrates [ContentFilter] and [PromptGuard] for child safety.
+class ConversationPipeline {
+  ConversationPipeline({
+    required ModelManager modelManager,
+    required SttRepository sttRepository,
+    required SlmRepository slmRepository,
+    required TtsRepository ttsRepository,
+    required ContentFilter contentFilter,
+    required PromptGuard promptGuard,
+    String systemPrompt = PromptTemplates.conversationRoleplay,
+  })  : _modelManager = modelManager,
+        _stt = sttRepository,
+        _slm = slmRepository,
+        _tts = ttsRepository,
+        _contentFilter = contentFilter,
+        _promptGuard = promptGuard,
+        _systemPrompt = systemPrompt;
+
+  final ModelManager _modelManager;
+  final SttRepository _stt;
+  final SlmRepository _slm;
+  final TtsRepository _tts;
+  final ContentFilter _contentFilter;
+  final PromptGuard _promptGuard;
+
+  String _systemPrompt;
+  bool _busy = false;
+  bool _cancelled = false;
+  int _turnCounter = 0;
+
+  final _eventController =
+      StreamController<ConversationTurnEvent>.broadcast();
+
+  /// Broadcast stream of turn events.
+  Stream<ConversationTurnEvent> get turnEvents => _eventController.stream;
+
+  /// Whether a turn is currently in progress.
+  bool get isBusy => _busy;
+
+  // ------------------------------------------------------------------
+  // Recording
+  // ------------------------------------------------------------------
+
+  /// Start recording from the microphone.
+  ///
+  /// No AI model is loaded during recording — only the mic is active.
+  /// Call [stopAndProcess] when the user finishes speaking.
+  Future<void> startRecording() async {
+    if (_busy) return;
+    _cancelled = false;
+    _emit(const TurnRecording());
+    await _stt.recordAndTranscribe(); // starts mic, returns immediately
+  }
+
+  /// Stop recording, then run the full pipeline: STT → SLM → TTS.
+  Future<void> stopAndProcess() async {
+    if (_cancelled) return;
+    _busy = true;
+    try {
+      // 1. Stop mic
+      await _stt.stopRecording();
+      if (_cancelled) return;
+
+      // 2. Transcribe
+      _emit(const TurnTranscribing());
+      await _modelManager.transitionTo(ModelManagerTarget.sttReady);
+      if (_cancelled) return;
+
+      final sttResult = await _stt.transcribeLastRecording();
+      if (_cancelled) return;
+
+      if (sttResult.isEmpty) {
+        _emit(const TurnError(
+          failure: SttFailed(error: 'No speech detected'),
+          phase: 'stt',
+        ));
+        return;
+      }
+
+      _emit(TurnTranscribed(text: sttResult.text));
+
+      // 3. Continue with SLM + TTS
+      await _processText(sttResult.text);
+    } catch (e) {
+      _emitError(e, 'stt');
+    } finally {
+      _busy = false;
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Text input (skip STT)
+  // ------------------------------------------------------------------
+
+  /// Send a text message directly, skipping STT.
+  Future<void> sendText(String text) async {
+    if (_busy) return;
+    _busy = true;
+    _cancelled = false;
+    try {
+      await _processText(text);
+    } finally {
+      _busy = false;
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Control
+  // ------------------------------------------------------------------
+
+  /// Cancel the current turn. The pipeline will stop at the next
+  /// checkpoint and emit no further events for this turn.
+  void cancel() {
+    _cancelled = true;
+  }
+
+  /// Change the system prompt for future turns.
+  void setSystemPrompt(String prompt) {
+    _systemPrompt = prompt;
+  }
+
+  /// Clear the SLM conversation history.
+  void resetConversation() {
+    _slm.resetChat();
+    _turnCounter = 0;
+  }
+
+  /// Release all resources.
+  Future<void> dispose() async {
+    _cancelled = true;
+    await _eventController.close();
+  }
+
+  // ------------------------------------------------------------------
+  // Core pipeline: SLM → TTS
+  // ------------------------------------------------------------------
+
+  Future<void> _processText(String rawText) async {
+    // -- Safety: sanitize input --
+    final sanitized = _contentFilter.sanitizeInput(rawText);
+    if (_cancelled) return;
+
+    // -- Safety: injection detection --
+    if (_promptGuard.isPromptInjection(sanitized)) {
+      _emit(const TurnInjectionBlocked());
+      return;
+    }
+
+    // -- SLM phase --
+    try {
+      await _modelManager.transitionTo(ModelManagerTarget.slmReady);
+    } catch (e) {
+      _emitError(e, 'slm');
+      return;
+    }
+    if (_cancelled) return;
+
+    // Build safe system prompt
+    final safePrompt = _promptGuard.buildSystemPrompt(_systemPrompt);
+
+    // Stream tokens
+    final buffer = StringBuffer();
+    try {
+      await for (final token in _slm.chat(sanitized, systemPrompt: safePrompt)) {
+        if (_cancelled) return;
+        buffer.write(token);
+        _emit(TurnGenerating(tokensSoFar: buffer.toString()));
+      }
+    } catch (e) {
+      _emitError(e, 'slm');
+      return;
+    }
+    if (_cancelled) return;
+
+    // -- Safety: filter output --
+    final fullResponse = buffer.toString();
+    final filterResult = _contentFilter.filterOutput(fullResponse);
+    final responseText =
+        filterResult.wasFiltered && filterResult.text.isEmpty
+            ? 'I can help you practice English! What would you like to learn?'
+            : filterResult.text;
+
+    _emit(TurnGenerated(
+      fullResponse: responseText,
+      wasFiltered: filterResult.wasFiltered,
+    ));
+    if (_cancelled) return;
+
+    // -- TTS phase --
+    try {
+      _emit(const TurnSynthesizing());
+      await _modelManager.transitionTo(ModelManagerTarget.slmTtsReady);
+      if (_cancelled) return;
+
+      final tempDir = await Directory.systemTemp.createTemp('tts_');
+      _turnCounter++;
+      final audioPath = '${tempDir.path}/response_$_turnCounter.wav';
+
+      await _tts.synthesizeToFile(
+        responseText,
+        outputPath: audioPath,
+      );
+
+      _emit(TurnAudioReady(audioPath: audioPath));
+    } catch (e) {
+      _emitError(e, 'tts');
+      return;
+    }
+
+    // Unload TTS, keep SLM for next turn.
+    try {
+      await _modelManager.transitionTo(ModelManagerTarget.slmReady);
+    } catch (_) {
+      // Non-critical: TTS unload failure doesn't block the turn.
+    }
+
+    _emit(const TurnComplete());
+  }
+
+  // ------------------------------------------------------------------
+  // Helpers
+  // ------------------------------------------------------------------
+
+  void _emit(ConversationTurnEvent event) {
+    if (!_eventController.isClosed) {
+      _eventController.add(event);
+    }
+  }
+
+  void _emitError(Object error, String phase) {
+    final failure = error is PipelineFailure
+        ? error
+        : switch (phase) {
+            'stt' => SttFailed(error: error.toString()),
+            'slm' => SlmFailed(error: error.toString()),
+            'tts' => TtsFailed(error: error.toString()),
+            _ => SttFailed(error: error.toString()),
+          };
+    _emit(TurnError(failure: failure, phase: phase));
+  }
+}
