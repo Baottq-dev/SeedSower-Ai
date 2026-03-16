@@ -99,9 +99,7 @@ class SttRepositoryImpl implements SttRepository {
     await _audioRecorderService.stopRecording();
   }
 
-  /// Transcribes the last recorded audio file.
-  ///
-  /// Should be called after [stopRecording]. Uses Isolate for heavy work.
+  @override
   Future<SttResult> transcribeLastRecording() async {
     final wavPath = _tempWavPath;
     if (wavPath == null || !File(wavPath).existsSync()) {

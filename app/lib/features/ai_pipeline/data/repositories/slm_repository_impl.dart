@@ -64,10 +64,10 @@ class SlmRepositoryImpl implements SlmRepository {
   }
 
   @override
-  Stream<String> chat(String userMessage) {
+  Stream<String> chat(String userMessage, {String? systemPrompt}) {
     return _llamaService.chat(
       userMessage,
-      systemPrompt: PromptTemplates.conversationRoleplay,
+      systemPrompt: systemPrompt ?? PromptTemplates.conversationRoleplay,
     );
   }
 

@@ -21,7 +21,10 @@ abstract class SlmRepository {
   Stream<String> generateResponse(String prompt, {String? systemPrompt});
 
   /// Multi-turn chat with history management.
-  Stream<String> chat(String userMessage);
+  ///
+  /// If [systemPrompt] is provided, it overrides the default prompt for
+  /// this and subsequent messages in the session.
+  Stream<String> chat(String userMessage, {String? systemPrompt});
 
   /// Clears conversation history while keeping the model loaded.
   void resetChat();

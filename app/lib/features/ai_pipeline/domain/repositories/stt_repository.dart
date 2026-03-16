@@ -26,6 +26,13 @@ abstract class SttRepository {
   /// Stops an in-progress recording early.
   Future<void> stopRecording();
 
+  /// Transcribes the last recorded audio file.
+  ///
+  /// Should be called after [stopRecording] completes. Uses the WAV file
+  /// captured during the previous [recordAndTranscribe] / [stopRecording]
+  /// cycle. Returns an empty [SttResult] if no recording is available.
+  Future<SttResult> transcribeLastRecording();
+
   /// Releases all resources.
   Future<void> dispose();
 }
