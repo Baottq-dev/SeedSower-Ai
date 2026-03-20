@@ -189,4 +189,85 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ttsModelLabel => 'Chuyển văn bản thành giọng nói (TTS)';
+
+  @override
+  String get micPermissionTitle => 'Quyền truy cập Microphone';
+
+  @override
+  String get micPermissionMessage =>
+      'Ứng dụng cần truy cập microphone để nghe bạn nói tiếng Anh.';
+
+  @override
+  String get micPermissionDenied =>
+      'Không có quyền microphone. Vào Cài đặt → Quyền ứng dụng → Microphone.';
+
+  @override
+  String get micPermissionGrant => 'Cho phép';
+
+  @override
+  String get recordingListening => 'Đang nghe...';
+
+  @override
+  String get recordingProcessing => 'Đang xử lý giọng nói...';
+
+  @override
+  String get recordingEmpty => 'Không nhận được giọng nói. Hãy thử lại.';
+
+  @override
+  String get sttModelLoading => 'Đang tải nhận dạng giọng nói...';
+
+  @override
+  String get sttModelReady => 'Sẵn sàng nghe';
+
+  @override
+  String get sttError => 'Nhận dạng giọng nói thất bại. Thử lại.';
+
+  @override
+  String get textInputFallback => 'Nhập văn bản';
+
+  @override
+  String get chatTitle => 'Trò chuyện Tiếng Anh';
+
+  @override
+  String get chatWelcome => 'Chào bạn! Hãy nói hoặc gõ tiếng Anh nhé.';
+
+  @override
+  String get typeMessage => 'Nhập tin nhắn...';
+
+  @override
+  String get tapAndHoldToRecord => 'Nhấn giữ để ghi âm';
+
+  @override
+  String get aiThinking => 'Đang suy nghĩ...';
+
+  @override
+  String get aiSpeaking => 'Đang phát âm...';
+
+  @override
+  String get modelsLoading => 'Đang tải mô hình AI...';
+
+  @override
+  String get playAudio => 'Phát âm thanh';
+
+  @override
+  String get injectionBlocked =>
+      'Hãy hỏi câu hỏi liên quan đến học tiếng Anh nhé!';
+
+  @override
+  String get contentFiltered => 'Tin nhắn không phù hợp đã bị lọc.';
+
+  @override
+  String get conversationReset => 'Đã xóa lịch sử trò chuyện.';
+
+  @override
+  String get startConversation => 'Bắt đầu trò chuyện';
+
+  @override
+  String get freeChatMode => 'Trò chuyện tự do';
+
+  @override
+  String get grammarMode => 'Sửa ngữ pháp';
+
+  @override
+  String get vocabMode => 'Học từ vựng';
 }

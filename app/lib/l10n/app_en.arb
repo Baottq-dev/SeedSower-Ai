@@ -119,5 +119,21 @@
   "sttModelLoading": "Loading speech recognition...",
   "sttModelReady": "Ready to listen",
   "sttError": "Speech recognition failed. Try again.",
-  "textInputFallback": "Type instead"
+  "textInputFallback": "Type instead",
+
+  "chatTitle": "English Conversation",
+  "chatWelcome": "Hi! Say or type something in English.",
+  "typeMessage": "Type a message...",
+  "tapAndHoldToRecord": "Hold to record",
+  "aiThinking": "Thinking...",
+  "aiSpeaking": "Speaking...",
+  "modelsLoading": "Loading AI models...",
+  "playAudio": "Play audio",
+  "injectionBlocked": "Please ask an English learning question!",
+  "contentFiltered": "Inappropriate content was filtered.",
+  "conversationReset": "Conversation history cleared.",
+  "startConversation": "Start Conversation",
+  "freeChatMode": "Free Chat",
+  "grammarMode": "Grammar Correction",
+  "vocabMode": "Vocabulary"
 }

@@ -189,4 +189,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ttsModelLabel => 'Text to Speech (TTS)';
+
+  @override
+  String get micPermissionTitle => 'Microphone Access';
+
+  @override
+  String get micPermissionMessage =>
+      'The app needs microphone access to hear you speak English.';
+
+  @override
+  String get micPermissionDenied =>
+      'Microphone permission denied. Go to Settings → App Permissions → Microphone.';
+
+  @override
+  String get micPermissionGrant => 'Allow';
+
+  @override
+  String get recordingListening => 'Listening...';
+
+  @override
+  String get recordingProcessing => 'Processing speech...';
+
+  @override
+  String get recordingEmpty => 'No speech detected. Please try again.';
+
+  @override
+  String get sttModelLoading => 'Loading speech recognition...';
+
+  @override
+  String get sttModelReady => 'Ready to listen';
+
+  @override
+  String get sttError => 'Speech recognition failed. Try again.';
+
+  @override
+  String get textInputFallback => 'Type instead';
+
+  @override
+  String get chatTitle => 'English Conversation';
+
+  @override
+  String get chatWelcome => 'Hi! Say or type something in English.';
+
+  @override
+  String get typeMessage => 'Type a message...';
+
+  @override
+  String get tapAndHoldToRecord => 'Hold to record';
+
+  @override
+  String get aiThinking => 'Thinking...';
+
+  @override
+  String get aiSpeaking => 'Speaking...';
+
+  @override
+  String get modelsLoading => 'Loading AI models...';
+
+  @override
+  String get playAudio => 'Play audio';
+
+  @override
+  String get injectionBlocked => 'Please ask an English learning question!';
+
+  @override
+  String get contentFiltered => 'Inappropriate content was filtered.';
+
+  @override
+  String get conversationReset => 'Conversation history cleared.';
+
+  @override
+  String get startConversation => 'Start Conversation';
+
+  @override
+  String get freeChatMode => 'Free Chat';
+
+  @override
+  String get grammarMode => 'Grammar Correction';
+
+  @override
+  String get vocabMode => 'Vocabulary';
 }

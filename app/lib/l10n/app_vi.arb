@@ -63,5 +63,21 @@
   "sttModelLoading": "Đang tải nhận dạng giọng nói...",
   "sttModelReady": "Sẵn sàng nghe",
   "sttError": "Nhận dạng giọng nói thất bại. Thử lại.",
-  "textInputFallback": "Nhập văn bản"
+  "textInputFallback": "Nhập văn bản",
+
+  "chatTitle": "Trò chuyện Tiếng Anh",
+  "chatWelcome": "Chào bạn! Hãy nói hoặc gõ tiếng Anh nhé.",
+  "typeMessage": "Nhập tin nhắn...",
+  "tapAndHoldToRecord": "Nhấn giữ để ghi âm",
+  "aiThinking": "Đang suy nghĩ...",
+  "aiSpeaking": "Đang phát âm...",
+  "modelsLoading": "Đang tải mô hình AI...",
+  "playAudio": "Phát âm thanh",
+  "injectionBlocked": "Hãy hỏi câu hỏi liên quan đến học tiếng Anh nhé!",
+  "contentFiltered": "Tin nhắn không phù hợp đã bị lọc.",
+  "conversationReset": "Đã xóa lịch sử trò chuyện.",
+  "startConversation": "Bắt đầu trò chuyện",
+  "freeChatMode": "Trò chuyện tự do",
+  "grammarMode": "Sửa ngữ pháp",
+  "vocabMode": "Học từ vựng"
 }

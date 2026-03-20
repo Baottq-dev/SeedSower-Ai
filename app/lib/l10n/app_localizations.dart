@@ -403,6 +403,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text to Speech (TTS)'**
   String get ttsModelLabel;
+
+  /// No description provided for @micPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone Access'**
+  String get micPermissionTitle;
+
+  /// No description provided for @micPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The app needs microphone access to hear you speak English.'**
+  String get micPermissionMessage;
+
+  /// No description provided for @micPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission denied. Go to Settings → App Permissions → Microphone.'**
+  String get micPermissionDenied;
+
+  /// No description provided for @micPermissionGrant.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get micPermissionGrant;
+
+  /// No description provided for @recordingListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening...'**
+  String get recordingListening;
+
+  /// No description provided for @recordingProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing speech...'**
+  String get recordingProcessing;
+
+  /// No description provided for @recordingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech detected. Please try again.'**
+  String get recordingEmpty;
+
+  /// No description provided for @sttModelLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading speech recognition...'**
+  String get sttModelLoading;
+
+  /// No description provided for @sttModelReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to listen'**
+  String get sttModelReady;
+
+  /// No description provided for @sttError.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition failed. Try again.'**
+  String get sttError;
+
+  /// No description provided for @textInputFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get textInputFallback;
+
+  /// No description provided for @chatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English Conversation'**
+  String get chatTitle;
+
+  /// No description provided for @chatWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! Say or type something in English.'**
+  String get chatWelcome;
+
+  /// No description provided for @typeMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a message...'**
+  String get typeMessage;
+
+  /// No description provided for @tapAndHoldToRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to record'**
+  String get tapAndHoldToRecord;
+
+  /// No description provided for @aiThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking...'**
+  String get aiThinking;
+
+  /// No description provided for @aiSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking...'**
+  String get aiSpeaking;
+
+  /// No description provided for @modelsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading AI models...'**
+  String get modelsLoading;
+
+  /// No description provided for @playAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Play audio'**
+  String get playAudio;
+
+  /// No description provided for @injectionBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Please ask an English learning question!'**
+  String get injectionBlocked;
+
+  /// No description provided for @contentFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate content was filtered.'**
+  String get contentFiltered;
+
+  /// No description provided for @conversationReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation history cleared.'**
+  String get conversationReset;
+
+  /// No description provided for @startConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Conversation'**
+  String get startConversation;
+
+  /// No description provided for @freeChatMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Chat'**
+  String get freeChatMode;
+
+  /// No description provided for @grammarMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar Correction'**
+  String get grammarMode;
+
+  /// No description provided for @vocabMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get vocabMode;
 }
 
 class _AppLocalizationsDelegate
