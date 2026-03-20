@@ -49,7 +49,7 @@ void main() {
     });
 
     test('peakRamBytes < 4.3GB (6GB device constraint)', () {
-      final maxRam = 4.3 * 1024 * 1024 * 1024;
+      const maxRam = 4.3 * 1024 * 1024 * 1024;
       expect(manifest.peakRamBytes, lessThan(maxRam.toInt()));
     });
 
@@ -132,7 +132,7 @@ void main() {
     });
 
     test('peakRamBytes < 2.5GB (4GB device constraint)', () {
-      final maxRam = 2.5 * 1024 * 1024 * 1024;
+      const maxRam = 2.5 * 1024 * 1024 * 1024;
       expect(manifest.peakRamBytes, lessThan(maxRam.toInt()));
     });
 

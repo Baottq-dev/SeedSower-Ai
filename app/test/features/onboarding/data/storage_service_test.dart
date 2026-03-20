@@ -98,7 +98,7 @@ void main() {
         final tempFile = File('${tempDir.path}/test.bin');
         try {
           // Write known content: "Hello, SeedSower AI!"
-          final content = 'Hello, SeedSower AI!';
+          const content = 'Hello, SeedSower AI!';
           tempFile.writeAsStringSync(content);
 
           // Compute expected hash

@@ -168,7 +168,7 @@ class _ProgressSection extends StatelessWidget {
           progressColor: AppColors.primaryGreen,
           barRadius: const Radius.circular(4),
           padding: EdgeInsets.zero,
-          animation: false,
+          animation: false, // ignore: avoid_redundant_argument_values
         ),
         const SizedBox(height: 8),
         Row(
