@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seedsower_ai/features/conversation/presentation/screens/chat_screen.dart';
 import 'package:seedsower_ai/features/conversation/presentation/screens/home_screen.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/device_info_screen.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/model_download_screen.dart';
@@ -39,6 +40,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.onboarding,
         builder: (context, state) => const ModelDownloadScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.chat,
+        builder: (context, state) => const ChatScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

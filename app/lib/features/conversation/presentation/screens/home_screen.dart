@@ -47,6 +47,12 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 32),
             ElevatedButton.icon(
+              onPressed: () => context.push(AppRoutes.chat),
+              icon: const Icon(Icons.chat),
+              label: Text(l10n.homeTitle),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
               onPressed: () => context.push(AppRoutes.deviceInfo),
               icon: const Icon(Icons.memory),
               label: Text(l10n.deviceInfoTitle),
