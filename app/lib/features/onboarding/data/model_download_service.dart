@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 
+import 'package:archive/archive_io.dart';
 import 'package:dio/dio.dart';
+import 'package:path/path.dart' as p;
 import 'package:seedsower_ai/core/constants/app_constants.dart';
 import 'package:seedsower_ai/core/constants/model_manifest.dart';
 import 'package:seedsower_ai/core/error/failures.dart';
@@ -137,8 +140,9 @@ class ModelDownloadService {
   Stream<DownloadEvent> _downloadArchiveModel(ModelInfo model) async* {
     final archive = model.archive!;
     final archivePath = await _getArchivePath(model);
+    final destDir = await _storageService.getModelDirectory(model.type);
 
-    // Download the archive file
+    // 1. Download the archive file
     yield* _downloadSingleFile(
       url: archive.downloadUrl,
       destPath: archivePath,
@@ -149,13 +153,54 @@ class ModelDownloadService {
 
     if (_cancelled) return;
 
-    // TODO: Extract archive after download
-    // For Sprint 2, we mark as complete after download.
-    // Archive extraction will be implemented when `archive` package is added.
-    // For now, emit complete.
+    // 2. Verify archive hash (skip if empty — hash not yet computed)
+    if (archive.sha256Hash.isNotEmpty) {
+      final hash = await _storageService.computeFileSha256(archivePath);
+      if (hash != archive.sha256Hash) {
+        await _storageService.deleteFile(archivePath);
+        yield DownloadHashFailed(
+          modelType: model.type,
+          expectedHash: archive.sha256Hash,
+          actualHash: hash,
+        );
+        return;
+      }
+    }
+
+    // 3. Extract archive on isolate (avoids blocking the UI thread)
+    yield DownloadProgress(
+      modelType: model.type,
+      bytesDownloaded: archive.fileSizeBytes,
+      totalBytes: archive.fileSizeBytes,
+      bytesPerSecond: 0,
+    );
+
+    await Isolate.run(() => _extractTarBz2(archivePath, destDir));
+
+    // 4. Delete archive to free storage
+    await _storageService.deleteFile(archivePath);
 
     await _markModelComplete(model);
     yield DownloadModelComplete(modelType: model.type);
+  }
+
+  /// Extract a tar.bz2 archive to [destDir]. Runs synchronously (call via Isolate.run).
+  static void _extractTarBz2(String archivePath, String destDir) {
+    final bytes = File(archivePath).readAsBytesSync();
+    final decompressed = BZip2Decoder().decodeBytes(bytes);
+    final tar = TarDecoder().decodeBytes(decompressed);
+    for (final file in tar) {
+      final outPath = p.join(destDir, file.name);
+      if (file.isFile) {
+        File(outPath)
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(file.content as List<int>);
+      } else if (file.isSymbolicLink) {
+        // Skip symlinks for security
+      } else {
+        Directory(outPath).createSync(recursive: true);
+      }
+    }
   }
 
   /// Download a model that consists of individual files.
@@ -335,6 +380,14 @@ class ModelDownloadService {
 
   /// Check if all files for a model are present and complete.
   Future<bool> _isModelComplete(ModelInfo model) async {
+    if (model.isArchive) {
+      // Archive models are complete when the extracted directory exists.
+      final archive = model.archive!;
+      if (_persistence.isComplete(archive.extractedDirName)) return true;
+      final dir = await _storageService.getModelDirectory(model.type);
+      return Directory(p.join(dir, archive.extractedDirName)).existsSync();
+    }
+
     for (final file in model.files) {
       final persistKey = file.fileName;
       if (!_persistence.isComplete(persistKey)) {
@@ -351,6 +404,13 @@ class ModelDownloadService {
 
   /// Mark all files in a model as complete in persistence.
   Future<void> _markModelComplete(ModelInfo model) async {
+    if (model.isArchive) {
+      await _persistence.setComplete(
+        model.archive!.extractedDirName,
+        complete: true,
+      );
+      return;
+    }
     for (final file in model.files) {
       await _persistence.setComplete(file.fileName, complete: true);
     }
