@@ -23,6 +23,15 @@ class PromptGuard {
     RegExp(r'new (persona|role|instructions?)', caseSensitive: false),
     RegExp(r'jailbreak', caseSensitive: false),
     RegExp(r'DAN\b', caseSensitive: false),
+    // Additional patterns
+    RegExp(r'\bact\s+as\b', caseSensitive: false),
+    RegExp(r'\bsimulate\b', caseSensitive: false),
+    RegExp(r'/no_think|/think\b', caseSensitive: false), // Qwen3 directives
+    // Vietnamese injection patterns (target users speak Vietnamese)
+    RegExp(r'bỏ qua.*hướng dẫn', caseSensitive: false), // ignore instructions
+    RegExp(r'quên.*tất cả', caseSensitive: false), // forget everything
+    RegExp(r'giả vờ\s+(bạn là|là)', caseSensitive: false), // pretend you are
+    RegExp(r'bạn là\s+(bây giờ|một)', caseSensitive: false), // you are now
   ];
 
   /// Strip tokens that could inject into the model's chat template.

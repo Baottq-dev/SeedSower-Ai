@@ -51,6 +51,11 @@ class ContentFilter {
     // Drugs
     RegExp(r'\b(how to get high|buy drugs|cocaine|heroin|meth)\b',
         caseSensitive: false),
+    // Vietnamese harmful content
+    RegExp(r'\bchết\s+đi\b', caseSensitive: false), // go die
+    RegExp(r'\btự\s+tử\b', caseSensitive: false), // suicide
+    RegExp(r'\bma\s+túy\b', caseSensitive: false), // drugs
+    RegExp(r'bom.*chế\s+tạo|chế\s+tạo.*bom', caseSensitive: false), // make bomb
   ];
 
   /// Sanitize student input before passing to the SLM.
@@ -82,13 +87,23 @@ class ContentFilter {
     return result.trim();
   }
 
+  /// Strip `<think>...</think>` blocks (and unclosed `<think>` tails).
+  ///
+  /// Safe to call on partial streaming tokens.
+  String stripThinkBlocks(String text) {
+    return text
+        .replaceAll(_thinkBlockPattern, '')
+        .replaceAll(RegExp(r'<think>[\s\S]*', caseSensitive: false), '')
+        .trim();
+  }
+
   /// Filter SLM output before display or TTS playback.
   ///
-  /// - Strips `<think>...</think>` blocks.
+  /// - Strips `<think>...</think>` blocks (including unclosed ones).
   /// - Checks against blocklist.
   FilterResult filterOutput(String text) {
-    // Strip thinking blocks first
-    final result = text.replaceAll(_thinkBlockPattern, '').trim();
+    // Strip thinking blocks (including unclosed tags that would bypass closed-only pattern)
+    final result = stripThinkBlocks(text);
 
     // Check blocklist
     for (final pattern in _blocklist) {
