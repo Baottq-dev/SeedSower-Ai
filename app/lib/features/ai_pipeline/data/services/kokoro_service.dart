@@ -25,7 +25,7 @@ class KokoroService {
 
   void _setState(TtsState s) {
     _state = s;
-    _stateController.add(s);
+    if (!_stateController.isClosed) _stateController.add(s);
   }
 
   /// Load Kokoro model from extracted archive directory.

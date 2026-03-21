@@ -106,6 +106,8 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
 
   /// Start downloading all models.
   Future<void> startDownload() async {
+    await _subscription?.cancel();
+    _subscription = null;
     final manifest = await ref.read(tierManifestProvider.future);
     final storage = ref.read(storageServiceProvider);
     final connectivity = ref.read(connectivityServiceProvider);
