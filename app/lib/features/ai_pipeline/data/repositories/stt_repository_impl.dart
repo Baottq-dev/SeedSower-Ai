@@ -156,6 +156,10 @@ Float32List _readWavSamples(String wavPath) {
       }
       return samples;
     }
+    if (chunkSize == 0) {
+      dataOffset += 8; // guard against infinite loop on malformed WAV
+      continue;
+    }
     dataOffset += 8 + chunkSize;
     if (chunkSize.isOdd) dataOffset++; // pad byte
   }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:seedsower_ai/core/error/failures.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_message.dart';
 
@@ -59,6 +60,22 @@ class ChatViewState {
 
   /// Growing AI response text during streaming (null when not streaming).
   final String? partialAiResponse;
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ChatViewState &&
+        listEquals(other.messages, messages) &&
+        other.phase == phase &&
+        other.partialAiResponse == partialAiResponse;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+        Object.hashAll(messages),
+        phase,
+        partialAiResponse,
+      );
 
   ChatViewState copyWith({
     List<ChatMessage>? messages,
