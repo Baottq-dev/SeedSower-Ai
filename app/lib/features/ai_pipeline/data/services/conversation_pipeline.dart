@@ -45,6 +45,7 @@ class ConversationPipeline {
   bool _busy = false;
   bool _cancelled = false;
   int _turnCounter = 0;
+  final _ttsAudioPaths = <String>[];
 
   final _eventController =
       StreamController<ConversationTurnEvent>.broadcast();
@@ -65,6 +66,7 @@ class ConversationPipeline {
   /// Call [stopAndProcess] when the user finishes speaking.
   Future<void> startRecording() async {
     if (_busy) return;
+    _busy = true;
     _cancelled = false;
     _emit(const TurnRecording());
     await _stt.recordAndTranscribe(); // starts mic, returns immediately
@@ -133,19 +135,24 @@ class ConversationPipeline {
   }
 
   /// Change the system prompt for future turns.
+  ///
+  /// Strips injection tokens before storing.
   void setSystemPrompt(String prompt) {
-    _systemPrompt = prompt;
+    _systemPrompt = _promptGuard.stripInjectionTokens(prompt);
   }
 
-  /// Clear the SLM conversation history.
+  /// Clear the SLM conversation history and delete cached TTS audio files.
   void resetConversation() {
     _slm.resetChat();
     _turnCounter = 0;
+    _cleanupTtsFiles();
   }
 
   /// Release all resources.
   Future<void> dispose() async {
     _cancelled = true;
+    _cleanupTtsFiles();
+    await _modelManager.shutdown();
     await _eventController.close();
   }
 
@@ -154,6 +161,9 @@ class ConversationPipeline {
   // ------------------------------------------------------------------
 
   Future<void> _processText(String rawText) async {
+    // Capture mutable fields before any await to avoid TOCTOU issues.
+    final systemPrompt = _systemPrompt;
+
     // -- Safety: sanitize input --
     final sanitized = _contentFilter.sanitizeInput(rawText);
     if (_cancelled) return;
@@ -174,7 +184,7 @@ class ConversationPipeline {
     if (_cancelled) return;
 
     // Build safe system prompt
-    final safePrompt = _promptGuard.buildSystemPrompt(_systemPrompt);
+    final safePrompt = _promptGuard.buildSystemPrompt(systemPrompt);
 
     // Stream tokens
     final buffer = StringBuffer();
@@ -182,7 +192,9 @@ class ConversationPipeline {
       await for (final token in _slm.chat(sanitized, systemPrompt: safePrompt)) {
         if (_cancelled) return;
         buffer.write(token);
-        _emit(TurnGenerating(tokensSoFar: buffer.toString()));
+        // Strip think blocks from partial output before surfacing to UI.
+        final safePartial = _contentFilter.stripThinkBlocks(buffer.toString());
+        _emit(TurnGenerating(tokensSoFar: safePartial));
       }
     } catch (e) {
       _emitError(e, 'slm');
@@ -213,6 +225,7 @@ class ConversationPipeline {
       final tempDir = await Directory.systemTemp.createTemp('tts_');
       _turnCounter++;
       final audioPath = '${tempDir.path}/response_$_turnCounter.wav';
+      _ttsAudioPaths.add(audioPath);
 
       await _tts.synthesizeToFile(
         responseText,
@@ -238,6 +251,14 @@ class ConversationPipeline {
   // ------------------------------------------------------------------
   // Helpers
   // ------------------------------------------------------------------
+
+  void _cleanupTtsFiles() {
+    for (final path in _ttsAudioPaths) {
+      final f = File(path);
+      if (f.existsSync()) f.deleteSync();
+    }
+    _ttsAudioPaths.clear();
+  }
 
   void _emit(ConversationTurnEvent event) {
     if (!_eventController.isClosed) {

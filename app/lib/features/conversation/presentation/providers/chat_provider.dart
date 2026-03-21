@@ -151,8 +151,9 @@ class ChatNotifier extends Notifier<ChatViewState> {
           }
         }
         state = state.copyWith(messages: messages);
-        // Auto-play the audio.
-        playAudio(audioPath);
+        // Auto-play the audio. unawaited: _handleEvent is a sync stream callback.
+        // playAudio has its own finally block that resets phase to ChatReady.
+        unawaited(playAudio(audioPath));
 
       case TurnComplete():
         state = state.copyWith(phase: const ChatReady());

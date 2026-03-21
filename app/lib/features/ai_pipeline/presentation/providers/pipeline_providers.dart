@@ -54,7 +54,10 @@ final promptGuardProvider = Provider<PromptGuard>((ref) {
 // ---------------------------------------------------------------------------
 
 final sttRepositoryProvider = Provider<SttRepository>((ref) {
-  final tier = ref.watch(deviceMemoryInfoProvider).value?.tier ??
+  // Use ref.read: device tier is detected once at startup and does not change
+  // at runtime. ref.watch would cause the pipeline to rebuild (and dispose
+  // loaded models) if the async provider re-evaluates.
+  final tier = ref.read(deviceMemoryInfoProvider).value?.tier ??
       DeviceTier.tier1Standard;
   return SttRepositoryImpl(
     whisperService: ref.watch(whisperServiceProvider),
@@ -65,7 +68,7 @@ final sttRepositoryProvider = Provider<SttRepository>((ref) {
 });
 
 final slmRepositoryProvider = Provider<SlmRepository>((ref) {
-  final tier = ref.watch(deviceMemoryInfoProvider).value?.tier ??
+  final tier = ref.read(deviceMemoryInfoProvider).value?.tier ??
       DeviceTier.tier1Standard;
   return SlmRepositoryImpl(
     llamaService: ref.watch(llamaServiceProvider),
@@ -75,7 +78,7 @@ final slmRepositoryProvider = Provider<SlmRepository>((ref) {
 });
 
 final ttsRepositoryProvider = Provider<TtsRepository>((ref) {
-  final tier = ref.watch(deviceMemoryInfoProvider).value?.tier ??
+  final tier = ref.read(deviceMemoryInfoProvider).value?.tier ??
       DeviceTier.tier1Standard;
   return TtsRepositoryImpl(
     kokoroService: ref.watch(kokoroServiceProvider),
