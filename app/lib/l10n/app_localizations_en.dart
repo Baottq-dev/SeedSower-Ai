@@ -269,4 +269,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vocabMode => 'Vocabulary';
+
+  @override
+  String get resetTitle => 'Reset';
+
+  @override
+  String get resetConfirmMessage => 'Clear conversation history?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get reset => 'Reset';
 }

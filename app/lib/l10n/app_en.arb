@@ -135,5 +135,9 @@
   "startConversation": "Start Conversation",
   "freeChatMode": "Free Chat",
   "grammarMode": "Grammar Correction",
-  "vocabMode": "Vocabulary"
+  "vocabMode": "Vocabulary",
+  "resetTitle": "Reset",
+  "resetConfirmMessage": "Clear conversation history?",
+  "cancel": "Cancel",
+  "reset": "Reset"
 }

@@ -79,5 +79,9 @@
   "startConversation": "Bắt đầu trò chuyện",
   "freeChatMode": "Trò chuyện tự do",
   "grammarMode": "Sửa ngữ pháp",
-  "vocabMode": "Học từ vựng"
+  "vocabMode": "Học từ vựng",
+  "resetTitle": "Đặt lại",
+  "resetConfirmMessage": "Xóa lịch sử trò chuyện?",
+  "cancel": "Hủy",
+  "reset": "Đặt lại"
 }

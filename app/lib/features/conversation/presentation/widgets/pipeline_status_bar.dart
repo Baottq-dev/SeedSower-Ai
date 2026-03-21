@@ -27,12 +27,12 @@ class PipelineStatusBar extends StatelessWidget {
           AppColors.earthBrown,
         ),
       ChatThinking() => (
-          l10n.sttModelLoading, // repurpose: "Đang suy nghĩ..."
+          l10n.aiThinking,
           Icons.psychology,
           AppColors.primaryGreen,
         ),
       ChatSpeaking() => (
-          l10n.sttModelReady, // repurpose: "Đang phát âm..."
+          l10n.aiSpeaking,
           Icons.volume_up,
           AppColors.primaryGreen,
         ),

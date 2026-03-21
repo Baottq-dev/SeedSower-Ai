@@ -58,22 +58,23 @@ class ChatScreen extends ConsumerWidget {
   }
 
   void _confirmReset(BuildContext context, ChatNotifier notifier) {
+    final l10n = AppLocalizations.of(context);
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Reset'),
-        content: const Text('Clear conversation history?'),
+        title: Text(l10n.resetTitle),
+        content: Text(l10n.resetConfirmMessage),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () {
               notifier.resetConversation();
               Navigator.pop(context);
             },
-            child: const Text('Reset'),
+            child: Text(l10n.reset),
           ),
         ],
       ),

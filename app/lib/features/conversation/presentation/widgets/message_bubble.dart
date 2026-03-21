@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seedsower_ai/core/theme/app_theme.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_message.dart';
+import 'package:seedsower_ai/l10n/app_localizations.dart';
 
 /// Chat bubble for a single [ChatMessage].
 ///
@@ -20,16 +21,9 @@ class MessageBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return switch (message) {
-      StudentMessage() => _StudentBubble(
-          message: message as StudentMessage,
-        ),
-      AiMessage() => _AiBubble(
-          message: message as AiMessage,
-          onPlayAudio: onPlayAudio,
-        ),
-      SystemMessage() => _SystemBubble(
-          message: message as SystemMessage,
-        ),
+      final StudentMessage m => _StudentBubble(message: m),
+      final AiMessage m => _AiBubble(message: m, onPlayAudio: onPlayAudio),
+      final SystemMessage m => _SystemBubble(message: m),
     };
   }
 }
@@ -44,7 +38,7 @@ class _StudentBubble extends StatelessWidget {
       alignment: Alignment.centerRight,
       child: Container(
         constraints:
-            BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+            BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.75),
         margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
         decoration: const BoxDecoration(
@@ -76,7 +70,7 @@ class _AiBubble extends StatelessWidget {
       alignment: Alignment.centerLeft,
       child: Container(
         constraints:
-            BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.75),
+            BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.75),
         margin: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
         decoration: const BoxDecoration(
@@ -141,7 +135,9 @@ class _SystemBubble extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          message.text,
+          message.text == 'injectionBlocked'
+              ? AppLocalizations.of(context).injectionBlocked
+              : message.text,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: Colors.grey.shade600,
                 fontStyle: FontStyle.italic,

@@ -270,4 +270,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get vocabMode => 'Học từ vựng';
+
+  @override
+  String get resetTitle => 'Đặt lại';
+
+  @override
+  String get resetConfirmMessage => 'Xóa lịch sử trò chuyện?';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get reset => 'Đặt lại';
 }
