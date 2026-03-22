@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seedsower_ai/core/constants/model_manifest.dart';
+import 'package:seedsower_ai/core/error/failures.dart';
+import 'package:seedsower_ai/core/router/app_router.dart';
 import 'package:seedsower_ai/core/theme/app_theme.dart';
 import 'package:seedsower_ai/core/utils/device_info_provider.dart';
 import 'package:seedsower_ai/features/onboarding/data/model_download_state.dart';
@@ -129,7 +132,18 @@ class _DownloadBody extends ConsumerWidget {
                       const Icon(Icons.error_outline,
                           color: AppColors.errorRed),
                       const SizedBox(width: 12),
-                      Expanded(child: Text(l10n.errorGeneric)),
+                      Expanded(
+                        child: Text(
+                          switch (state.errorFailure) {
+                            NoConnection() => l10n.noConnectionError,
+                            InsufficientStorage(:final availableBytes, :final requiredBytes) =>
+                              l10n.storageInsufficient(
+                                '${((requiredBytes - availableBytes) / (1024 * 1024)).ceil()} MB',
+                              ),
+                            _ => l10n.errorGeneric,
+                          },
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -200,7 +214,7 @@ class _ActionBar extends ConsumerWidget {
                   child: Text(l10n.downloadContinue),
                 ),
               DownloadPhase.complete => ElevatedButton(
-                  onPressed: () => Navigator.of(context).maybePop(),
+                  onPressed: () => context.go(AppRoutes.home),
                   child: Text(l10n.downloadContinue),
                 ),
               DownloadPhase.error => ElevatedButton(

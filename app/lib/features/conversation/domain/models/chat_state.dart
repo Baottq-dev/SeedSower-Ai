@@ -42,6 +42,16 @@ final class ChatError extends ChatPhase {
   const ChatError({required this.failure, this.phase});
   final PipelineFailure failure;
   final String? phase;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChatError &&
+          other.failure == failure &&
+          other.phase == phase);
+
+  @override
+  int get hashCode => Object.hash(failure, phase);
 }
 
 /// Immutable view state for [ChatScreen].
