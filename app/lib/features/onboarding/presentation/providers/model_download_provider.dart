@@ -114,12 +114,16 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
 
     // 1. Check connectivity
     state = AsyncData(
-      state.requireValue.copyWith(phase: DownloadPhase.checkingConnectivity),
+      state.requireValue
+          .copyWith(phase: DownloadPhase.checkingConnectivity, clearError: true),
     );
     final connected = await connectivity.hasConnection();
     if (!connected) {
       state = AsyncData(
-        state.requireValue.copyWith(phase: DownloadPhase.error),
+        state.requireValue.copyWith(
+          phase: DownloadPhase.error,
+          errorFailure: const NoConnection(),
+        ),
       );
       return;
     }
@@ -129,9 +133,12 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
       state.requireValue.copyWith(phase: DownloadPhase.checkingStorage),
     );
     final storageResult = await storage.checkSufficientStorage(manifest);
-    if (storageResult is Err) {
+    if (storageResult case Err(:final failure)) {
       state = AsyncData(
-        state.requireValue.copyWith(phase: DownloadPhase.error),
+        state.requireValue.copyWith(
+          phase: DownloadPhase.error,
+          errorFailure: failure,
+        ),
       );
       return;
     }

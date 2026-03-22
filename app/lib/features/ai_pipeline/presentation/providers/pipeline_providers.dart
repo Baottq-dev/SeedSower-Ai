@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:seedsower_ai/core/safety/content_filter.dart';
 import 'package:seedsower_ai/core/safety/prompt_guard.dart';
@@ -97,7 +99,9 @@ final modelManagerProvider = Provider<ModelManager>((ref) {
     slmRepository: ref.watch(slmRepositoryProvider),
     ttsRepository: ref.watch(ttsRepositoryProvider),
   );
-  ref.onDispose(manager.dispose);
+  // ref.onDispose requires void Function() — use unawaited() to make the
+  // async intent explicit and prevent Dart from silently discarding the Future.
+  ref.onDispose(() => unawaited(manager.dispose()));
   return manager;
 });
 
@@ -110,6 +114,6 @@ final conversationPipelineProvider = Provider<ConversationPipeline>((ref) {
     contentFilter: ref.watch(contentFilterProvider),
     promptGuard: ref.watch(promptGuardProvider),
   );
-  ref.onDispose(pipeline.dispose);
+  ref.onDispose(() => unawaited(pipeline.dispose()));
   return pipeline;
 });

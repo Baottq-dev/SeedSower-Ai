@@ -155,6 +155,7 @@ class OverallDownloadState {
     required this.sttStatus,
     required this.slmStatus,
     required this.phase,
+    this.errorFailure,
   });
 
   /// Initial state: nothing started.
@@ -162,12 +163,19 @@ class OverallDownloadState {
       : ttsStatus = const ModelNotStarted(),
         sttStatus = const ModelNotStarted(),
         slmStatus = const ModelNotStarted(),
-        phase = DownloadPhase.notStarted;
+        phase = DownloadPhase.notStarted,
+        errorFailure = null;
 
   final ModelDownloadStatus ttsStatus;
   final ModelDownloadStatus sttStatus;
   final ModelDownloadStatus slmStatus;
   final DownloadPhase phase;
+
+  /// The specific failure that caused [DownloadPhase.error], if applicable.
+  ///
+  /// Allows the UI to show actionable messages (e.g. "No Wi-Fi" vs
+  /// "Not enough storage") instead of a generic error.
+  final Failure? errorFailure;
 
   /// True when all three models are downloaded and verified.
   bool get isComplete =>
@@ -176,17 +184,23 @@ class OverallDownloadState {
       slmStatus is ModelComplete;
 
   /// Create a copy with updated fields.
+  ///
+  /// Pass [clearError: true] to reset [errorFailure] to null.
   OverallDownloadState copyWith({
     ModelDownloadStatus? ttsStatus,
     ModelDownloadStatus? sttStatus,
     ModelDownloadStatus? slmStatus,
     DownloadPhase? phase,
+    Failure? errorFailure,
+    bool clearError = false,
   }) {
     return OverallDownloadState(
       ttsStatus: ttsStatus ?? this.ttsStatus,
       sttStatus: sttStatus ?? this.sttStatus,
       slmStatus: slmStatus ?? this.slmStatus,
       phase: phase ?? this.phase,
+      errorFailure:
+          clearError ? null : (errorFailure ?? this.errorFailure),
     );
   }
 

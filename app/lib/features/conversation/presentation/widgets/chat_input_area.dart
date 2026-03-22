@@ -75,22 +75,26 @@ class _ChatInputAreaState extends State<ChatInputArea> {
         child: Row(
           children: [
             // Mic button (hold to record)
-            GestureDetector(
-              onLongPressStart: (_) => _handleMicPress(),
-              onLongPressEnd: (_) => _handleMicRelease(),
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: _isRecording
-                      ? AppColors.errorRed
-                      : AppColors.primaryGreen,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  _isRecording ? Icons.stop : Icons.mic,
-                  color: Colors.white,
-                  size: 22,
+            Semantics(
+              button: true,
+              label: l10n.tapAndHoldToRecord,
+              child: GestureDetector(
+                onLongPressStart: (_) => _handleMicPress(),
+                onLongPressEnd: (_) => _handleMicRelease(),
+                child: Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: _isRecording
+                        ? AppColors.errorRed
+                        : AppColors.primaryGreen,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    _isRecording ? Icons.stop : Icons.mic,
+                    color: Colors.white,
+                    size: 22,
+                  ),
                 ),
               ),
             ),
