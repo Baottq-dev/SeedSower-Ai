@@ -185,12 +185,21 @@ class ModelDownloadService {
   }
 
   /// Extract a tar.bz2 archive to [destDir]. Runs synchronously (call via Isolate.run).
+  ///
+  /// Guards against tar slip (path traversal): any entry whose resolved path
+  /// falls outside [destDir] is silently skipped.
   static void _extractTarBz2(String archivePath, String destDir) {
+    final normalizedDest = p.normalize(p.absolute(destDir));
     final bytes = File(archivePath).readAsBytesSync();
     final decompressed = BZip2Decoder().decodeBytes(bytes);
     final tar = TarDecoder().decodeBytes(decompressed);
     for (final file in tar) {
-      final outPath = p.join(destDir, file.name);
+      final outPath = p.normalize(p.absolute(p.join(destDir, file.name)));
+      // Reject path traversal entries (e.g. ../../etc/passwd)
+      if (!outPath.startsWith('$normalizedDest${Platform.pathSeparator}') &&
+          outPath != normalizedDest) {
+        continue;
+      }
       if (file.isFile) {
         File(outPath)
           ..createSync(recursive: true)
@@ -442,10 +451,13 @@ class _SpeedTracker {
   final _samples = <_SpeedSample>[];
   static const _windowMs = 5000;
 
+  static const _maxSamples = 200;
+
   void addBytes(int bytes) {
     final now = DateTime.now().millisecondsSinceEpoch;
+    if (_samples.length >= _maxSamples) _samples.removeAt(0);
     _samples.add(_SpeedSample(now, bytes));
-    // Remove old samples
+    // Remove old samples outside the rolling window
     _samples.removeWhere((s) => now - s.timestamp > _windowMs);
   }
 
