@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:seedsower_ai/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seedsower_ai/core/router/app_router.dart';
 import 'package:seedsower_ai/core/theme/app_theme.dart';
+import 'package:seedsower_ai/l10n/app_localizations.dart';
 import 'package:seedsower_ai/core/utils/device_info.dart';
 import 'package:seedsower_ai/core/utils/device_info_provider.dart';
 
@@ -73,8 +73,8 @@ class _TierBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final (label, color) = switch (tier) {
       DeviceTier.tier1Standard => ('T1: 6GB', AppColors.primaryGreen),
-      DeviceTier.tier2Optimal => ('T2: 8GB+', Colors.blue),
-      DeviceTier.tier3Basic => ('T3: 4GB', Colors.orange),
+      DeviceTier.tier2Optimal => ('T2: 8GB+', AppColors.tier2Badge),
+      DeviceTier.tier3Basic => ('T3: 4GB', AppColors.tier3Badge),
       DeviceTier.unsupported => ('N/A', AppColors.errorRed),
     };
 

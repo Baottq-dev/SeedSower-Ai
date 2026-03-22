@@ -10,6 +10,8 @@ abstract final class AppColors {
   static const Color successGreen = Color(0xFF4CAF50);
   static const Color aiBubble = Color(0xFFE3F2FD);
   static const Color studentBubble = Color(0xFFE8F5E9);
+  static const Color tier2Badge = Color(0xFF1565C0); // deep blue
+  static const Color tier3Badge = Color(0xFFE65100); // deep orange
 }
 
 /// App theme configuration.

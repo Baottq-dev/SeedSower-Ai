@@ -18,7 +18,6 @@ class ChatScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final viewState = ref.watch(chatProvider);
-    final notifier = ref.read(chatProvider.notifier);
 
     return Scaffold(
       appBar: AppBar(
@@ -26,7 +25,10 @@ class ChatScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: () => _confirmReset(context, notifier),
+            onPressed: () => _confirmReset(
+              context,
+              ref.read(chatProvider.notifier),
+            ),
           ),
         ],
       ),
@@ -40,7 +42,8 @@ class ChatScreen extends ConsumerWidget {
                     messages: viewState.messages,
                     partialResponse: viewState.partialAiResponse,
                     phase: viewState.phase,
-                    onPlayAudio: notifier.playAudio,
+                    onPlayAudio: (path) =>
+                        ref.read(chatProvider.notifier).playAudio(path),
                   ),
           ),
           // Status bar
@@ -48,9 +51,10 @@ class ChatScreen extends ConsumerWidget {
           // Input area
           ChatInputArea(
             phase: viewState.phase,
-            onSendText: notifier.sendText,
-            onMicStart: notifier.startRecording,
-            onMicStop: notifier.stopRecording,
+            onSendText: (text) =>
+                ref.read(chatProvider.notifier).sendText(text),
+            onMicStart: () => ref.read(chatProvider.notifier).startRecording(),
+            onMicStop: () => ref.read(chatProvider.notifier).stopRecording(),
           ),
         ],
       ),
@@ -109,7 +113,7 @@ class _EmptyState extends StatelessWidget {
             Text(
               l10n.textInputFallback,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Colors.grey,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
               textAlign: TextAlign.center,
             ),

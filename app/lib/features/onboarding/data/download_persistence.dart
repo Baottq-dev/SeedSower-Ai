@@ -2,14 +2,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Persists download progress to SharedPreferences for resume-on-restart.
 ///
-/// Keys are scoped by model filename to avoid collisions:
-/// - `dl_{fileName}_bytes` — bytes downloaded so far
-/// - `dl_{fileName}_complete` — whether the model is fully downloaded + verified
-/// - `dl_skipped` — user chose to skip download (text-only mode)
+/// All keys are prefixed with [_prefix] to namespace them away from other
+/// SharedPreferences keys the app may write in future sprints.
 class DownloadPersistence {
   DownloadPersistence({required SharedPreferences prefs}) : _prefs = prefs;
 
   final SharedPreferences _prefs;
+
+  /// Namespace prefix for all download-related keys.
+  static const _prefix = 'seedsower.dl.';
 
   // -- Per-model state --
 
@@ -41,9 +42,7 @@ class DownloadPersistence {
 
   /// Clear all download state (reset everything).
   Future<void> clearAll() async {
-    final keys = _prefs.getKeys().where(
-          (k) => k.startsWith('dl_'),
-        );
+    final keys = _prefs.getKeys().where((k) => k.startsWith(_prefix));
     for (final key in keys) {
       await _prefs.remove(key);
     }
@@ -63,7 +62,8 @@ class DownloadPersistence {
 
   // -- Key helpers --
 
-  static String _bytesKey(String fileName) => 'dl_${fileName}_bytes';
-  static String _completeKey(String fileName) => 'dl_${fileName}_complete';
-  static const String _kSkipped = 'dl_skipped';
+  static String _bytesKey(String fileName) => '$_prefix$fileName.bytes';
+  static String _completeKey(String fileName) =>
+      '$_prefix$fileName.complete';
+  static const String _kSkipped = '${_prefix}skipped';
 }
