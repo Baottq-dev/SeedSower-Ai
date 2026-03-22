@@ -148,8 +148,9 @@ void main() {
 
     final state = readState();
     expect(state.messages, hasLength(1));
-    expect(state.messages.first, isA<SystemMessage>());
-    expect(state.messages.first.text, 'injectionBlocked');
+    final msg = state.messages.first as SystemMessage;
+    expect(msg.kind, SystemMessageKind.injectionBlocked);
+    expect(msg.text, '');
     expect(state.phase, isA<ChatReady>());
   });
 

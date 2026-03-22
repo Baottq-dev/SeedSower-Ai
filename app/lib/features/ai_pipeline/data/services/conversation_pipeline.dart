@@ -43,6 +43,7 @@ class ConversationPipeline {
 
   String _systemPrompt;
   bool _busy = false;
+  bool _isRecording = false;
   bool _cancelled = false;
   int _turnCounter = 0;
   final _ttsAudioPaths = <String>[];
@@ -67,6 +68,7 @@ class ConversationPipeline {
   Future<void> startRecording() async {
     if (_busy) return;
     _busy = true;
+    _isRecording = true;
     _cancelled = false;
     _emit(const TurnRecording());
     await _stt.recordAndTranscribe(); // starts mic, returns immediately
@@ -74,6 +76,8 @@ class ConversationPipeline {
 
   /// Stop recording, then run the full pipeline: STT → SLM → TTS.
   Future<void> stopAndProcess() async {
+    if (!_isRecording) return; // guard against spurious calls
+    _isRecording = false;
     if (_cancelled) return;
     _busy = true;
     try {
@@ -97,10 +101,18 @@ class ConversationPipeline {
         return;
       }
 
-      _emit(TurnTranscribed(text: sttResult.text));
+      // Safety: check for injection in transcribed speech BEFORE surfacing to UI.
+      final transcriptText = sttResult.text.trim();
+      if (transcriptText.isNotEmpty &&
+          _promptGuard.isPromptInjection(transcriptText)) {
+        _emit(const TurnInjectionBlocked());
+        return;
+      }
+
+      _emit(TurnTranscribed(text: transcriptText));
 
       // 3. Continue with SLM + TTS
-      await _processText(sttResult.text);
+      await _processText(transcriptText);
     } catch (e) {
       _emitError(e, 'stt');
     } finally {
@@ -205,10 +217,15 @@ class ConversationPipeline {
     // -- Safety: filter output --
     final fullResponse = buffer.toString();
     final filterResult = _contentFilter.filterOutput(fullResponse);
-    final responseText =
-        filterResult.wasFiltered && filterResult.text.isEmpty
-            ? 'I can help you practice English! What would you like to learn?'
-            : filterResult.text;
+
+    if (filterResult.wasFiltered && filterResult.text.isEmpty) {
+      // Output was fully blocked — UI layer resolves localized fallback string.
+      _emit(const TurnOutputFiltered());
+      _emit(const TurnComplete());
+      return;
+    }
+
+    final responseText = filterResult.text;
 
     _emit(TurnGenerated(
       fullResponse: responseText,

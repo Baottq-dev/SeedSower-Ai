@@ -167,10 +167,20 @@ class ChatNotifier extends Notifier<ChatViewState> {
       case TurnInjectionBlocked():
         _addMessage(SystemMessage(
           id: _nextId(),
-          text: 'injectionBlocked',
+          text: '',
           timestamp: DateTime.now(),
+          kind: SystemMessageKind.injectionBlocked,
         ));
         state = state.copyWith(phase: const ChatReady());
+
+      case TurnOutputFiltered():
+        _addMessage(AiMessage(
+          id: _nextId(),
+          text: '',
+          timestamp: DateTime.now(),
+          isFiltered: true,
+        ));
+        state = state.copyWith(phase: const ChatReady(), clearPartial: true);
     }
   }
 

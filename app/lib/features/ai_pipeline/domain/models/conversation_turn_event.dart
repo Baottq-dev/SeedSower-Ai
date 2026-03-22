@@ -71,3 +71,11 @@ final class TurnError extends ConversationTurnEvent {
 final class TurnInjectionBlocked extends ConversationTurnEvent {
   const TurnInjectionBlocked();
 }
+
+/// SLM output was fully blocked by the content filter.
+///
+/// The UI layer should display a localized fallback message (e.g. l10n.filteredFallback)
+/// rather than empty text.
+final class TurnOutputFiltered extends ConversationTurnEvent {
+  const TurnOutputFiltered();
+}

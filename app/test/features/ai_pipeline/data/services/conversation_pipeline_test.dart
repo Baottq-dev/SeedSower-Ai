@@ -126,11 +126,10 @@ void main() {
       await pipeline.sendText('Tell me something');
       await Future<void>.delayed(Duration.zero);
 
-      final generated = events.whereType<TurnGenerated>().single;
-      expect(generated.wasFiltered, isTrue);
-      // Filtered content replaced with safe fallback.
-      expect(generated.fullResponse,
-          'I can help you practice English! What would you like to learn?');
+      // Fully blocked output emits TurnOutputFiltered, not TurnGenerated.
+      expect(events.whereType<TurnOutputFiltered>(), hasLength(1));
+      expect(events.whereType<TurnGenerated>(), isEmpty);
+      expect(events.whereType<TurnComplete>(), hasLength(1));
     });
   });
 

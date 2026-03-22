@@ -1,3 +1,13 @@
+/// Discriminator for system-level messages so the widget layer can resolve
+/// localized text without relying on raw sentinel strings.
+enum SystemMessageKind {
+  /// The student's input was detected as a prompt injection attempt.
+  injectionBlocked,
+
+  /// Generic informational message.
+  info,
+}
+
 /// A single message in a conversation.
 sealed class ChatMessage {
   const ChatMessage({
@@ -9,6 +19,14 @@ sealed class ChatMessage {
   final String id;
   final String text;
   final DateTime timestamp;
+
+  /// Equality is based on [id] — each message has a unique identifier.
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) || (other is ChatMessage && other.id == id);
+
+  @override
+  int get hashCode => id.hashCode;
 }
 
 /// A message sent by the student.
@@ -32,6 +50,7 @@ final class AiMessage extends ChatMessage {
     required super.timestamp,
     this.audioPath,
     this.isStreaming = false,
+    this.isFiltered = false,
   });
 
   /// Path to the TTS audio file, if synthesis completed.
@@ -39,6 +58,10 @@ final class AiMessage extends ChatMessage {
 
   /// True while the SLM is still generating tokens for this message.
   final bool isStreaming;
+
+  /// True when the content filter fully blocked the SLM output.
+  /// The UI layer should display a localized fallback string instead of [text].
+  final bool isFiltered;
 }
 
 /// A system-level message (e.g., injection blocked, content filtered).
@@ -47,5 +70,8 @@ final class SystemMessage extends ChatMessage {
     required super.id,
     required super.text,
     required super.timestamp,
+    this.kind = SystemMessageKind.info,
   });
+
+  final SystemMessageKind kind;
 }

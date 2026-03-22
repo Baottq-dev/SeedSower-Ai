@@ -583,6 +583,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reset'**
   String get reset;
+
+  /// No description provided for @filteredFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help you practice English! What would you like to learn?'**
+  String get filteredFallback;
+
+  /// No description provided for @pageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageNotFound;
+
+  /// No description provided for @noConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your Wi-Fi and try again.'**
+  String get noConnectionError;
 }
 
 class _AppLocalizationsDelegate

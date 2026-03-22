@@ -139,5 +139,8 @@
   "resetTitle": "Reset",
   "resetConfirmMessage": "Clear conversation history?",
   "cancel": "Cancel",
-  "reset": "Reset"
+  "reset": "Reset",
+  "filteredFallback": "I can help you practice English! What would you like to learn?",
+  "pageNotFound": "Page not found",
+  "noConnectionError": "No internet connection. Please check your Wi-Fi and try again."
 }

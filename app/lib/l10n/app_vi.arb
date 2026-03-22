@@ -83,5 +83,8 @@
   "resetTitle": "Đặt lại",
   "resetConfirmMessage": "Xóa lịch sử trò chuyện?",
   "cancel": "Hủy",
-  "reset": "Đặt lại"
+  "reset": "Đặt lại",
+  "filteredFallback": "Tôi có thể giúp bạn luyện tiếng Anh! Bạn muốn học gì?",
+  "pageNotFound": "Không tìm thấy trang",
+  "noConnectionError": "Không có kết nối internet. Vui lòng kiểm tra Wi-Fi và thử lại."
 }

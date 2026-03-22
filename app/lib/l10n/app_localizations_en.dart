@@ -281,4 +281,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reset => 'Reset';
+
+  @override
+  String get filteredFallback =>
+      'I can help you practice English! What would you like to learn?';
+
+  @override
+  String get pageNotFound => 'Page not found';
+
+  @override
+  String get noConnectionError =>
+      'No internet connection. Please check your Wi-Fi and try again.';
 }

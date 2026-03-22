@@ -282,4 +282,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reset => 'Đặt lại';
+
+  @override
+  String get filteredFallback =>
+      'Tôi có thể giúp bạn luyện tiếng Anh! Bạn muốn học gì?';
+
+  @override
+  String get pageNotFound => 'Không tìm thấy trang';
+
+  @override
+  String get noConnectionError =>
+      'Không có kết nối internet. Vui lòng kiểm tra Wi-Fi và thử lại.';
 }

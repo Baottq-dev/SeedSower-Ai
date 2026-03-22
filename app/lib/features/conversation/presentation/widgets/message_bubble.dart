@@ -66,6 +66,7 @@ class _AiBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
@@ -87,29 +88,38 @@ class _AiBubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              message.text,
+              message.isFiltered ? l10n.filteredFallback : message.text,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             if (message.audioPath != null) ...[
               const SizedBox(height: 6),
-              GestureDetector(
-                onTap: onPlayAudio,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.play_circle_outline,
-                      size: 20,
-                      color: AppColors.primaryGreen,
+              Semantics(
+                button: true,
+                label: l10n.playAudio,
+                child: InkWell(
+                  onTap: onPlayAudio,
+                  borderRadius: BorderRadius.circular(4),
+                  child: Padding(
+                    padding: const EdgeInsets.all(4),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.play_circle_outline,
+                          size: 20,
+                          color: AppColors.primaryGreen,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          l10n.playAudio,
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: AppColors.primaryGreen,
+                                  ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Play',
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.primaryGreen,
-                          ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],
@@ -126,20 +136,22 @@ class _SystemBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final text = message.kind == SystemMessageKind.injectionBlocked
+        ? l10n.injectionBlocked
+        : message.text;
     return Center(
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 24),
         padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
         decoration: BoxDecoration(
-          color: Colors.grey.shade200,
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
-          message.text == 'injectionBlocked'
-              ? AppLocalizations.of(context).injectionBlocked
-              : message.text,
+          text,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: Colors.grey.shade600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontStyle: FontStyle.italic,
               ),
           textAlign: TextAlign.center,
