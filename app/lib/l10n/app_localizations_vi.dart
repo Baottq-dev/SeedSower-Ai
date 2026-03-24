@@ -293,4 +293,126 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get noConnectionError =>
       'Không có kết nối internet. Vui lòng kiểm tra Wi-Fi và thử lại.';
+
+  @override
+  String get missionsTitle => 'Lộ trình học';
+
+  @override
+  String get missionsEmpty => 'Chưa có bài học nào. Hãy quay lại sau!';
+
+  @override
+  String get missionStart => 'Bắt đầu';
+
+  @override
+  String get missionEstimatedTime => 'Thời gian dự kiến';
+
+  @override
+  String get minutes => 'phút';
+
+  @override
+  String get missionNewWords => 'từ mới';
+
+  @override
+  String get missionComplete => 'Hoàn thành!';
+
+  @override
+  String get missionCoins => 'xu';
+
+  @override
+  String get missionTime => 'thời gian';
+
+  @override
+  String get missionScore => 'Điểm';
+
+  @override
+  String get missionContinue => 'Tiếp tục';
+
+  @override
+  String get missionNext => 'Tiếp';
+
+  @override
+  String get missionCheck => 'Kiểm tra';
+
+  @override
+  String get missionCorrect => 'Đúng rồi!';
+
+  @override
+  String get missionIncorrect => 'Chưa đúng — lần sau cố gắng hơn nhé!';
+
+  @override
+  String get missionVocabWarmup => 'Từ vựng';
+
+  @override
+  String get missionTapToFlip => 'Nhấn để xem nghĩa';
+
+  @override
+  String get missionQuiz => 'Kiểm tra';
+
+  @override
+  String get missionWritePractice => 'Luyện viết';
+
+  @override
+  String get missionRoleplay => 'Hội thoại';
+
+  @override
+  String get missionYourRole => 'Vai của bạn';
+
+  @override
+  String get missionAiRole => 'Vai của AI';
+
+  @override
+  String get missionTurns => 'Lượt nói';
+
+  @override
+  String get missionRoleplayComingSoon =>
+      'Hội thoại giọng nói sẽ có trong bản cập nhật tiếp theo. Nhấn Tiếp tục để kết thúc.';
+
+  @override
+  String get farmTitle => 'Nông trại Tiếng Anh';
+
+  @override
+  String get farmCoins => 'Xu';
+
+  @override
+  String get farmStreak => 'ngày liên tiếp';
+
+  @override
+  String farmLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String get farmWords => 'Từ đã học';
+
+  @override
+  String get farmMissions => 'Bài đã hoàn thành';
+
+  @override
+  String get farmMorningHarvest => 'Thu hoạch buổi sáng';
+
+  @override
+  String farmReviewWords(int count) {
+    return 'Ôn $count từ';
+  }
+
+  @override
+  String get farmNoReview => 'Hôm nay không có từ cần ôn!';
+
+  @override
+  String get farmStartLearning => 'Bắt đầu học';
+
+  @override
+  String get farmFreeChat => 'Trò chuyện tự do';
+
+  @override
+  String get navFarm => 'Nông trại';
+
+  @override
+  String get navMissions => 'Bài học';
+
+  @override
+  String get navChat => 'Trò chuyện';
+
+  @override
+  String get navProgress => 'Tiến độ';
 }

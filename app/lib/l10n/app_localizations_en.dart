@@ -292,4 +292,126 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noConnectionError =>
       'No internet connection. Please check your Wi-Fi and try again.';
+
+  @override
+  String get missionsTitle => 'Learning Path';
+
+  @override
+  String get missionsEmpty => 'No missions available yet. Check back soon!';
+
+  @override
+  String get missionStart => 'Start Mission';
+
+  @override
+  String get missionEstimatedTime => 'Estimated time';
+
+  @override
+  String get minutes => 'min';
+
+  @override
+  String get missionNewWords => 'new words';
+
+  @override
+  String get missionComplete => 'Mission Complete!';
+
+  @override
+  String get missionCoins => 'coins';
+
+  @override
+  String get missionTime => 'time';
+
+  @override
+  String get missionScore => 'Score';
+
+  @override
+  String get missionContinue => 'Continue';
+
+  @override
+  String get missionNext => 'Next';
+
+  @override
+  String get missionCheck => 'Check';
+
+  @override
+  String get missionCorrect => 'Correct!';
+
+  @override
+  String get missionIncorrect => 'Not quite — try again next time!';
+
+  @override
+  String get missionVocabWarmup => 'Vocabulary';
+
+  @override
+  String get missionTapToFlip => 'Tap to see meaning';
+
+  @override
+  String get missionQuiz => 'Quiz';
+
+  @override
+  String get missionWritePractice => 'Writing Practice';
+
+  @override
+  String get missionRoleplay => 'Roleplay';
+
+  @override
+  String get missionYourRole => 'Your role';
+
+  @override
+  String get missionAiRole => 'AI role';
+
+  @override
+  String get missionTurns => 'Turns';
+
+  @override
+  String get missionRoleplayComingSoon =>
+      'Voice roleplay will be available in the next update. Tap Continue to finish.';
+
+  @override
+  String get farmTitle => 'English Farm';
+
+  @override
+  String get farmCoins => 'Coins';
+
+  @override
+  String get farmStreak => 'day streak';
+
+  @override
+  String farmLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get farmWords => 'Words learned';
+
+  @override
+  String get farmMissions => 'Missions done';
+
+  @override
+  String get farmMorningHarvest => 'Morning Harvest';
+
+  @override
+  String farmReviewWords(int count) {
+    return 'Review $count words';
+  }
+
+  @override
+  String get farmNoReview => 'No words to review today!';
+
+  @override
+  String get farmStartLearning => 'Start Learning';
+
+  @override
+  String get farmFreeChat => 'Free Chat';
+
+  @override
+  String get navFarm => 'Farm';
+
+  @override
+  String get navMissions => 'Missions';
+
+  @override
+  String get navChat => 'Chat';
+
+  @override
+  String get navProgress => 'Progress';
 }

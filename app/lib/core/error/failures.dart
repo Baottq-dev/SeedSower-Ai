@@ -148,3 +148,30 @@ final class PipelineTimeout extends PipelineFailure {
   final String phase;
   final Duration duration;
 }
+
+// -- Mission failures --
+
+sealed class MissionFailure extends Failure {
+  const MissionFailure({required super.message, super.details});
+}
+
+final class MissionNotFound extends MissionFailure {
+  const MissionNotFound({required this.missionId})
+      : super(message: 'Mission not found');
+
+  final String missionId;
+}
+
+final class MissionContentCorrupted extends MissionFailure {
+  const MissionContentCorrupted({required this.missionId})
+      : super(message: 'Mission content corrupted');
+
+  final String missionId;
+}
+
+final class MissionLocked extends MissionFailure {
+  const MissionLocked({required this.missionId})
+      : super(message: 'Mission is locked');
+
+  final String missionId;
+}

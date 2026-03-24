@@ -601,6 +601,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No internet connection. Please check your Wi-Fi and try again.'**
   String get noConnectionError;
+
+  /// No description provided for @missionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Path'**
+  String get missionsTitle;
+
+  /// No description provided for @missionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No missions available yet. Check back soon!'**
+  String get missionsEmpty;
+
+  /// No description provided for @missionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Mission'**
+  String get missionStart;
+
+  /// No description provided for @missionEstimatedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time'**
+  String get missionEstimatedTime;
+
+  /// No description provided for @minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minutes;
+
+  /// No description provided for @missionNewWords.
+  ///
+  /// In en, this message translates to:
+  /// **'new words'**
+  String get missionNewWords;
+
+  /// No description provided for @missionComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission Complete!'**
+  String get missionComplete;
+
+  /// No description provided for @missionCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'coins'**
+  String get missionCoins;
+
+  /// No description provided for @missionTime.
+  ///
+  /// In en, this message translates to:
+  /// **'time'**
+  String get missionTime;
+
+  /// No description provided for @missionScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get missionScore;
+
+  /// No description provided for @missionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get missionContinue;
+
+  /// No description provided for @missionNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get missionNext;
+
+  /// No description provided for @missionCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get missionCheck;
+
+  /// No description provided for @missionCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get missionCorrect;
+
+  /// No description provided for @missionIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite — try again next time!'**
+  String get missionIncorrect;
+
+  /// No description provided for @missionVocabWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get missionVocabWarmup;
+
+  /// No description provided for @missionTapToFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see meaning'**
+  String get missionTapToFlip;
+
+  /// No description provided for @missionQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get missionQuiz;
+
+  /// No description provided for @missionWritePractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing Practice'**
+  String get missionWritePractice;
+
+  /// No description provided for @missionRoleplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Roleplay'**
+  String get missionRoleplay;
+
+  /// No description provided for @missionYourRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your role'**
+  String get missionYourRole;
+
+  /// No description provided for @missionAiRole.
+  ///
+  /// In en, this message translates to:
+  /// **'AI role'**
+  String get missionAiRole;
+
+  /// No description provided for @missionTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns'**
+  String get missionTurns;
+
+  /// No description provided for @missionRoleplayComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice roleplay will be available in the next update. Tap Continue to finish.'**
+  String get missionRoleplayComingSoon;
+
+  /// No description provided for @farmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English Farm'**
+  String get farmTitle;
+
+  /// No description provided for @farmCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins'**
+  String get farmCoins;
+
+  /// No description provided for @farmStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get farmStreak;
+
+  /// No description provided for @farmLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String farmLevel(int level);
+
+  /// No description provided for @farmWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words learned'**
+  String get farmWords;
+
+  /// No description provided for @farmMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions done'**
+  String get farmMissions;
+
+  /// No description provided for @farmMorningHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Harvest'**
+  String get farmMorningHarvest;
+
+  /// No description provided for @farmReviewWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Review {count} words'**
+  String farmReviewWords(int count);
+
+  /// No description provided for @farmNoReview.
+  ///
+  /// In en, this message translates to:
+  /// **'No words to review today!'**
+  String get farmNoReview;
+
+  /// No description provided for @farmStartLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Learning'**
+  String get farmStartLearning;
+
+  /// No description provided for @farmFreeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Chat'**
+  String get farmFreeChat;
+
+  /// No description provided for @navFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get navFarm;
+
+  /// No description provided for @navMissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions'**
+  String get navMissions;
+
+  /// No description provided for @navChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get navChat;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
 }
 
 class _AppLocalizationsDelegate

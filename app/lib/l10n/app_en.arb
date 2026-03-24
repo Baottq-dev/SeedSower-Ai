@@ -142,5 +142,53 @@
   "reset": "Reset",
   "filteredFallback": "I can help you practice English! What would you like to learn?",
   "pageNotFound": "Page not found",
-  "noConnectionError": "No internet connection. Please check your Wi-Fi and try again."
+  "noConnectionError": "No internet connection. Please check your Wi-Fi and try again.",
+
+  "missionsTitle": "Learning Path",
+  "missionsEmpty": "No missions available yet. Check back soon!",
+  "missionStart": "Start Mission",
+  "missionEstimatedTime": "Estimated time",
+  "minutes": "min",
+  "missionNewWords": "new words",
+  "missionComplete": "Mission Complete!",
+  "missionCoins": "coins",
+  "missionTime": "time",
+  "missionScore": "Score",
+  "missionContinue": "Continue",
+  "missionNext": "Next",
+  "missionCheck": "Check",
+  "missionCorrect": "Correct!",
+  "missionIncorrect": "Not quite — try again next time!",
+  "missionVocabWarmup": "Vocabulary",
+  "missionTapToFlip": "Tap to see meaning",
+  "missionQuiz": "Quiz",
+  "missionWritePractice": "Writing Practice",
+  "missionRoleplay": "Roleplay",
+  "missionYourRole": "Your role",
+  "missionAiRole": "AI role",
+  "missionTurns": "Turns",
+  "missionRoleplayComingSoon": "Voice roleplay will be available in the next update. Tap Continue to finish.",
+
+  "farmTitle": "English Farm",
+  "farmCoins": "Coins",
+  "farmStreak": "day streak",
+  "farmLevel": "Level {level}",
+  "@farmLevel": {
+    "placeholders": { "level": { "type": "int" } }
+  },
+  "farmWords": "Words learned",
+  "farmMissions": "Missions done",
+  "farmMorningHarvest": "Morning Harvest",
+  "farmReviewWords": "Review {count} words",
+  "@farmReviewWords": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "farmNoReview": "No words to review today!",
+  "farmStartLearning": "Start Learning",
+  "farmFreeChat": "Free Chat",
+
+  "navFarm": "Farm",
+  "navMissions": "Missions",
+  "navChat": "Chat",
+  "navProgress": "Progress"
 }
