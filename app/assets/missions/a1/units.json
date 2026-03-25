@@ -1,0 +1,306 @@
+{
+  "units": [
+    {
+      "id": "u1_greetings",
+      "titleKey": "Greetings & Introductions",
+      "descriptionKey": "Chào hỏi khách du lịch đến làng",
+      "cefrLevel": "a1",
+      "missions": [
+        {
+          "id": "m1_hello_visitor",
+          "unitId": "u1_greetings",
+          "titleKey": "Hello, Visitor!",
+          "descriptionKey": "Chào khách du lịch ghé thăm làng quê",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a tourist visiting your village",
+          "studentRole": "a friendly local student",
+          "scenario": "A tourist arrives at your village. Say hello, introduce yourself, and ask their name.",
+          "targetVocabulary": [
+            {
+              "word": "hello",
+              "meaningVi": "xin chào",
+              "exampleEn": "Hello! Welcome to our village.",
+              "exampleVi": "Xin chào! Chào mừng đến làng chúng tôi.",
+              "phonetic": "/həˈloʊ/"
+            },
+            {
+              "word": "welcome",
+              "meaningVi": "chào mừng",
+              "exampleEn": "Welcome to Vietnam!",
+              "exampleVi": "Chào mừng đến Việt Nam!",
+              "phonetic": "/ˈwɛlkəm/"
+            },
+            {
+              "word": "name",
+              "meaningVi": "tên",
+              "exampleEn": "My name is Lan.",
+              "exampleVi": "Tên tôi là Lan.",
+              "phonetic": "/neɪm/"
+            },
+            {
+              "word": "nice",
+              "meaningVi": "vui (gặp bạn)",
+              "exampleEn": "Nice to meet you!",
+              "exampleVi": "Rất vui được gặp bạn!",
+              "phonetic": "/naɪs/"
+            },
+            {
+              "word": "village",
+              "meaningVi": "làng quê",
+              "exampleEn": "This is my village.",
+              "exampleVi": "Đây là làng tôi.",
+              "phonetic": "/ˈvɪlɪdʒ/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a1_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "hello",
+                  "meaningVi": "xin chào",
+                  "exampleEn": "Hello! Welcome to our village.",
+                  "phonetic": "/həˈloʊ/"
+                },
+                {
+                  "word": "welcome",
+                  "meaningVi": "chào mừng",
+                  "exampleEn": "Welcome to Vietnam!",
+                  "phonetic": "/ˈwɛlkəm/"
+                },
+                {
+                  "word": "name",
+                  "meaningVi": "tên",
+                  "exampleEn": "My name is Lan.",
+                  "phonetic": "/neɪm/"
+                },
+                {
+                  "word": "nice",
+                  "meaningVi": "vui (gặp bạn)",
+                  "exampleEn": "Nice to meet you!",
+                  "phonetic": "/naɪs/"
+                },
+                {
+                  "word": "village",
+                  "meaningVi": "làng quê",
+                  "exampleEn": "This is my village.",
+                  "phonetic": "/ˈvɪlɪdʒ/"
+                }
+              ]
+            },
+            {
+              "id": "a1_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe đoạn hội thoại và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Hello! My name is Tom. I'm from Australia. I'm visiting your beautiful village today. Nice to meet you!",
+              "questions": [
+                {
+                  "id": "q1",
+                  "questionType": "multipleChoice",
+                  "promptText": "What is the visitor's name?",
+                  "options": ["Lan", "Tom", "John", "Nam"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "q2",
+                  "questionType": "multipleChoice",
+                  "promptText": "Where is Tom from?",
+                  "options": ["England", "America", "Australia", "Canada"],
+                  "correctIndex": 2
+                }
+              ]
+            },
+            {
+              "id": "a1_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Nói chuyện với du khách Tom bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "Tom, a friendly Australian tourist visiting the student's village",
+              "studentRole": "a local student greeting the tourist",
+              "scenario": "Tom just arrived at your village. Greet him, tell him your name, and welcome him to your village.",
+              "targetVocabulary": ["hello", "welcome", "name", "nice", "village"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a1_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết câu chào hỏi",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w1",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "My ___ is Lan.",
+                  "answer": "name",
+                  "hintVi": "tên"
+                },
+                {
+                  "id": "w2",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch câu sau sang tiếng Anh:",
+                  "sourceVi": "Rất vui được gặp bạn!",
+                  "acceptedAnswers": ["Nice to meet you!", "Nice to meet you"]
+                },
+                {
+                  "id": "w3",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp các từ thành câu đúng:",
+                  "words": ["to", "Welcome", "village", "my"],
+                  "correctSentence": "Welcome to my village"
+                }
+              ]
+            },
+            {
+              "id": "a1_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức vừa học",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq1",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Xin chào\" in English is:",
+                  "options": ["Goodbye", "Hello", "Thank you", "Sorry"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq2",
+                  "questionType": "typeAnswer",
+                  "promptText": "Complete: Nice to ___ you!",
+                  "acceptedAnswers": ["meet"],
+                  "hintVi": "gặp"
+                },
+                {
+                  "id": "rq3",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Làng quê\" in English is:",
+                  "options": ["city", "town", "village", "house"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m2_about_me",
+          "unitId": "u1_greetings",
+          "titleKey": "All About Me",
+          "descriptionKey": "Giới thiệu bản thân với bạn mới",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a new foreign student at your school",
+          "studentRole": "a Vietnamese student",
+          "scenario": "A new exchange student arrives at your school. Introduce yourself — your name, age, and where you live.",
+          "targetVocabulary": [
+            {
+              "word": "student",
+              "meaningVi": "học sinh",
+              "exampleEn": "I am a student.",
+              "phonetic": "/ˈstuːdənt/"
+            },
+            {
+              "word": "years old",
+              "meaningVi": "tuổi",
+              "exampleEn": "I am twelve years old.",
+              "phonetic": "/jɪrz oʊld/"
+            },
+            {
+              "word": "live",
+              "meaningVi": "sống",
+              "exampleEn": "I live in a small village.",
+              "phonetic": "/lɪv/"
+            },
+            {
+              "word": "school",
+              "meaningVi": "trường học",
+              "exampleEn": "My school is near the river.",
+              "phonetic": "/skuːl/"
+            },
+            {
+              "word": "friend",
+              "meaningVi": "bạn bè",
+              "exampleEn": "Let's be friends!",
+              "phonetic": "/frɛnd/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a2_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "student",
+                  "meaningVi": "học sinh",
+                  "exampleEn": "I am a student.",
+                  "phonetic": "/ˈstuːdənt/"
+                },
+                {
+                  "word": "years old",
+                  "meaningVi": "tuổi",
+                  "exampleEn": "I am twelve years old.",
+                  "phonetic": "/jɪrz oʊld/"
+                },
+                {
+                  "word": "live",
+                  "meaningVi": "sống",
+                  "exampleEn": "I live in a small village.",
+                  "phonetic": "/lɪv/"
+                },
+                {
+                  "word": "school",
+                  "meaningVi": "trường học",
+                  "exampleEn": "My school is near the river.",
+                  "phonetic": "/skuːl/"
+                },
+                {
+                  "word": "friend",
+                  "meaningVi": "bạn bè",
+                  "exampleEn": "Let's be friends!",
+                  "phonetic": "/frɛnd/"
+                }
+              ]
+            },
+            {
+              "id": "a2_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq4",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Học sinh\" in English is:",
+                  "options": ["teacher", "student", "doctor", "farmer"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq5",
+                  "questionType": "typeAnswer",
+                  "promptText": "I ___ in a small village. (sống)",
+                  "acceptedAnswers": ["live"],
+                  "hintVi": "sống"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

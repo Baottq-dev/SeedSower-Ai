@@ -63,6 +63,7 @@ void main() {
           NetworkFailure() => 'network',
           StorageFailure() => 'storage',
           PipelineFailure() => 'pipeline',
+          MissionFailure() => 'mission',
         };
         expect(result, isNotEmpty);
       }

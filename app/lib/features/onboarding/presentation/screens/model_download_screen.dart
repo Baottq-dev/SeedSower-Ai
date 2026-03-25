@@ -58,6 +58,14 @@ class _DownloadBody extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
 
+    // Auto-navigate when already complete or skipped (e.g. on relaunch).
+    if (state.phase == DownloadPhase.complete ||
+        state.phase == DownloadPhase.skipped) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) context.go(AppRoutes.home);
+      });
+    }
+
     return Column(
       children: [
         Expanded(

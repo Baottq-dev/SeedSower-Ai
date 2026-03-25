@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:io';
 
 import 'package:seedsower_ai/core/error/failures.dart';
@@ -87,10 +88,14 @@ class ConversationPipeline {
 
       // 2. Transcribe
       _emit(const TurnTranscribing());
+      final sttWatch = Stopwatch()..start();
       await _modelManager.transitionTo(ModelManagerTarget.sttReady);
       if (_cancelled) return;
 
       final sttResult = await _stt.transcribeLastRecording();
+      sttWatch.stop();
+      dev.log('[Benchmark] STT latency: ${sttWatch.elapsedMilliseconds}ms',
+          name: 'seedsower.benchmark');
       if (_cancelled) return;
 
       if (sttResult.isEmpty) {
@@ -200,9 +205,18 @@ class ConversationPipeline {
 
     // Stream tokens
     final buffer = StringBuffer();
+    final slmWatch = Stopwatch()..start();
+    int firstTokenMs = -1;
+    int tokenCount = 0;
     try {
       await for (final token in _slm.chat(sanitized, systemPrompt: safePrompt)) {
         if (_cancelled) return;
+        if (firstTokenMs < 0) {
+          firstTokenMs = slmWatch.elapsedMilliseconds;
+          dev.log('[Benchmark] SLM first token: ${firstTokenMs}ms',
+              name: 'seedsower.benchmark');
+        }
+        tokenCount++;
         buffer.write(token);
         // Strip think blocks from partial output before surfacing to UI.
         final safePartial = _contentFilter.stripThinkBlocks(buffer.toString());
@@ -212,6 +226,15 @@ class ConversationPipeline {
       _emitError(e, 'slm');
       return;
     }
+    slmWatch.stop();
+    final slmTotalMs = slmWatch.elapsedMilliseconds;
+    final tokensPerSec = slmTotalMs > 0
+        ? (tokenCount * 1000 / slmTotalMs).toStringAsFixed(1)
+        : '?';
+    dev.log(
+        '[Benchmark] SLM total: ${slmTotalMs}ms | '
+        'tokens: $tokenCount | speed: $tokensPerSec tok/s',
+        name: 'seedsower.benchmark');
     if (_cancelled) return;
 
     // -- Safety: filter output --
@@ -236,6 +259,7 @@ class ConversationPipeline {
     // -- TTS phase --
     try {
       _emit(const TurnSynthesizing());
+      final ttsWatch = Stopwatch()..start();
       await _modelManager.transitionTo(ModelManagerTarget.slmTtsReady);
       if (_cancelled) return;
 
@@ -248,6 +272,10 @@ class ConversationPipeline {
         responseText,
         outputPath: audioPath,
       );
+
+      ttsWatch.stop();
+      dev.log('[Benchmark] TTS latency: ${ttsWatch.elapsedMilliseconds}ms',
+          name: 'seedsower.benchmark');
 
       _emit(TurnAudioReady(audioPath: audioPath));
     } catch (e) {

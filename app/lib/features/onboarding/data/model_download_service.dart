@@ -312,6 +312,9 @@ class ModelDownloadService {
 
         final responseBody = response.data!;
 
+        // Ensure parent directory exists before writing
+        await partFile.parent.create(recursive: true);
+
         // Open file for append
         final sink = partFile.openWrite(
           mode: startByte > 0 ? FileMode.append : FileMode.write,

@@ -27,7 +27,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // App should show home screen title
-    expect(find.text('Nông trại Tiếng Anh'), findsWidgets);
+    // App should show onboarding download screen (initial route)
+    expect(find.text('Tải mô hình AI'), findsOneWidget);
   });
 }
