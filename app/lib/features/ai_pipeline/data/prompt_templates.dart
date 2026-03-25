@@ -63,4 +63,24 @@ Rules:
 - Keep responses under 3 sentences
 - Naturally use the target vocabulary''';
   }
+
+  /// Scan to Learn: explain vocabulary from scanned text.
+  ///
+  /// [scannedText] is sanitized before insertion.
+  static String scanVocabulary({required String scannedText}) {
+    final guard = PromptGuard();
+    final safeText = guard.stripInjectionTokens(scannedText);
+    return '''
+You are an English vocabulary teacher for Vietnamese students aged 12-15.
+/no_think
+The student has scanned real-world English text. Identify the 3-5 most useful
+vocabulary words from this text for a beginner (A1-A2 level).
+
+Scanned text: "$safeText"
+
+For each word, respond EXACTLY in this format (one word per line):
+WORD: [word] | MEANING: [simple definition] | NGHĨA: [Vietnamese] | EXAMPLE: [short sentence]
+
+Only include common, useful words. Skip proper nouns, brand names, and numbers.''';
+  }
 }

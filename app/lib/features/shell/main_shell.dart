@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:seedsower_ai/features/conversation/presentation/screens/chat_screen.dart';
 import 'package:seedsower_ai/features/farm/presentation/screens/farm_screen.dart';
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_list_screen.dart';
+import 'package:seedsower_ai/features/scan/presentation/screens/scan_screen.dart';
 import 'package:seedsower_ai/l10n/app_localizations.dart';
 
 /// Shell screen with a bottom navigation bar for the 3 main tabs.
@@ -21,6 +22,7 @@ class _MainShellState extends State<MainShell> {
     FarmScreen(),
     MissionListScreen(),
     ChatScreen(),
+    ScanScreen(),
   ];
 
   @override
@@ -52,6 +54,11 @@ class _MainShellState extends State<MainShell> {
             icon: const Icon(Icons.chat_outlined),
             selectedIcon: const Icon(Icons.chat),
             label: l10n.navChat,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.document_scanner_outlined),
+            selectedIcon: const Icon(Icons.document_scanner),
+            label: l10n.navScan,
           ),
         ],
       ),
