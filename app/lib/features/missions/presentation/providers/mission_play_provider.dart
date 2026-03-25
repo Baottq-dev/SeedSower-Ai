@@ -5,6 +5,8 @@ import 'package:seedsower_ai/features/missions/data/repositories/mission_reposit
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission_play_state.dart';
 import 'package:seedsower_ai/features/missions/presentation/providers/mission_providers.dart';
+import 'package:seedsower_ai/features/vocabulary/data/vocabulary_service.dart';
+import 'package:seedsower_ai/features/vocabulary/presentation/providers/vocabulary_providers.dart';
 
 /// Manages the state machine for playing through a mission.
 class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
@@ -12,6 +14,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
   MissionPlayPhase build() => const MissionLoading();
 
   MissionRepository get _repo => ref.read(missionRepositoryProvider);
+  VocabularyService get _vocabService => ref.read(vocabularyServiceProvider);
 
   DateTime? _startTime;
   final List<double> _activityScores = [];
@@ -103,6 +106,17 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
       coinsEarned: coins,
       bestScore: avgScore,
     );
+
+    // Persist new vocabulary for SM-2 review.
+    for (final vocab in mission.targetVocabulary) {
+      await _vocabService.learnWord(
+        word: vocab.word,
+        meaning: vocab.meaningVi,
+        phonetic: vocab.phonetic,
+        exampleSentence: vocab.exampleEn,
+        sourceMissionId: mission.id,
+      );
+    }
 
     state = MissionSummary(
       mission: mission,

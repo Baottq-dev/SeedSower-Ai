@@ -8,8 +8,11 @@ import 'package:seedsower_ai/features/missions/presentation/screens/mission_list
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_play_screen.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/device_info_screen.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/model_download_screen.dart';
+import 'package:seedsower_ai/features/scan/presentation/screens/scan_screen.dart';
 import 'package:seedsower_ai/features/settings/presentation/screens/settings_screen.dart';
 import 'package:seedsower_ai/features/shell/main_shell.dart';
+import 'package:seedsower_ai/features/vocabulary/presentation/screens/morning_harvest_screen.dart';
+import 'package:seedsower_ai/features/vocabulary/presentation/screens/vocabulary_list_screen.dart';
 
 /// Route path constants.
 abstract final class AppRoutes {
@@ -21,6 +24,9 @@ abstract final class AppRoutes {
   static const String missions = '/missions';
   static const String farm = '/farm';
   static const String progress = '/progress';
+  static const String review = '/review';
+  static const String vocabulary = '/vocabulary';
+  static const String scan = '/scan';
 }
 
 /// GoRouter provider.
@@ -60,6 +66,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           final level = CefrLevel.values.byName(levelName);
           return MissionPlayScreen(missionId: missionId, level: level);
         },
+      ),
+      GoRoute(
+        path: AppRoutes.review,
+        builder: (context, state) => const MorningHarvestScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.vocabulary,
+        builder: (context, state) => const VocabularyListScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.scan,
+        builder: (context, state) => const ScanScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

@@ -128,5 +128,33 @@
   "navFarm": "Nông trại",
   "navMissions": "Bài học",
   "navChat": "Trò chuyện",
-  "navProgress": "Tiến độ"
+  "navScan": "Scan",
+  "navProgress": "Tiến độ",
+
+  "reviewTitle": "Thu hoạch buổi sáng",
+  "reviewWordsToday": "{count} từ cần ôn",
+  "@reviewWordsToday": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "reviewTapToReveal": "Nhấn để xem đáp án",
+  "reviewForgot": "Quên",
+  "reviewHard": "Khó",
+  "reviewEasy": "Dễ",
+  "reviewComplete": "Hoàn thành!",
+  "reviewWordsReviewed": "Từ đã ôn",
+  "reviewAccuracy": "Độ chính xác",
+  "reviewCoinsEarned": "Xu nhận được",
+  "reviewEmpty": "Hôm nay không có từ cần ôn!",
+
+  "vocabularyTitle": "Từ của tôi",
+  "vocabularyEmpty": "Chưa có từ nào. Hoàn thành bài học để bắt đầu!",
+
+  "scanTitle": "Scan để học",
+  "scanInstructions": "Hướng camera vào chữ tiếng Anh",
+  "scanCapture": "Chụp",
+  "scanProcessing": "Đang đọc chữ...",
+  "scanNoText": "Không tìm thấy chữ. Hãy thử lại.",
+  "scanResultTitle": "Từ tìm thấy",
+  "scanLearnWords": "Học các từ này",
+  "scanStartConversation": "Luyện tập với AI"
 }

@@ -64,6 +64,7 @@ class FarmScreen extends ConsumerWidget {
               // Morning harvest (review words)
               MorningHarvestCard(
                 wordsForReview: overview.wordsForReviewCount,
+                onTap: () => context.push(AppRoutes.review),
               ),
               const SizedBox(height: 16),
 

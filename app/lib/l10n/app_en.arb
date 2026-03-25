@@ -190,5 +190,33 @@
   "navFarm": "Farm",
   "navMissions": "Missions",
   "navChat": "Chat",
-  "navProgress": "Progress"
+  "navScan": "Scan",
+  "navProgress": "Progress",
+
+  "reviewTitle": "Morning Harvest",
+  "reviewWordsToday": "{count} words to review",
+  "@reviewWordsToday": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "reviewTapToReveal": "Tap to reveal",
+  "reviewForgot": "Forgot",
+  "reviewHard": "Hard",
+  "reviewEasy": "Easy",
+  "reviewComplete": "Harvest Complete!",
+  "reviewWordsReviewed": "Words reviewed",
+  "reviewAccuracy": "Accuracy",
+  "reviewCoinsEarned": "Coins earned",
+  "reviewEmpty": "No words to review today!",
+
+  "vocabularyTitle": "My Words",
+  "vocabularyEmpty": "No words yet. Complete a mission to start learning!",
+
+  "scanTitle": "Scan to Learn",
+  "scanInstructions": "Point your camera at English text",
+  "scanCapture": "Capture",
+  "scanProcessing": "Reading text...",
+  "scanNoText": "No text found. Try again.",
+  "scanResultTitle": "Words Found",
+  "scanLearnWords": "Learn These Words",
+  "scanStartConversation": "Practice with AI"
 }

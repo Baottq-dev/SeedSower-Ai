@@ -414,5 +414,74 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navChat => 'Trò chuyện';
 
   @override
+  String get navScan => 'Scan';
+
+  @override
   String get navProgress => 'Tiến độ';
+
+  @override
+  String get reviewTitle => 'Thu hoạch buổi sáng';
+
+  @override
+  String reviewWordsToday(int count) {
+    return '$count từ cần ôn';
+  }
+
+  @override
+  String get reviewTapToReveal => 'Nhấn để xem đáp án';
+
+  @override
+  String get reviewForgot => 'Quên';
+
+  @override
+  String get reviewHard => 'Khó';
+
+  @override
+  String get reviewEasy => 'Dễ';
+
+  @override
+  String get reviewComplete => 'Hoàn thành!';
+
+  @override
+  String get reviewWordsReviewed => 'Từ đã ôn';
+
+  @override
+  String get reviewAccuracy => 'Độ chính xác';
+
+  @override
+  String get reviewCoinsEarned => 'Xu nhận được';
+
+  @override
+  String get reviewEmpty => 'Hôm nay không có từ cần ôn!';
+
+  @override
+  String get vocabularyTitle => 'Từ của tôi';
+
+  @override
+  String get vocabularyEmpty =>
+      'Chưa có từ nào. Hoàn thành bài học để bắt đầu!';
+
+  @override
+  String get scanTitle => 'Scan để học';
+
+  @override
+  String get scanInstructions => 'Hướng camera vào chữ tiếng Anh';
+
+  @override
+  String get scanCapture => 'Chụp';
+
+  @override
+  String get scanProcessing => 'Đang đọc chữ...';
+
+  @override
+  String get scanNoText => 'Không tìm thấy chữ. Hãy thử lại.';
+
+  @override
+  String get scanResultTitle => 'Từ tìm thấy';
+
+  @override
+  String get scanLearnWords => 'Học các từ này';
+
+  @override
+  String get scanStartConversation => 'Luyện tập với AI';
 }

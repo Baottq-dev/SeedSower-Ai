@@ -830,11 +830,143 @@ abstract class AppLocalizations {
   /// **'Chat'**
   String get navChat;
 
+  /// No description provided for @navScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get navScan;
+
   /// No description provided for @navProgress.
   ///
   /// In en, this message translates to:
   /// **'Progress'**
   String get navProgress;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning Harvest'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewWordsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} words to review'**
+  String reviewWordsToday(int count);
+
+  /// No description provided for @reviewTapToReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to reveal'**
+  String get reviewTapToReveal;
+
+  /// No description provided for @reviewForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot'**
+  String get reviewForgot;
+
+  /// No description provided for @reviewHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get reviewHard;
+
+  /// No description provided for @reviewEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get reviewEasy;
+
+  /// No description provided for @reviewComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest Complete!'**
+  String get reviewComplete;
+
+  /// No description provided for @reviewWordsReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Words reviewed'**
+  String get reviewWordsReviewed;
+
+  /// No description provided for @reviewAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get reviewAccuracy;
+
+  /// No description provided for @reviewCoinsEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Coins earned'**
+  String get reviewCoinsEarned;
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No words to review today!'**
+  String get reviewEmpty;
+
+  /// No description provided for @vocabularyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Words'**
+  String get vocabularyTitle;
+
+  /// No description provided for @vocabularyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No words yet. Complete a mission to start learning!'**
+  String get vocabularyEmpty;
+
+  /// No description provided for @scanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan to Learn'**
+  String get scanTitle;
+
+  /// No description provided for @scanInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Point your camera at English text'**
+  String get scanInstructions;
+
+  /// No description provided for @scanCapture.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture'**
+  String get scanCapture;
+
+  /// No description provided for @scanProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading text...'**
+  String get scanProcessing;
+
+  /// No description provided for @scanNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'No text found. Try again.'**
+  String get scanNoText;
+
+  /// No description provided for @scanResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Words Found'**
+  String get scanResultTitle;
+
+  /// No description provided for @scanLearnWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn These Words'**
+  String get scanLearnWords;
+
+  /// No description provided for @scanStartConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice with AI'**
+  String get scanStartConversation;
 }
 
 class _AppLocalizationsDelegate

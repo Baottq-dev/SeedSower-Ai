@@ -413,5 +413,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navChat => 'Chat';
 
   @override
+  String get navScan => 'Scan';
+
+  @override
   String get navProgress => 'Progress';
+
+  @override
+  String get reviewTitle => 'Morning Harvest';
+
+  @override
+  String reviewWordsToday(int count) {
+    return '$count words to review';
+  }
+
+  @override
+  String get reviewTapToReveal => 'Tap to reveal';
+
+  @override
+  String get reviewForgot => 'Forgot';
+
+  @override
+  String get reviewHard => 'Hard';
+
+  @override
+  String get reviewEasy => 'Easy';
+
+  @override
+  String get reviewComplete => 'Harvest Complete!';
+
+  @override
+  String get reviewWordsReviewed => 'Words reviewed';
+
+  @override
+  String get reviewAccuracy => 'Accuracy';
+
+  @override
+  String get reviewCoinsEarned => 'Coins earned';
+
+  @override
+  String get reviewEmpty => 'No words to review today!';
+
+  @override
+  String get vocabularyTitle => 'My Words';
+
+  @override
+  String get vocabularyEmpty =>
+      'No words yet. Complete a mission to start learning!';
+
+  @override
+  String get scanTitle => 'Scan to Learn';
+
+  @override
+  String get scanInstructions => 'Point your camera at English text';
+
+  @override
+  String get scanCapture => 'Capture';
+
+  @override
+  String get scanProcessing => 'Reading text...';
+
+  @override
+  String get scanNoText => 'No text found. Try again.';
+
+  @override
+  String get scanResultTitle => 'Words Found';
+
+  @override
+  String get scanLearnWords => 'Learn These Words';
+
+  @override
+  String get scanStartConversation => 'Practice with AI';
 }
