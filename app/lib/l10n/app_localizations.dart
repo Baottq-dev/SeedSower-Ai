@@ -967,6 +967,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Practice with AI'**
   String get scanStartConversation;
+
+  /// No description provided for @unitGreetings.
+  ///
+  /// In en, this message translates to:
+  /// **'Greetings & Introductions'**
+  String get unitGreetings;
+
+  /// No description provided for @unitShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers & Shopping'**
+  String get unitShopping;
+
+  /// No description provided for @unitFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family & Home'**
+  String get unitFamily;
+
+  /// No description provided for @unitFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food & Restaurant'**
+  String get unitFood;
+
+  /// No description provided for @unitDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions & Places'**
+  String get unitDirections;
+
+  /// No description provided for @missionHelloVisitor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, Visitor!'**
+  String get missionHelloVisitor;
+
+  /// No description provided for @missionAboutMe.
+  ///
+  /// In en, this message translates to:
+  /// **'All About Me'**
+  String get missionAboutMe;
+
+  /// No description provided for @missionBuyVegetables.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying Vegetables'**
+  String get missionBuyVegetables;
+
+  /// No description provided for @missionMoneyExchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Exchange'**
+  String get missionMoneyExchange;
+
+  /// No description provided for @missionIntroduceFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'My Family'**
+  String get missionIntroduceFamily;
+
+  /// No description provided for @missionDescribeHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Home'**
+  String get missionDescribeHome;
+
+  /// No description provided for @missionOrderFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Vietnamese Food'**
+  String get missionOrderFood;
+
+  /// No description provided for @missionExplainFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese Food Explained'**
+  String get missionExplainFood;
+
+  /// No description provided for @missionGiveDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Directions'**
+  String get missionGiveDirections;
+
+  /// No description provided for @missionTouristSpots.
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist Spots'**
+  String get missionTouristSpots;
 }
 
 class _AppLocalizationsDelegate

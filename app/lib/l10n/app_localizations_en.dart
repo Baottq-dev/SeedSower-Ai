@@ -483,4 +483,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanStartConversation => 'Practice with AI';
+
+  @override
+  String get unitGreetings => 'Greetings & Introductions';
+
+  @override
+  String get unitShopping => 'Numbers & Shopping';
+
+  @override
+  String get unitFamily => 'Family & Home';
+
+  @override
+  String get unitFood => 'Food & Restaurant';
+
+  @override
+  String get unitDirections => 'Directions & Places';
+
+  @override
+  String get missionHelloVisitor => 'Hello, Visitor!';
+
+  @override
+  String get missionAboutMe => 'All About Me';
+
+  @override
+  String get missionBuyVegetables => 'Buying Vegetables';
+
+  @override
+  String get missionMoneyExchange => 'Money Exchange';
+
+  @override
+  String get missionIntroduceFamily => 'My Family';
+
+  @override
+  String get missionDescribeHome => 'Our Home';
+
+  @override
+  String get missionOrderFood => 'Order Vietnamese Food';
+
+  @override
+  String get missionExplainFood => 'Vietnamese Food Explained';
+
+  @override
+  String get missionGiveDirections => 'Give Directions';
+
+  @override
+  String get missionTouristSpots => 'Tourist Spots';
 }

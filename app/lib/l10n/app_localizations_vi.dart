@@ -484,4 +484,49 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanStartConversation => 'Luyện tập với AI';
+
+  @override
+  String get unitGreetings => 'Chào hỏi & Tự giới thiệu';
+
+  @override
+  String get unitShopping => 'Số đếm & Mua sắm';
+
+  @override
+  String get unitFamily => 'Gia đình & Nhà ở';
+
+  @override
+  String get unitFood => 'Đồ ăn & Nhà hàng';
+
+  @override
+  String get unitDirections => 'Chỉ đường & Địa điểm';
+
+  @override
+  String get missionHelloVisitor => 'Chào khách du lịch!';
+
+  @override
+  String get missionAboutMe => 'Giới thiệu bản thân';
+
+  @override
+  String get missionBuyVegetables => 'Mua rau ở chợ';
+
+  @override
+  String get missionMoneyExchange => 'Đổi tiền cho khách';
+
+  @override
+  String get missionIntroduceFamily => 'Gia đình tôi';
+
+  @override
+  String get missionDescribeHome => 'Ngôi nhà của tôi';
+
+  @override
+  String get missionOrderFood => 'Gọi món Việt Nam';
+
+  @override
+  String get missionExplainFood => 'Giải thích ẩm thực Việt';
+
+  @override
+  String get missionGiveDirections => 'Chỉ đường cho khách';
+
+  @override
+  String get missionTouristSpots => 'Địa điểm du lịch';
 }

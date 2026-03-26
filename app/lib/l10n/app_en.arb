@@ -218,5 +218,22 @@
   "scanNoText": "No text found. Try again.",
   "scanResultTitle": "Words Found",
   "scanLearnWords": "Learn These Words",
-  "scanStartConversation": "Practice with AI"
+  "scanStartConversation": "Practice with AI",
+
+  "unitGreetings": "Greetings & Introductions",
+  "unitShopping": "Numbers & Shopping",
+  "unitFamily": "Family & Home",
+  "unitFood": "Food & Restaurant",
+  "unitDirections": "Directions & Places",
+
+  "missionHelloVisitor": "Hello, Visitor!",
+  "missionAboutMe": "All About Me",
+  "missionBuyVegetables": "Buying Vegetables",
+  "missionMoneyExchange": "Money Exchange",
+  "missionIntroduceFamily": "My Family",
+  "missionDescribeHome": "Our Home",
+  "missionOrderFood": "Order Vietnamese Food",
+  "missionExplainFood": "Vietnamese Food Explained",
+  "missionGiveDirections": "Give Directions",
+  "missionTouristSpots": "Tourist Spots"
 }

@@ -156,5 +156,22 @@
   "scanNoText": "Không tìm thấy chữ. Hãy thử lại.",
   "scanResultTitle": "Từ tìm thấy",
   "scanLearnWords": "Học các từ này",
-  "scanStartConversation": "Luyện tập với AI"
+  "scanStartConversation": "Luyện tập với AI",
+
+  "unitGreetings": "Chào hỏi & Tự giới thiệu",
+  "unitShopping": "Số đếm & Mua sắm",
+  "unitFamily": "Gia đình & Nhà ở",
+  "unitFood": "Đồ ăn & Nhà hàng",
+  "unitDirections": "Chỉ đường & Địa điểm",
+
+  "missionHelloVisitor": "Chào khách du lịch!",
+  "missionAboutMe": "Giới thiệu bản thân",
+  "missionBuyVegetables": "Mua rau ở chợ",
+  "missionMoneyExchange": "Đổi tiền cho khách",
+  "missionIntroduceFamily": "Gia đình tôi",
+  "missionDescribeHome": "Ngôi nhà của tôi",
+  "missionOrderFood": "Gọi món Việt Nam",
+  "missionExplainFood": "Giải thích ẩm thực Việt",
+  "missionGiveDirections": "Chỉ đường cho khách",
+  "missionTouristSpots": "Địa điểm du lịch"
 }
