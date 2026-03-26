@@ -301,6 +301,1534 @@
           ]
         }
       ]
+    },
+    {
+      "id": "u2_shopping",
+      "titleKey": "Numbers & Shopping",
+      "descriptionKey": "Mua bán và đếm số với khách nước ngoài",
+      "cefrLevel": "a1",
+      "missions": [
+        {
+          "id": "m3_buy_vegetables",
+          "unitId": "u2_shopping",
+          "titleKey": "Buying Vegetables",
+          "descriptionKey": "Bán rau cho khách du lịch ở chợ",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a tourist shopping at the local market",
+          "studentRole": "a vegetable vendor at the market",
+          "scenario": "A foreign tourist wants to buy vegetables at your market stall. Help them choose and tell them the price.",
+          "targetVocabulary": [
+            {
+              "word": "price",
+              "meaningVi": "giá tiền",
+              "exampleEn": "What is the price of these tomatoes?",
+              "exampleVi": "Giá của những quả cà chua này là bao nhiêu?",
+              "phonetic": "/praɪs/"
+            },
+            {
+              "word": "expensive",
+              "meaningVi": "đắt tiền",
+              "exampleEn": "Is that too expensive?",
+              "exampleVi": "Cái đó có đắt quá không?",
+              "phonetic": "/ɪkˈspɛnsɪv/"
+            },
+            {
+              "word": "cheap",
+              "meaningVi": "rẻ",
+              "exampleEn": "These mangoes are very cheap today.",
+              "exampleVi": "Những quả xoài này hôm nay rất rẻ.",
+              "phonetic": "/tʃiːp/"
+            },
+            {
+              "word": "how much",
+              "meaningVi": "bao nhiêu tiền",
+              "exampleEn": "How much does this cost?",
+              "exampleVi": "Cái này bao nhiêu tiền?",
+              "phonetic": "/haʊ mʌtʃ/"
+            },
+            {
+              "word": "change",
+              "meaningVi": "tiền thừa",
+              "exampleEn": "Here is your change.",
+              "exampleVi": "Đây là tiền thừa của bạn.",
+              "phonetic": "/tʃeɪndʒ/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a3_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "price",
+                  "meaningVi": "giá tiền",
+                  "exampleEn": "What is the price?",
+                  "phonetic": "/praɪs/"
+                },
+                {
+                  "word": "expensive",
+                  "meaningVi": "đắt tiền",
+                  "exampleEn": "Is that too expensive?",
+                  "phonetic": "/ɪkˈspɛnsɪv/"
+                },
+                {
+                  "word": "cheap",
+                  "meaningVi": "rẻ",
+                  "exampleEn": "These are very cheap.",
+                  "phonetic": "/tʃiːp/"
+                },
+                {
+                  "word": "how much",
+                  "meaningVi": "bao nhiêu tiền",
+                  "exampleEn": "How much does this cost?",
+                  "phonetic": "/haʊ mʌtʃ/"
+                },
+                {
+                  "word": "change",
+                  "meaningVi": "tiền thừa",
+                  "exampleEn": "Here is your change.",
+                  "phonetic": "/tʃeɪndʒ/"
+                }
+              ]
+            },
+            {
+              "id": "a3_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe đoạn hội thoại và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Excuse me! How much are these tomatoes? Are they expensive? I want to buy one kilogram please.",
+              "questions": [
+                {
+                  "id": "q3",
+                  "questionType": "multipleChoice",
+                  "promptText": "What does the tourist want to buy?",
+                  "options": ["mangoes", "tomatoes", "bananas", "onions"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "q4",
+                  "questionType": "multipleChoice",
+                  "promptText": "How much does the tourist want to buy?",
+                  "options": ["half a kilogram", "two kilograms", "one kilogram", "three kilograms"],
+                  "correctIndex": 2
+                }
+              ]
+            },
+            {
+              "id": "a3_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Bán hàng cho khách du lịch bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a tourist shopping at the market who wants to buy vegetables",
+              "studentRole": "a vegetable vendor helping the tourist",
+              "scenario": "A tourist comes to your stall and asks about prices. Tell them the prices, help them choose, and give them their change.",
+              "targetVocabulary": ["price", "expensive", "cheap", "how much", "change"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a3_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết câu mua bán",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w4",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "___ much are the tomatoes?",
+                  "answer": "How",
+                  "hintVi": "bao nhiêu"
+                },
+                {
+                  "id": "w5",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Đây là tiền thừa của bạn.",
+                  "acceptedAnswers": ["Here is your change.", "Here is your change"]
+                },
+                {
+                  "id": "w6",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["very", "These", "are", "cheap", "mangoes"],
+                  "correctSentence": "These mangoes are very cheap"
+                }
+              ]
+            },
+            {
+              "id": "a3_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức vừa học",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq6",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Bao nhiêu tiền?\" in English is:",
+                  "options": ["How old?", "How far?", "How much?", "How many?"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "rq7",
+                  "questionType": "typeAnswer",
+                  "promptText": "The opposite of expensive is ___",
+                  "acceptedAnswers": ["cheap"],
+                  "hintVi": "rẻ"
+                },
+                {
+                  "id": "rq8",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Tiền thừa\" in English is:",
+                  "options": ["money", "price", "change", "pay"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m4_money_exchange",
+          "unitId": "u2_shopping",
+          "titleKey": "Money Exchange",
+          "descriptionKey": "Giúp khách đổi tiền và tính toán",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a tourist who needs help counting money",
+          "studentRole": "a helpful local student at the market",
+          "scenario": "A tourist is confused about Vietnamese dong and needs help understanding prices and counting money.",
+          "targetVocabulary": [
+            {
+              "word": "thousand",
+              "meaningVi": "nghìn (đồng)",
+              "exampleEn": "That costs ten thousand dong.",
+              "exampleVi": "Cái đó giá mười nghìn đồng.",
+              "phonetic": "/ˈθaʊzənd/"
+            },
+            {
+              "word": "total",
+              "meaningVi": "tổng cộng",
+              "exampleEn": "The total is fifty thousand dong.",
+              "exampleVi": "Tổng cộng là năm mươi nghìn đồng.",
+              "phonetic": "/ˈtoʊtl/"
+            },
+            {
+              "word": "pay",
+              "meaningVi": "trả tiền",
+              "exampleEn": "Can I pay with dollars?",
+              "exampleVi": "Tôi có thể trả bằng đô không?",
+              "phonetic": "/peɪ/"
+            },
+            {
+              "word": "dollar",
+              "meaningVi": "đô la",
+              "exampleEn": "One dollar equals about twenty-five thousand dong.",
+              "exampleVi": "Một đô la bằng khoảng hai mươi lăm nghìn đồng.",
+              "phonetic": "/ˈdɒlər/"
+            },
+            {
+              "word": "receipt",
+              "meaningVi": "hóa đơn",
+              "exampleEn": "Do you need a receipt?",
+              "exampleVi": "Bạn cần hóa đơn không?",
+              "phonetic": "/rɪˈsiːt/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a4_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "thousand",
+                  "meaningVi": "nghìn (đồng)",
+                  "exampleEn": "Ten thousand dong.",
+                  "phonetic": "/ˈθaʊzənd/"
+                },
+                {
+                  "word": "total",
+                  "meaningVi": "tổng cộng",
+                  "exampleEn": "The total is fifty thousand.",
+                  "phonetic": "/ˈtoʊtl/"
+                },
+                {
+                  "word": "pay",
+                  "meaningVi": "trả tiền",
+                  "exampleEn": "Can I pay here?",
+                  "phonetic": "/peɪ/"
+                },
+                {
+                  "word": "dollar",
+                  "meaningVi": "đô la",
+                  "exampleEn": "One dollar, please.",
+                  "phonetic": "/ˈdɒlər/"
+                },
+                {
+                  "word": "receipt",
+                  "meaningVi": "hóa đơn",
+                  "exampleEn": "Here is your receipt.",
+                  "phonetic": "/rɪˈsiːt/"
+                }
+              ]
+            },
+            {
+              "id": "a4_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Excuse me, can I pay with dollars? I have ten dollars. The total is two hundred thousand dong. Do I get change?",
+              "questions": [
+                {
+                  "id": "q5",
+                  "questionType": "multipleChoice",
+                  "promptText": "What currency does the tourist want to use?",
+                  "options": ["dong", "euro", "dollars", "pounds"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "q6",
+                  "questionType": "multipleChoice",
+                  "promptText": "What is the total price?",
+                  "options": ["100,000 dong", "200,000 dong", "300,000 dong", "50,000 dong"],
+                  "correctIndex": 1
+                }
+              ]
+            },
+            {
+              "id": "a4_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giúp khách hiểu về tiền Việt Nam",
+              "estimatedSeconds": 300,
+              "aiRole": "a confused tourist trying to understand Vietnamese currency",
+              "studentRole": "a helpful student explaining prices and currency",
+              "scenario": "A tourist doesn't understand dong and asks you to help them calculate prices. Explain the total and give them their change.",
+              "targetVocabulary": ["thousand", "total", "pay", "dollar", "receipt"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a4_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về tiền tệ",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w7",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "The ___ is fifty thousand dong.",
+                  "answer": "total",
+                  "hintVi": "tổng cộng"
+                },
+                {
+                  "id": "w8",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Bạn có cần hóa đơn không?",
+                  "acceptedAnswers": ["Do you need a receipt?", "Do you need a receipt"]
+                },
+                {
+                  "id": "w9",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["I", "with", "pay", "dollars", "Can"],
+                  "correctSentence": "Can I pay with dollars"
+                }
+              ]
+            },
+            {
+              "id": "a4_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq9",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Tổng cộng\" in English is:",
+                  "options": ["price", "total", "change", "money"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq10",
+                  "questionType": "typeAnswer",
+                  "promptText": "Can I ___ with dollars? (trả tiền)",
+                  "acceptedAnswers": ["pay"],
+                  "hintVi": "trả tiền"
+                },
+                {
+                  "id": "rq11",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Hóa đơn\" in English is:",
+                  "options": ["receipt", "money", "price", "change"],
+                  "correctIndex": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3_family",
+      "titleKey": "Family & Home",
+      "descriptionKey": "Nói về gia đình và ngôi nhà của bạn",
+      "cefrLevel": "a1",
+      "missions": [
+        {
+          "id": "m5_introduce_family",
+          "unitId": "u3_family",
+          "titleKey": "My Family",
+          "descriptionKey": "Giới thiệu các thành viên trong gia đình",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a curious foreign pen pal visiting Vietnam",
+          "studentRole": "a Vietnamese student showing family photos",
+          "scenario": "Your foreign pen pal is visiting and wants to know about your family. Show them your family photo and introduce everyone.",
+          "targetVocabulary": [
+            {
+              "word": "parents",
+              "meaningVi": "bố mẹ",
+              "exampleEn": "These are my parents.",
+              "exampleVi": "Đây là bố mẹ tôi.",
+              "phonetic": "/ˈpærənts/"
+            },
+            {
+              "word": "brother",
+              "meaningVi": "anh/em trai",
+              "exampleEn": "My brother is fifteen years old.",
+              "exampleVi": "Anh tôi mười lăm tuổi.",
+              "phonetic": "/ˈbrʌðər/"
+            },
+            {
+              "word": "sister",
+              "meaningVi": "chị/em gái",
+              "exampleEn": "I have one sister.",
+              "exampleVi": "Tôi có một chị gái.",
+              "phonetic": "/ˈsɪstər/"
+            },
+            {
+              "word": "grandmother",
+              "meaningVi": "bà",
+              "exampleEn": "My grandmother makes the best soup.",
+              "exampleVi": "Bà tôi nấu canh ngon nhất.",
+              "phonetic": "/ˈɡrænmʌðər/"
+            },
+            {
+              "word": "farmer",
+              "meaningVi": "nông dân",
+              "exampleEn": "My father is a farmer.",
+              "exampleVi": "Bố tôi là nông dân.",
+              "phonetic": "/ˈfɑːrmər/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a5_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "parents",
+                  "meaningVi": "bố mẹ",
+                  "exampleEn": "These are my parents.",
+                  "phonetic": "/ˈpærənts/"
+                },
+                {
+                  "word": "brother",
+                  "meaningVi": "anh/em trai",
+                  "exampleEn": "My brother is fifteen.",
+                  "phonetic": "/ˈbrʌðər/"
+                },
+                {
+                  "word": "sister",
+                  "meaningVi": "chị/em gái",
+                  "exampleEn": "I have one sister.",
+                  "phonetic": "/ˈsɪstər/"
+                },
+                {
+                  "word": "grandmother",
+                  "meaningVi": "bà",
+                  "exampleEn": "My grandmother is kind.",
+                  "phonetic": "/ˈɡrænmʌðər/"
+                },
+                {
+                  "word": "farmer",
+                  "meaningVi": "nông dân",
+                  "exampleEn": "My father is a farmer.",
+                  "phonetic": "/ˈfɑːrmər/"
+                }
+              ]
+            },
+            {
+              "id": "a5_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Hi! This is my family photo. These are my parents. My father is a farmer. I have one brother and one sister. My grandmother lives with us too.",
+              "questions": [
+                {
+                  "id": "q7",
+                  "questionType": "multipleChoice",
+                  "promptText": "What is the father's job?",
+                  "options": ["teacher", "doctor", "farmer", "driver"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "q8",
+                  "questionType": "multipleChoice",
+                  "promptText": "Who else lives with the family?",
+                  "options": ["grandfather", "uncle", "grandmother", "cousin"],
+                  "correctIndex": 2
+                }
+              ]
+            },
+            {
+              "id": "a5_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giới thiệu gia đình bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a curious pen pal who wants to learn about Vietnamese family life",
+              "studentRole": "a student introducing their family",
+              "scenario": "Show your pen pal a family photo. Introduce each member and tell them what they do.",
+              "targetVocabulary": ["parents", "brother", "sister", "grandmother", "farmer"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a5_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về gia đình",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w10",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "My father is a ___.",
+                  "answer": "farmer",
+                  "hintVi": "nông dân"
+                },
+                {
+                  "id": "w11",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Tôi có một anh trai và một chị gái.",
+                  "acceptedAnswers": ["I have one brother and one sister.", "I have a brother and a sister."]
+                },
+                {
+                  "id": "w12",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["are", "my", "These", "parents"],
+                  "correctSentence": "These are my parents"
+                }
+              ]
+            },
+            {
+              "id": "a5_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq12",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Bố mẹ\" in English is:",
+                  "options": ["grandparents", "parents", "siblings", "family"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq13",
+                  "questionType": "typeAnswer",
+                  "promptText": "My ___ is fifteen years old. (anh trai)",
+                  "acceptedAnswers": ["brother"],
+                  "hintVi": "anh/em trai"
+                },
+                {
+                  "id": "rq14",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Nông dân\" in English is:",
+                  "options": ["teacher", "doctor", "farmer", "student"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m6_describe_home",
+          "unitId": "u3_family",
+          "titleKey": "Our Home",
+          "descriptionKey": "Mô tả ngôi nhà và cuộc sống ở làng quê",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a foreign student visiting a Vietnamese home for the first time",
+          "studentRole": "a Vietnamese student giving a home tour",
+          "scenario": "Your foreign classmate is visiting your home for the first time. Show them around and describe the different rooms.",
+          "targetVocabulary": [
+            {
+              "word": "kitchen",
+              "meaningVi": "nhà bếp",
+              "exampleEn": "My mother cooks in the kitchen.",
+              "exampleVi": "Mẹ tôi nấu ăn trong bếp.",
+              "phonetic": "/ˈkɪtʃɪn/"
+            },
+            {
+              "word": "garden",
+              "meaningVi": "vườn",
+              "exampleEn": "We grow vegetables in our garden.",
+              "exampleVi": "Chúng tôi trồng rau trong vườn.",
+              "phonetic": "/ˈɡɑːrdən/"
+            },
+            {
+              "word": "room",
+              "meaningVi": "phòng",
+              "exampleEn": "This is my room.",
+              "exampleVi": "Đây là phòng tôi.",
+              "phonetic": "/ruːm/"
+            },
+            {
+              "word": "small",
+              "meaningVi": "nhỏ",
+              "exampleEn": "Our house is small but comfortable.",
+              "exampleVi": "Nhà chúng tôi nhỏ nhưng thoải mái.",
+              "phonetic": "/smɔːl/"
+            },
+            {
+              "word": "comfortable",
+              "meaningVi": "thoải mái",
+              "exampleEn": "My bed is very comfortable.",
+              "exampleVi": "Giường tôi rất thoải mái.",
+              "phonetic": "/ˈkʌmftəbəl/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a6_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "kitchen",
+                  "meaningVi": "nhà bếp",
+                  "exampleEn": "This is our kitchen.",
+                  "phonetic": "/ˈkɪtʃɪn/"
+                },
+                {
+                  "word": "garden",
+                  "meaningVi": "vườn",
+                  "exampleEn": "We have a big garden.",
+                  "phonetic": "/ˈɡɑːrdən/"
+                },
+                {
+                  "word": "room",
+                  "meaningVi": "phòng",
+                  "exampleEn": "This is my room.",
+                  "phonetic": "/ruːm/"
+                },
+                {
+                  "word": "small",
+                  "meaningVi": "nhỏ",
+                  "exampleEn": "It is small but nice.",
+                  "phonetic": "/smɔːl/"
+                },
+                {
+                  "word": "comfortable",
+                  "meaningVi": "thoải mái",
+                  "exampleEn": "Very comfortable!",
+                  "phonetic": "/ˈkʌmftəbəl/"
+                }
+              ]
+            },
+            {
+              "id": "a6_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Welcome to my home! It is small but very comfortable. This is the kitchen where my mother cooks. And outside we have a big garden where we grow vegetables.",
+              "questions": [
+                {
+                  "id": "q9",
+                  "questionType": "multipleChoice",
+                  "promptText": "How is the house described?",
+                  "options": ["big and expensive", "small but comfortable", "old and broken", "new and modern"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "q10",
+                  "questionType": "multipleChoice",
+                  "promptText": "What do they grow in the garden?",
+                  "options": ["flowers", "fruit", "vegetables", "rice"],
+                  "correctIndex": 2
+                }
+              ]
+            },
+            {
+              "id": "a6_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Dẫn khách tham quan nhà bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a curious foreign classmate visiting a Vietnamese home for the first time",
+              "studentRole": "a student giving a home tour",
+              "scenario": "Show your classmate around your home. Describe the kitchen, garden, and your room. Answer their questions.",
+              "targetVocabulary": ["kitchen", "garden", "room", "small", "comfortable"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a6_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết mô tả nhà",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w13",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "We grow vegetables in our ___.",
+                  "answer": "garden",
+                  "hintVi": "vườn"
+                },
+                {
+                  "id": "w14",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Nhà chúng tôi nhỏ nhưng thoải mái.",
+                  "acceptedAnswers": ["Our house is small but comfortable.", "Our home is small but comfortable."]
+                },
+                {
+                  "id": "w15",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["is", "This", "room", "my"],
+                  "correctSentence": "This is my room"
+                }
+              ]
+            },
+            {
+              "id": "a6_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq15",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Nhà bếp\" in English is:",
+                  "options": ["bedroom", "bathroom", "kitchen", "living room"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "rq16",
+                  "questionType": "typeAnswer",
+                  "promptText": "We grow vegetables in our ___. (vườn)",
+                  "acceptedAnswers": ["garden"],
+                  "hintVi": "vườn"
+                },
+                {
+                  "id": "rq17",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Thoải mái\" in English is:",
+                  "options": ["beautiful", "clean", "comfortable", "quiet"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4_food",
+      "titleKey": "Food & Restaurant",
+      "descriptionKey": "Gọi món ăn và giải thích ẩm thực Việt Nam",
+      "cefrLevel": "a1",
+      "missions": [
+        {
+          "id": "m7_order_food",
+          "unitId": "u4_food",
+          "titleKey": "Order Vietnamese Food",
+          "descriptionKey": "Giúp khách gọi món ở quán ăn",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a hungry tourist at a Vietnamese food stall",
+          "studentRole": "a student helping the tourist order food",
+          "scenario": "A tourist is at a Vietnamese food stall but cannot read the menu. Help them order a meal.",
+          "targetVocabulary": [
+            {
+              "word": "menu",
+              "meaningVi": "thực đơn",
+              "exampleEn": "Can I see the menu please?",
+              "exampleVi": "Cho tôi xem thực đơn được không?",
+              "phonetic": "/ˈmɛnjuː/"
+            },
+            {
+              "word": "order",
+              "meaningVi": "gọi món",
+              "exampleEn": "Are you ready to order?",
+              "exampleVi": "Bạn đã sẵn sàng gọi món chưa?",
+              "phonetic": "/ˈɔːrdər/"
+            },
+            {
+              "word": "spicy",
+              "meaningVi": "cay",
+              "exampleEn": "Is this dish spicy?",
+              "exampleVi": "Món này có cay không?",
+              "phonetic": "/ˈspaɪsi/"
+            },
+            {
+              "word": "noodles",
+              "meaningVi": "mì/phở",
+              "exampleEn": "The beef noodles are delicious.",
+              "exampleVi": "Phở bò rất ngon.",
+              "phonetic": "/ˈnuːdəlz/"
+            },
+            {
+              "word": "delicious",
+              "meaningVi": "ngon",
+              "exampleEn": "This food is delicious!",
+              "exampleVi": "Món ăn này ngon quá!",
+              "phonetic": "/dɪˈlɪʃəs/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a7_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "menu",
+                  "meaningVi": "thực đơn",
+                  "exampleEn": "Can I see the menu?",
+                  "phonetic": "/ˈmɛnjuː/"
+                },
+                {
+                  "word": "order",
+                  "meaningVi": "gọi món",
+                  "exampleEn": "I want to order pho.",
+                  "phonetic": "/ˈɔːrdər/"
+                },
+                {
+                  "word": "spicy",
+                  "meaningVi": "cay",
+                  "exampleEn": "Is this spicy?",
+                  "phonetic": "/ˈspaɪsi/"
+                },
+                {
+                  "word": "noodles",
+                  "meaningVi": "mì/phở",
+                  "exampleEn": "I love noodles.",
+                  "phonetic": "/ˈnuːdəlz/"
+                },
+                {
+                  "word": "delicious",
+                  "meaningVi": "ngon",
+                  "exampleEn": "This is delicious!",
+                  "phonetic": "/dɪˈlɪʃəs/"
+                }
+              ]
+            },
+            {
+              "id": "a7_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Can I see the menu please? I would like to order the beef noodles. Is it spicy? I don't like spicy food. The noodles look delicious!",
+              "questions": [
+                {
+                  "id": "q11",
+                  "questionType": "multipleChoice",
+                  "promptText": "What does the tourist want to order?",
+                  "options": ["fried rice", "spring rolls", "beef noodles", "banh mi"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "q12",
+                  "questionType": "multipleChoice",
+                  "promptText": "Does the tourist like spicy food?",
+                  "options": ["yes, loves it", "no, doesn't like it", "sometimes", "doesn't know"],
+                  "correctIndex": 1
+                }
+              ]
+            },
+            {
+              "id": "a7_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giúp khách gọi món ăn Việt bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a tourist at a Vietnamese food stall who needs help ordering",
+              "studentRole": "a student helping translate the menu and recommend dishes",
+              "scenario": "Help the tourist understand the menu. Recommend popular dishes and tell them which ones are spicy.",
+              "targetVocabulary": ["menu", "order", "spicy", "noodles", "delicious"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a7_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về đồ ăn",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w16",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "Is this dish ___? (cay)",
+                  "answer": "spicy",
+                  "hintVi": "cay"
+                },
+                {
+                  "id": "w17",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Cho tôi xem thực đơn được không?",
+                  "acceptedAnswers": ["Can I see the menu please?", "Can I see the menu?", "May I see the menu?"]
+                },
+                {
+                  "id": "w18",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["food", "is", "This", "delicious"],
+                  "correctSentence": "This food is delicious"
+                }
+              ]
+            },
+            {
+              "id": "a7_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq18",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Thực đơn\" in English is:",
+                  "options": ["food", "menu", "dish", "meal"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq19",
+                  "questionType": "typeAnswer",
+                  "promptText": "I would like to ___ the pho. (gọi món)",
+                  "acceptedAnswers": ["order"],
+                  "hintVi": "gọi món"
+                },
+                {
+                  "id": "rq20",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Ngon\" in English is:",
+                  "options": ["spicy", "cheap", "delicious", "fresh"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m8_explain_food",
+          "unitId": "u4_food",
+          "titleKey": "Vietnamese Food Explained",
+          "descriptionKey": "Giải thích nguyên liệu và cách làm món Việt",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a tourist curious about Vietnamese cuisine",
+          "studentRole": "a student explaining Vietnamese food",
+          "scenario": "A tourist is fascinated by Vietnamese food and wants to know what ingredients are used. Explain a simple dish.",
+          "targetVocabulary": [
+            {
+              "word": "ingredients",
+              "meaningVi": "nguyên liệu",
+              "exampleEn": "What ingredients are in this dish?",
+              "exampleVi": "Nguyên liệu trong món này là gì?",
+              "phonetic": "/ɪnˈɡriːdiənts/"
+            },
+            {
+              "word": "fresh",
+              "meaningVi": "tươi",
+              "exampleEn": "We use fresh vegetables every day.",
+              "exampleVi": "Chúng tôi dùng rau tươi mỗi ngày.",
+              "phonetic": "/frɛʃ/"
+            },
+            {
+              "word": "sweet",
+              "meaningVi": "ngọt",
+              "exampleEn": "This soup has a sweet taste.",
+              "exampleVi": "Món canh này có vị ngọt.",
+              "phonetic": "/swiːt/"
+            },
+            {
+              "word": "vegetarian",
+              "meaningVi": "ăn chay / không thịt",
+              "exampleEn": "Do you have any vegetarian dishes?",
+              "exampleVi": "Bạn có món ăn chay không?",
+              "phonetic": "/ˌvɛdʒɪˈtɛəriən/"
+            },
+            {
+              "word": "cook",
+              "meaningVi": "nấu ăn",
+              "exampleEn": "My grandmother can cook many dishes.",
+              "exampleVi": "Bà tôi có thể nấu nhiều món.",
+              "phonetic": "/kʊk/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a8_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "ingredients",
+                  "meaningVi": "nguyên liệu",
+                  "exampleEn": "Fresh ingredients.",
+                  "phonetic": "/ɪnˈɡriːdiənts/"
+                },
+                {
+                  "word": "fresh",
+                  "meaningVi": "tươi",
+                  "exampleEn": "Fresh vegetables.",
+                  "phonetic": "/frɛʃ/"
+                },
+                {
+                  "word": "sweet",
+                  "meaningVi": "ngọt",
+                  "exampleEn": "A sweet taste.",
+                  "phonetic": "/swiːt/"
+                },
+                {
+                  "word": "vegetarian",
+                  "meaningVi": "ăn chay",
+                  "exampleEn": "Any vegetarian dishes?",
+                  "phonetic": "/ˌvɛdʒɪˈtɛəriən/"
+                },
+                {
+                  "word": "cook",
+                  "meaningVi": "nấu ăn",
+                  "exampleEn": "I love to cook.",
+                  "phonetic": "/kʊk/"
+                }
+              ]
+            },
+            {
+              "id": "a8_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Pho is a Vietnamese noodle soup. The ingredients are fresh beef, rice noodles, and herbs. It has a sweet and savory taste. We also have vegetarian pho with no meat.",
+              "questions": [
+                {
+                  "id": "q13",
+                  "questionType": "multipleChoice",
+                  "promptText": "What type of dish is pho?",
+                  "options": ["fried rice", "noodle soup", "salad", "stir-fry"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "q14",
+                  "questionType": "multipleChoice",
+                  "promptText": "What taste does pho have?",
+                  "options": ["spicy and sour", "sweet and savory", "bitter and salty", "bland and mild"],
+                  "correctIndex": 1
+                }
+              ]
+            },
+            {
+              "id": "a8_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giải thích món ăn Việt cho khách bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a tourist curious about what is in Vietnamese dishes",
+              "studentRole": "a student proudly explaining Vietnamese cuisine",
+              "scenario": "Explain your favorite Vietnamese dish to the tourist. Describe the ingredients and the taste.",
+              "targetVocabulary": ["ingredients", "fresh", "sweet", "vegetarian", "cook"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a8_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về ẩm thực",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w19",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "We use ___ vegetables every day. (tươi)",
+                  "answer": "fresh",
+                  "hintVi": "tươi"
+                },
+                {
+                  "id": "w20",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Bạn có món ăn chay không?",
+                  "acceptedAnswers": ["Do you have any vegetarian dishes?", "Do you have vegetarian food?"]
+                },
+                {
+                  "id": "w21",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["cook", "can", "many", "grandmother", "My", "dishes"],
+                  "correctSentence": "My grandmother can cook many dishes"
+                }
+              ]
+            },
+            {
+              "id": "a8_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq21",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Nguyên liệu\" in English is:",
+                  "options": ["recipe", "ingredients", "cooking", "flavor"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq22",
+                  "questionType": "typeAnswer",
+                  "promptText": "We use ___ vegetables every day. (tươi)",
+                  "acceptedAnswers": ["fresh"],
+                  "hintVi": "tươi"
+                },
+                {
+                  "id": "rq23",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Ăn chay\" in English is:",
+                  "options": ["organic", "healthy", "vegetarian", "natural"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5_directions",
+      "titleKey": "Directions & Places",
+      "descriptionKey": "Chỉ đường và hỏi địa điểm cho khách du lịch",
+      "cefrLevel": "a1",
+      "missions": [
+        {
+          "id": "m9_give_directions",
+          "unitId": "u5_directions",
+          "titleKey": "Give Directions",
+          "descriptionKey": "Chỉ đường cho khách tìm điểm đến",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a lost tourist trying to find the market",
+          "studentRole": "a helpful local student giving directions",
+          "scenario": "A tourist is lost and asks you how to get to the local market. Give them clear directions.",
+          "targetVocabulary": [
+            {
+              "word": "turn left",
+              "meaningVi": "rẽ trái",
+              "exampleEn": "Turn left at the big tree.",
+              "exampleVi": "Rẽ trái tại cây to.",
+              "phonetic": "/tɜːrn lɛft/"
+            },
+            {
+              "word": "turn right",
+              "meaningVi": "rẽ phải",
+              "exampleEn": "Turn right at the school.",
+              "exampleVi": "Rẽ phải tại trường học.",
+              "phonetic": "/tɜːrn raɪt/"
+            },
+            {
+              "word": "straight",
+              "meaningVi": "đi thẳng",
+              "exampleEn": "Go straight for two minutes.",
+              "exampleVi": "Đi thẳng khoảng hai phút.",
+              "phonetic": "/streɪt/"
+            },
+            {
+              "word": "market",
+              "meaningVi": "chợ",
+              "exampleEn": "The market is near the bridge.",
+              "exampleVi": "Chợ gần cái cầu.",
+              "phonetic": "/ˈmɑːrkɪt/"
+            },
+            {
+              "word": "bridge",
+              "meaningVi": "cầu",
+              "exampleEn": "Cross the bridge and turn left.",
+              "exampleVi": "Qua cầu rồi rẽ trái.",
+              "phonetic": "/brɪdʒ/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a9_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "turn left",
+                  "meaningVi": "rẽ trái",
+                  "exampleEn": "Turn left here.",
+                  "phonetic": "/tɜːrn lɛft/"
+                },
+                {
+                  "word": "turn right",
+                  "meaningVi": "rẽ phải",
+                  "exampleEn": "Turn right at school.",
+                  "phonetic": "/tɜːrn raɪt/"
+                },
+                {
+                  "word": "straight",
+                  "meaningVi": "đi thẳng",
+                  "exampleEn": "Go straight ahead.",
+                  "phonetic": "/streɪt/"
+                },
+                {
+                  "word": "market",
+                  "meaningVi": "chợ",
+                  "exampleEn": "The market is there.",
+                  "phonetic": "/ˈmɑːrkɪt/"
+                },
+                {
+                  "word": "bridge",
+                  "meaningVi": "cầu",
+                  "exampleEn": "Cross the bridge.",
+                  "phonetic": "/brɪdʒ/"
+                }
+              ]
+            },
+            {
+              "id": "a9_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Excuse me, how do I get to the market? Go straight for two minutes. Then turn right at the school. Cross the bridge and the market is on your left.",
+              "questions": [
+                {
+                  "id": "q15",
+                  "questionType": "multipleChoice",
+                  "promptText": "After going straight, where do you turn?",
+                  "options": ["turn left at the tree", "turn right at the school", "turn left at the bridge", "go straight more"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "q16",
+                  "questionType": "multipleChoice",
+                  "promptText": "What do you cross to reach the market?",
+                  "options": ["a road", "a river", "a bridge", "a field"],
+                  "correctIndex": 2
+                }
+              ]
+            },
+            {
+              "id": "a9_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Chỉ đường cho khách du lịch bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a lost tourist asking for directions to the market",
+              "studentRole": "a helpful student giving clear directions",
+              "scenario": "The tourist is lost and needs to find the market. Give them step-by-step directions from your school.",
+              "targetVocabulary": ["turn left", "turn right", "straight", "market", "bridge"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a9_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết câu chỉ đường",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w22",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "Go ___ for two minutes. (thẳng)",
+                  "answer": "straight",
+                  "hintVi": "thẳng"
+                },
+                {
+                  "id": "w23",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Qua cầu rồi rẽ trái.",
+                  "acceptedAnswers": ["Cross the bridge and turn left.", "Cross the bridge then turn left."]
+                },
+                {
+                  "id": "w24",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["right", "at", "Turn", "school", "the"],
+                  "correctSentence": "Turn right at the school"
+                }
+              ]
+            },
+            {
+              "id": "a9_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq24",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Rẽ trái\" in English is:",
+                  "options": ["go straight", "turn right", "turn left", "stop here"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "rq25",
+                  "questionType": "typeAnswer",
+                  "promptText": "Go ___ for two minutes. (thẳng)",
+                  "acceptedAnswers": ["straight"],
+                  "hintVi": "thẳng"
+                },
+                {
+                  "id": "rq26",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Cầu\" in English is:",
+                  "options": ["road", "river", "bridge", "market"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "m10_tourist_spots",
+          "unitId": "u5_directions",
+          "titleKey": "Tourist Spots",
+          "descriptionKey": "Giới thiệu địa điểm du lịch ở vùng quê",
+          "cefrLevel": "a1",
+          "estimatedMinutes": 15,
+          "aiRole": "a tourist planning to visit local attractions",
+          "studentRole": "a student recommending places to visit nearby",
+          "scenario": "A tourist wants to know what interesting places are near your village. Tell them about local attractions and how far they are.",
+          "targetVocabulary": [
+            {
+              "word": "far",
+              "meaningVi": "xa",
+              "exampleEn": "Is the waterfall far from here?",
+              "exampleVi": "Thác nước có xa đây không?",
+              "phonetic": "/fɑːr/"
+            },
+            {
+              "word": "near",
+              "meaningVi": "gần",
+              "exampleEn": "The rice fields are very near.",
+              "exampleVi": "Cánh đồng lúa rất gần.",
+              "phonetic": "/nɪər/"
+            },
+            {
+              "word": "walk",
+              "meaningVi": "đi bộ",
+              "exampleEn": "You can walk there in ten minutes.",
+              "exampleVi": "Bạn có thể đi bộ đến đó trong mười phút.",
+              "phonetic": "/wɔːk/"
+            },
+            {
+              "word": "beautiful",
+              "meaningVi": "đẹp",
+              "exampleEn": "The view from the hill is beautiful.",
+              "exampleVi": "Cảnh nhìn từ đồi rất đẹp.",
+              "phonetic": "/ˈbjuːtɪfəl/"
+            },
+            {
+              "word": "visit",
+              "meaningVi": "thăm / đến thăm",
+              "exampleEn": "Many tourists visit this temple.",
+              "exampleVi": "Nhiều du khách thăm ngôi chùa này.",
+              "phonetic": "/ˈvɪzɪt/"
+            }
+          ],
+          "activities": [
+            {
+              "id": "a10_vocab",
+              "type": "vocabWarmup",
+              "titleKey": "Learn New Words",
+              "instructionKey": "Nhấn vào thẻ để xem nghĩa tiếng Việt",
+              "estimatedSeconds": 120,
+              "vocabItems": [
+                {
+                  "word": "far",
+                  "meaningVi": "xa",
+                  "exampleEn": "Is it far?",
+                  "phonetic": "/fɑːr/"
+                },
+                {
+                  "word": "near",
+                  "meaningVi": "gần",
+                  "exampleEn": "It is very near.",
+                  "phonetic": "/nɪər/"
+                },
+                {
+                  "word": "walk",
+                  "meaningVi": "đi bộ",
+                  "exampleEn": "Let's walk there.",
+                  "phonetic": "/wɔːk/"
+                },
+                {
+                  "word": "beautiful",
+                  "meaningVi": "đẹp",
+                  "exampleEn": "Very beautiful!",
+                  "phonetic": "/ˈbjuːtɪfəl/"
+                },
+                {
+                  "word": "visit",
+                  "meaningVi": "thăm",
+                  "exampleEn": "I want to visit.",
+                  "phonetic": "/ˈvɪzɪt/"
+                }
+              ]
+            },
+            {
+              "id": "a10_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Near our village there are many beautiful places. The rice fields are very near — just five minutes by walk. The old temple is about two kilometers away. Many tourists visit it every day.",
+              "questions": [
+                {
+                  "id": "q17",
+                  "questionType": "multipleChoice",
+                  "promptText": "How far are the rice fields?",
+                  "options": ["two kilometers", "ten minutes walk", "five minutes walk", "one kilometer"],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "q18",
+                  "questionType": "multipleChoice",
+                  "promptText": "What do many tourists visit?",
+                  "options": ["the market", "the school", "the rice fields", "the old temple"],
+                  "correctIndex": 3
+                }
+              ]
+            },
+            {
+              "id": "a10_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giới thiệu điểm du lịch bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a tourist who wants to explore the local area and asks about nearby attractions",
+              "studentRole": "a student recommending beautiful places near the village",
+              "scenario": "Tell the tourist about interesting places near your village — rice fields, a temple, a waterfall. Say how far they are and how to get there.",
+              "targetVocabulary": ["far", "near", "walk", "beautiful", "visit"],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a10_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về địa điểm du lịch",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w25",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "You can ___ there in ten minutes. (đi bộ)",
+                  "answer": "walk",
+                  "hintVi": "đi bộ"
+                },
+                {
+                  "id": "w26",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Nhiều du khách thăm ngôi chùa này.",
+                  "acceptedAnswers": ["Many tourists visit this temple.", "Many tourists visit the temple."]
+                },
+                {
+                  "id": "w27",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": ["fields", "are", "rice", "The", "near", "very"],
+                  "correctSentence": "The rice fields are very near"
+                }
+              ]
+            },
+            {
+              "id": "a10_quiz",
+              "type": "reviewQuiz",
+              "titleKey": "Review Quiz",
+              "instructionKey": "Kiểm tra lại kiến thức",
+              "estimatedSeconds": 120,
+              "questions": [
+                {
+                  "id": "rq27",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Gần\" in English is:",
+                  "options": ["far", "near", "next", "close to"],
+                  "correctIndex": 1
+                },
+                {
+                  "id": "rq28",
+                  "questionType": "typeAnswer",
+                  "promptText": "Many tourists ___ this temple. (thăm)",
+                  "acceptedAnswers": ["visit"],
+                  "hintVi": "thăm/đến thăm"
+                },
+                {
+                  "id": "rq29",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Đẹp\" in English is:",
+                  "options": ["big", "old", "beautiful", "green"],
+                  "correctIndex": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
