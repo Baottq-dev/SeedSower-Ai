@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:seedsower_ai/core/di/providers.dart';
+import 'package:seedsower_ai/database/app_database.dart';
 import 'package:seedsower_ai/features/ai_pipeline/data/services/conversation_pipeline.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/models/conversation_turn_event.dart';
 import 'package:seedsower_ai/features/ai_pipeline/presentation/providers/pipeline_providers.dart';
@@ -21,11 +24,13 @@ void main() {
   late MockConversationPipeline mockPipeline;
   late MockAudioPlayer mockPlayer;
   late StreamController<ConversationTurnEvent> eventController;
+  late AppDatabase db;
 
   setUp(() {
     mockPipeline = MockConversationPipeline();
     mockPlayer = MockAudioPlayer();
     eventController = StreamController<ConversationTurnEvent>.broadcast();
+    db = AppDatabase.forTesting(NativeDatabase.memory());
 
     when(() => mockPipeline.turnEvents).thenAnswer((_) => eventController.stream);
     when(() => mockPipeline.sendText(any())).thenAnswer((_) async {});
@@ -39,8 +44,9 @@ void main() {
     when(() => mockPlayer.dispose()).thenAnswer((_) async {});
   });
 
-  tearDown(() {
-    eventController.close();
+  tearDown(() async {
+    await eventController.close();
+    await db.close();
   });
 
   Widget buildApp() {
@@ -48,6 +54,7 @@ void main() {
       overrides: [
         conversationPipelineProvider.overrideWithValue(mockPipeline),
         audioPlayerFactoryProvider.overrideWithValue(() => mockPlayer),
+        appDatabaseProvider.overrideWithValue(db),
       ],
       child: const MaterialApp(
         localizationsDelegates: [

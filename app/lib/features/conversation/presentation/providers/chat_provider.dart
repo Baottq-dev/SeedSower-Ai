@@ -6,6 +6,10 @@ import 'package:seedsower_ai/features/ai_pipeline/domain/models/conversation_tur
 import 'package:seedsower_ai/features/ai_pipeline/presentation/providers/pipeline_providers.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_message.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_state.dart';
+import 'package:seedsower_ai/features/memory/data/memory_repository.dart';
+import 'package:seedsower_ai/features/memory/data/services/session_summarizer.dart';
+import 'package:seedsower_ai/features/memory/domain/models/student_memory.dart';
+import 'package:seedsower_ai/features/memory/presentation/providers/memory_providers.dart';
 
 /// Factory for creating [AudioPlayer] instances (injectable for tests).
 typedef AudioPlayerFactory = AudioPlayer Function();
@@ -26,18 +30,35 @@ class ChatNotifier extends Notifier<ChatViewState> {
   StreamSubscription<ConversationTurnEvent>? _subscription;
   AudioPlayer? _player;
   int _messageCounter = 0;
+  int _turnCount = 0;
+
+  /// Eagerly captured in [build] so they're available inside [ref.onDispose]
+  /// (where [ref.read] is forbidden).
+  late MemoryRepository _memoryRepo;
+  late DeterministicSummarizer _summarizer;
+
+  /// Handle for the active memory session. Null until the first student
+  /// interaction (lazy start so opening the Chat tab alone doesn't create a
+  /// session row).
+  SessionHandle? _sessionHandle;
+
+  /// Accumulates student utterances for keyword extraction on session end.
+  final List<String> _studentUtterances = [];
 
   @override
   ChatViewState build() {
     final pipeline = ref.watch(conversationPipelineProvider);
     final createPlayer = ref.watch(audioPlayerFactoryProvider);
     _player = createPlayer();
+    _memoryRepo = ref.read(memoryRepositoryProvider);
+    _summarizer = ref.read(sessionSummarizerProvider);
 
     _subscription = pipeline.turnEvents.listen(_handleEvent);
 
     ref.onDispose(() {
       _subscription?.cancel();
       _player?.dispose();
+      _endSession();
     });
 
     return const ChatViewState();
@@ -47,19 +68,30 @@ class ChatNotifier extends Notifier<ChatViewState> {
   Future<void> sendText(String text) async {
     if (text.trim().isEmpty) return;
 
+    final trimmed = text.trim();
+
+    // Lazy-start session on first interaction.
+    await _ensureSession();
+
+    _studentUtterances.add(trimmed);
+    _turnCount++;
+
     // Add student message immediately.
     _addMessage(StudentMessage(
       id: _nextId(),
-      text: text.trim(),
+      text: trimmed,
       timestamp: DateTime.now(),
     ));
 
     final pipeline = ref.read(conversationPipelineProvider);
-    await pipeline.sendText(text.trim());
+    await pipeline.sendText(trimmed);
   }
 
   /// Start voice recording.
   Future<void> startRecording() async {
+    // Lazy-start session on first interaction.
+    await _ensureSession();
+
     final pipeline = ref.read(conversationPipelineProvider);
     await pipeline.startRecording();
   }
@@ -90,9 +122,13 @@ class ChatNotifier extends Notifier<ChatViewState> {
 
   /// Reset the conversation history.
   void resetConversation() {
+    _endSession();
+
     final pipeline = ref.read(conversationPipelineProvider);
     pipeline.resetConversation();
     _messageCounter = 0;
+    _turnCount = 0;
+    _studentUtterances.clear();
     state = const ChatViewState();
   }
 
@@ -109,6 +145,8 @@ class ChatNotifier extends Notifier<ChatViewState> {
         state = state.copyWith(phase: const ChatTranscribing());
 
       case TurnTranscribed(:final text):
+        _studentUtterances.add(text);
+        _turnCount++;
         _addMessage(StudentMessage(
           id: _nextId(),
           text: text,
@@ -136,7 +174,8 @@ class ChatNotifier extends Notifier<ChatViewState> {
         state = state.copyWith(phase: const ChatSpeaking());
 
       case TurnAudioReady(:final audioPath):
-        // Update the last AI message with the audio path.
+        // Update the last AI message with the audio path so the play button appears.
+        // Audio is NOT auto-played — user taps the play button manually.
         final messages = List<ChatMessage>.of(state.messages);
         for (var i = messages.length - 1; i >= 0; i--) {
           if (messages[i] is AiMessage) {
@@ -151,9 +190,6 @@ class ChatNotifier extends Notifier<ChatViewState> {
           }
         }
         state = state.copyWith(messages: messages);
-        // Auto-play the audio. unawaited: _handleEvent is a sync stream callback.
-        // playAudio has its own finally block that resets phase to ChatReady.
-        unawaited(playAudio(audioPath));
 
       case TurnComplete():
         state = state.copyWith(phase: const ChatReady());
@@ -197,6 +233,52 @@ class ChatNotifier extends Notifier<ChatViewState> {
   String _nextId() {
     _messageCounter++;
     return 'msg_$_messageCounter';
+  }
+
+  // ------------------------------------------------------------------
+  // Session lifecycle
+  // ------------------------------------------------------------------
+
+  /// Lazily starts a memory session row on first student interaction.
+  Future<void> _ensureSession() async {
+    if (_sessionHandle != null) return;
+    try {
+      _sessionHandle = await _memoryRepo.startSession(
+        mode: SessionMode.freeChat,
+      );
+    } catch (_) {
+      // Memory must never block the conversation.
+    }
+  }
+
+  /// Ends the current session (if any), extracting topic keywords from
+  /// accumulated student utterances. Fire-and-forget.
+  void _endSession() {
+    final handle = _sessionHandle;
+    if (handle == null) return;
+    _sessionHandle = null;
+
+    final keywords = _summarizer.extractKeywords(_studentUtterances);
+    final turns = _turnCount;
+
+    // Intentionally not awaited — session write must never block dispose.
+    unawaited(_endSessionSafe(handle, keywords, turns));
+  }
+
+  Future<void> _endSessionSafe(
+    SessionHandle handle,
+    List<String> keywords,
+    int turns,
+  ) async {
+    try {
+      await _memoryRepo.endSession(
+        handle,
+        topicKeywords: keywords,
+        turnCount: turns,
+      );
+    } catch (_) {
+      // Memory must never block the conversation.
+    }
   }
 }
 
