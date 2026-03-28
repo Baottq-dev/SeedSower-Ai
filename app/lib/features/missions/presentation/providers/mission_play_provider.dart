@@ -1,6 +1,13 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:seedsower_ai/core/error/result.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_state.dart';
+import 'package:seedsower_ai/features/memory/data/memory_repository.dart';
+import 'package:seedsower_ai/features/memory/domain/models/error_category.dart';
+import 'package:seedsower_ai/features/memory/domain/models/student_memory.dart'
+    show SessionMode;
+import 'package:seedsower_ai/features/memory/presentation/providers/memory_providers.dart';
 import 'package:seedsower_ai/features/missions/data/repositories/mission_repository.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission_play_state.dart';
@@ -15,9 +22,12 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
   MissionRepository get _repo => ref.read(missionRepositoryProvider);
   VocabularyService get _vocabService => ref.read(vocabularyServiceProvider);
+  MemoryRepository get _memoryRepo => ref.read(memoryRepositoryProvider);
 
   DateTime? _startTime;
   final List<double> _activityScores = [];
+  SessionHandle? _sessionHandle;
+  int _turnCount = 0;
 
   /// Load a mission and transition to the intro screen.
   Future<void> loadMission(String missionId, CefrLevel level) async {
@@ -36,6 +46,11 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
     _startTime = DateTime.now();
     _activityScores.clear();
+    _turnCount = 0;
+
+    // Start a memory session row (fire-and-forget).
+    unawaited(_startSession(current.mission.id));
+
     _goToActivity(current.mission, 0);
   }
 
@@ -45,6 +60,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
     if (current is! ActivityInProgress) return;
 
     _activityScores.add(activityScore);
+    _turnCount++;
     final nextIndex = current.activityIndex + 1;
 
     if (nextIndex < current.mission.activities.length) {
@@ -64,6 +80,24 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
       activityIndex: current.activityIndex,
       activity: current.activity,
       activityState: newState,
+    );
+  }
+
+  /// Record a wrong answer in long-term memory. Fire-and-forget — a failed
+  /// write must never block mission play.
+  ///
+  /// [categoryKey] is the raw string from the JSON `errorCategory` field.
+  /// When null the answer doesn't map to a tracked grammar pattern.
+  /// [wrong] and [right] are short example strings (truncated by DAO).
+  void recordMistake({
+    required String? categoryKey,
+    String? wrong,
+    String? right,
+  }) {
+    if (categoryKey == null) return;
+    final category = ErrorCategory.fromStorageKey(categoryKey);
+    unawaited(
+      _memoryRepo.recordError(category, wrong: wrong, right: right),
     );
   }
 
@@ -118,6 +152,9 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
       );
     }
 
+    // End memory session (fire-and-forget).
+    _endSession(mission);
+
     state = MissionSummary(
       mission: mission,
       score: avgScore,
@@ -126,6 +163,47 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
       timeSpentSeconds: elapsed,
       newVocabLearned: mission.targetVocabulary,
     );
+  }
+
+  /// Ends the memory session row with topic keywords extracted from the
+  /// mission's target vocabulary.
+  void _endSession(Mission mission) {
+    final handle = _sessionHandle;
+    if (handle == null) return;
+    _sessionHandle = null;
+
+    final keywords =
+        mission.targetVocabulary.take(5).map((v) => v.word).toList();
+    final turns = _turnCount;
+
+    unawaited(_endSessionSafe(handle, keywords, turns));
+  }
+
+  Future<void> _endSessionSafe(
+    SessionHandle handle,
+    List<String> keywords,
+    int turns,
+  ) async {
+    try {
+      await _memoryRepo.endSession(
+        handle,
+        topicKeywords: keywords,
+        turnCount: turns,
+      );
+    } catch (_) {
+      // Memory must never block mission play.
+    }
+  }
+
+  Future<void> _startSession(String missionId) async {
+    try {
+      _sessionHandle = await _memoryRepo.startSession(
+        mode: SessionMode.mission,
+        missionId: missionId,
+      );
+    } catch (_) {
+      // Memory must never block mission play.
+    }
   }
 
   ActivityState _initialStateFor(MissionActivity activity) {
