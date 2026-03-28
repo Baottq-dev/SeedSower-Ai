@@ -191,6 +191,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ttsModelLabel => 'Text to Speech (TTS)';
 
   @override
+  String get ttsViModelLabel => 'Vietnamese TTS (Piper)';
+
+  @override
   String get micPermissionTitle => 'Microphone Access';
 
   @override
@@ -245,6 +248,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modelsLoading => 'Loading AI models...';
+
+  @override
+  String get slmWarmingUp => 'Preparing AI — first load takes 1-2 min…';
 
   @override
   String get playAudio => 'Play audio';
@@ -528,4 +534,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get missionTouristSpots => 'Tourist Spots';
+
+  @override
+  String get memorySettingsTitle => 'Learning Memory';
+
+  @override
+  String get memoryProfileSection => 'Profile';
+
+  @override
+  String get memoryDisplayName => 'Display Name (optional)';
+
+  @override
+  String get memoryDisplayNameHint => 'Your name (seen only by you)';
+
+  @override
+  String get memoryPrivacyNote =>
+      'Your name is stored on this device only and helps the AI personalize lessons.';
+
+  @override
+  String get memoryClearAll => 'Clear All Memory';
+
+  @override
+  String get memoryClearConfirmTitle => 'Clear Memory?';
+
+  @override
+  String get memoryClearConfirmMessage =>
+      'This will delete your learning profile, error history, and session records. This cannot be undone.';
+
+  @override
+  String get memoryClearConfirmYes => 'Clear';
+
+  @override
+  String get memoryClearSuccess => 'Memory cleared.';
+
+  @override
+  String get memoryErrorHistory => 'Error History';
+
+  @override
+  String get memoryErrorEmpty => 'No errors recorded yet.';
+
+  @override
+  String get memoryRecentSessions => 'Recent Sessions';
+
+  @override
+  String get memorySessionEmpty => 'No sessions recorded yet.';
+
+  @override
+  String get memorySessionFreeChat => 'Free Chat';
+
+  @override
+  String get memorySessionMission => 'Mission';
+
+  @override
+  String get memorySessionScan => 'Scan';
+
+  @override
+  String memorySessionTurns(int count) {
+    return '$count turns';
+  }
+
+  @override
+  String get memorySaved => 'Saved';
 }

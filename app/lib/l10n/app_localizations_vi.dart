@@ -191,6 +191,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ttsModelLabel => 'Chuyển văn bản thành giọng nói (TTS)';
 
   @override
+  String get ttsViModelLabel => 'Giọng nói Tiếng Việt (Piper)';
+
+  @override
   String get micPermissionTitle => 'Quyền truy cập Microphone';
 
   @override
@@ -245,6 +248,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get modelsLoading => 'Đang tải mô hình AI...';
+
+  @override
+  String get slmWarmingUp => 'Đang chuẩn bị AI — lần đầu mất 1-2 phút…';
 
   @override
   String get playAudio => 'Phát âm thanh';
@@ -529,4 +535,65 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get missionTouristSpots => 'Địa điểm du lịch';
+
+  @override
+  String get memorySettingsTitle => 'Bộ nhớ học tập';
+
+  @override
+  String get memoryProfileSection => 'Hồ sơ';
+
+  @override
+  String get memoryDisplayName => 'Tên hiển thị (tùy chọn)';
+
+  @override
+  String get memoryDisplayNameHint => 'Tên bạn (chỉ bạn thấy)';
+
+  @override
+  String get memoryPrivacyNote =>
+      'Tên chỉ lưu trên thiết bị này, giúp AI cá nhân hóa bài học.';
+
+  @override
+  String get memoryClearAll => 'Xóa toàn bộ bộ nhớ';
+
+  @override
+  String get memoryClearConfirmTitle => 'Xóa bộ nhớ?';
+
+  @override
+  String get memoryClearConfirmMessage =>
+      'Thao tác này sẽ xóa hồ sơ, lịch sử lỗi và phiên học. Không thể hoàn tác.';
+
+  @override
+  String get memoryClearConfirmYes => 'Xóa';
+
+  @override
+  String get memoryClearSuccess => 'Đã xóa bộ nhớ.';
+
+  @override
+  String get memoryErrorHistory => 'Lịch sử lỗi';
+
+  @override
+  String get memoryErrorEmpty => 'Chưa ghi nhận lỗi nào.';
+
+  @override
+  String get memoryRecentSessions => 'Phiên gần đây';
+
+  @override
+  String get memorySessionEmpty => 'Chưa có phiên nào.';
+
+  @override
+  String get memorySessionFreeChat => 'Trò chuyện tự do';
+
+  @override
+  String get memorySessionMission => 'Nhiệm vụ';
+
+  @override
+  String get memorySessionScan => 'Quét';
+
+  @override
+  String memorySessionTurns(int count) {
+    return '$count lượt';
+  }
+
+  @override
+  String get memorySaved => 'Đã lưu';
 }

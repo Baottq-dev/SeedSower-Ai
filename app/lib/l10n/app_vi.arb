@@ -52,6 +52,7 @@
   "sttModelLabel": "Nhận dạng giọng nói (STT)",
   "slmModelLabel": "Mô hình ngôn ngữ (SLM)",
   "ttsModelLabel": "Chuyển văn bản thành giọng nói (TTS)",
+  "ttsViModelLabel": "Giọng nói Tiếng Việt (Piper)",
 
   "micPermissionTitle": "Quyền truy cập Microphone",
   "micPermissionMessage": "Ứng dụng cần truy cập microphone để nghe bạn nói tiếng Anh.",
@@ -72,6 +73,7 @@
   "aiThinking": "Đang suy nghĩ...",
   "aiSpeaking": "Đang phát âm...",
   "modelsLoading": "Đang tải mô hình AI...",
+  "slmWarmingUp": "Đang chuẩn bị AI — lần đầu mất 1-2 phút…",
   "playAudio": "Phát âm thanh",
   "injectionBlocked": "Hãy hỏi câu hỏi liên quan đến học tiếng Anh nhé!",
   "contentFiltered": "Tin nhắn không phù hợp đã bị lọc.",
@@ -173,5 +175,28 @@
   "missionOrderFood": "Gọi món Việt Nam",
   "missionExplainFood": "Giải thích ẩm thực Việt",
   "missionGiveDirections": "Chỉ đường cho khách",
-  "missionTouristSpots": "Địa điểm du lịch"
+  "missionTouristSpots": "Địa điểm du lịch",
+
+  "memorySettingsTitle": "Bộ nhớ học tập",
+  "memoryProfileSection": "Hồ sơ",
+  "memoryDisplayName": "Tên hiển thị (tùy chọn)",
+  "memoryDisplayNameHint": "Tên bạn (chỉ bạn thấy)",
+  "memoryPrivacyNote": "Tên chỉ lưu trên thiết bị này, giúp AI cá nhân hóa bài học.",
+  "memoryClearAll": "Xóa toàn bộ bộ nhớ",
+  "memoryClearConfirmTitle": "Xóa bộ nhớ?",
+  "memoryClearConfirmMessage": "Thao tác này sẽ xóa hồ sơ, lịch sử lỗi và phiên học. Không thể hoàn tác.",
+  "memoryClearConfirmYes": "Xóa",
+  "memoryClearSuccess": "Đã xóa bộ nhớ.",
+  "memoryErrorHistory": "Lịch sử lỗi",
+  "memoryErrorEmpty": "Chưa ghi nhận lỗi nào.",
+  "memoryRecentSessions": "Phiên gần đây",
+  "memorySessionEmpty": "Chưa có phiên nào.",
+  "memorySessionFreeChat": "Trò chuyện tự do",
+  "memorySessionMission": "Nhiệm vụ",
+  "memorySessionScan": "Quét",
+  "memorySessionTurns": "{count} lượt",
+  "@memorySessionTurns": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "memorySaved": "Đã lưu"
 }

@@ -108,6 +108,7 @@
   "sttModelLabel": "Speech Recognition (STT)",
   "slmModelLabel": "Language Model (SLM)",
   "ttsModelLabel": "Text to Speech (TTS)",
+  "ttsViModelLabel": "Vietnamese TTS (Piper)",
 
   "micPermissionTitle": "Microphone Access",
   "micPermissionMessage": "The app needs microphone access to hear you speak English.",
@@ -128,6 +129,7 @@
   "aiThinking": "Thinking...",
   "aiSpeaking": "Speaking...",
   "modelsLoading": "Loading AI models...",
+  "slmWarmingUp": "Preparing AI — first load takes 1-2 min…",
   "playAudio": "Play audio",
   "injectionBlocked": "Please ask an English learning question!",
   "contentFiltered": "Inappropriate content was filtered.",
@@ -235,5 +237,28 @@
   "missionOrderFood": "Order Vietnamese Food",
   "missionExplainFood": "Vietnamese Food Explained",
   "missionGiveDirections": "Give Directions",
-  "missionTouristSpots": "Tourist Spots"
+  "missionTouristSpots": "Tourist Spots",
+
+  "memorySettingsTitle": "Learning Memory",
+  "memoryProfileSection": "Profile",
+  "memoryDisplayName": "Display Name (optional)",
+  "memoryDisplayNameHint": "Your name (seen only by you)",
+  "memoryPrivacyNote": "Your name is stored on this device only and helps the AI personalize lessons.",
+  "memoryClearAll": "Clear All Memory",
+  "memoryClearConfirmTitle": "Clear Memory?",
+  "memoryClearConfirmMessage": "This will delete your learning profile, error history, and session records. This cannot be undone.",
+  "memoryClearConfirmYes": "Clear",
+  "memoryClearSuccess": "Memory cleared.",
+  "memoryErrorHistory": "Error History",
+  "memoryErrorEmpty": "No errors recorded yet.",
+  "memoryRecentSessions": "Recent Sessions",
+  "memorySessionEmpty": "No sessions recorded yet.",
+  "memorySessionFreeChat": "Free Chat",
+  "memorySessionMission": "Mission",
+  "memorySessionScan": "Scan",
+  "memorySessionTurns": "{count} turns",
+  "@memorySessionTurns": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "memorySaved": "Saved"
 }

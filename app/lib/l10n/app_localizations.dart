@@ -404,6 +404,12 @@ abstract class AppLocalizations {
   /// **'Text to Speech (TTS)'**
   String get ttsModelLabel;
 
+  /// No description provided for @ttsViModelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnamese TTS (Piper)'**
+  String get ttsViModelLabel;
+
   /// No description provided for @micPermissionTitle.
   ///
   /// In en, this message translates to:
@@ -511,6 +517,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading AI models...'**
   String get modelsLoading;
+
+  /// No description provided for @slmWarmingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing AI — first load takes 1-2 min…'**
+  String get slmWarmingUp;
 
   /// No description provided for @playAudio.
   ///
@@ -1057,6 +1069,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tourist Spots'**
   String get missionTouristSpots;
+
+  /// No description provided for @memorySettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Memory'**
+  String get memorySettingsTitle;
+
+  /// No description provided for @memoryProfileSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get memoryProfileSection;
+
+  /// No description provided for @memoryDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name (optional)'**
+  String get memoryDisplayName;
+
+  /// No description provided for @memoryDisplayNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (seen only by you)'**
+  String get memoryDisplayNameHint;
+
+  /// No description provided for @memoryPrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name is stored on this device only and helps the AI personalize lessons.'**
+  String get memoryPrivacyNote;
+
+  /// No description provided for @memoryClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Memory'**
+  String get memoryClearAll;
+
+  /// No description provided for @memoryClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Memory?'**
+  String get memoryClearConfirmTitle;
+
+  /// No description provided for @memoryClearConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete your learning profile, error history, and session records. This cannot be undone.'**
+  String get memoryClearConfirmMessage;
+
+  /// No description provided for @memoryClearConfirmYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get memoryClearConfirmYes;
+
+  /// No description provided for @memoryClearSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory cleared.'**
+  String get memoryClearSuccess;
+
+  /// No description provided for @memoryErrorHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Error History'**
+  String get memoryErrorHistory;
+
+  /// No description provided for @memoryErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No errors recorded yet.'**
+  String get memoryErrorEmpty;
+
+  /// No description provided for @memoryRecentSessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Sessions'**
+  String get memoryRecentSessions;
+
+  /// No description provided for @memorySessionEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sessions recorded yet.'**
+  String get memorySessionEmpty;
+
+  /// No description provided for @memorySessionFreeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Chat'**
+  String get memorySessionFreeChat;
+
+  /// No description provided for @memorySessionMission.
+  ///
+  /// In en, this message translates to:
+  /// **'Mission'**
+  String get memorySessionMission;
+
+  /// No description provided for @memorySessionScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get memorySessionScan;
+
+  /// No description provided for @memorySessionTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} turns'**
+  String memorySessionTurns(int count);
+
+  /// No description provided for @memorySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get memorySaved;
 }
 
 class _AppLocalizationsDelegate
