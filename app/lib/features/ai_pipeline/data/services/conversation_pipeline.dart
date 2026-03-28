@@ -5,12 +5,16 @@ import 'dart:io';
 import 'package:seedsower_ai/core/error/failures.dart';
 import 'package:seedsower_ai/core/safety/content_filter.dart';
 import 'package:seedsower_ai/core/safety/prompt_guard.dart';
+import 'package:seedsower_ai/core/utils/text_segmenter.dart';
 import 'package:seedsower_ai/features/ai_pipeline/data/prompt_templates.dart';
 import 'package:seedsower_ai/features/ai_pipeline/data/services/model_manager.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/models/pipeline_phase.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/models/conversation_turn_event.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/slm_repository.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/stt_repository.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/tts_repository.dart';
+import 'package:seedsower_ai/features/memory/data/memory_repository.dart';
+import 'package:seedsower_ai/features/memory/data/services/memory_injector.dart';
 
 /// Orchestrates a full conversation turn: STT → SLM → TTS.
 ///
@@ -26,6 +30,8 @@ class ConversationPipeline {
     required TtsRepository ttsRepository,
     required ContentFilter contentFilter,
     required PromptGuard promptGuard,
+    MemoryRepository? memoryRepository,
+    MemoryInjector? memoryInjector,
     String systemPrompt = PromptTemplates.conversationRoleplay,
   })  : _modelManager = modelManager,
         _stt = sttRepository,
@@ -33,6 +39,8 @@ class ConversationPipeline {
         _tts = ttsRepository,
         _contentFilter = contentFilter,
         _promptGuard = promptGuard,
+        _memoryRepository = memoryRepository,
+        _memoryInjector = memoryInjector,
         _systemPrompt = systemPrompt;
 
   final ModelManager _modelManager;
@@ -41,6 +49,12 @@ class ConversationPipeline {
   final TtsRepository _tts;
   final ContentFilter _contentFilter;
   final PromptGuard _promptGuard;
+
+  /// Optional long-term memory repository. When both this and
+  /// [_memoryInjector] are non-null, each turn queries the memory snapshot
+  /// and injects a `[STUDENT MEMORY]` block into the SLM system prompt.
+  final MemoryRepository? _memoryRepository;
+  final MemoryInjector? _memoryInjector;
 
   String _systemPrompt;
   bool _busy = false;
@@ -76,6 +90,12 @@ class ConversationPipeline {
   }
 
   /// Stop recording, then run the full pipeline: STT → SLM → TTS.
+  ///
+  /// STT is loaded/unloaded directly (not via [ModelManager]) so that the
+  /// SLM stays resident across turns. On a 6 GB device, STT (~500 MB) +
+  /// SLM (~3.7 GB) ≈ 4.2 GB, which fits within the ~4.3 GB available.
+  /// This avoids the 60-120s SLM reload that would otherwise happen
+  /// every turn.
   Future<void> stopAndProcess() async {
     if (!_isRecording) return; // guard against spurious calls
     _isRecording = false;
@@ -86,13 +106,33 @@ class ConversationPipeline {
       await _stt.stopRecording();
       if (_cancelled) return;
 
-      // 2. Transcribe
+      // 2. Transcribe — load STT directly, bypassing ModelManager
       _emit(const TurnTranscribing());
       final sttWatch = Stopwatch()..start();
-      await _modelManager.transitionTo(ModelManagerTarget.sttReady);
-      if (_cancelled) return;
+
+      // Ensure SLM is loaded first (turn 1 enters here from idle).
+      final phase = _modelManager.phase;
+      if (phase is PipelineIdle || phase is PipelineError) {
+        await _modelManager.transitionTo(ModelManagerTarget.slmReady);
+        final afterLoad = _modelManager.phase;
+        if (afterLoad is PipelineError) {
+          _emitError(afterLoad.failure, 'slm');
+          return;
+        }
+      }
+
+      // Load STT alongside SLM (no ModelManager — avoids SLM unload).
+      await _stt.loadModel();
+      if (_cancelled) {
+        await _stt.unloadModel();
+        return;
+      }
 
       final sttResult = await _stt.transcribeLastRecording();
+
+      // Immediately free STT RAM for headroom.
+      await _stt.unloadModel();
+
       sttWatch.stop();
       dev.log('[Benchmark] STT latency: ${sttWatch.elapsedMilliseconds}ms',
           name: 'seedsower.benchmark');
@@ -116,7 +156,7 @@ class ConversationPipeline {
 
       _emit(TurnTranscribed(text: transcriptText));
 
-      // 3. Continue with SLM + TTS
+      // 3. Continue with SLM + TTS (SLM already loaded)
       await _processText(transcriptText);
     } catch (e) {
       _emitError(e, 'stt');
@@ -192,16 +232,27 @@ class ConversationPipeline {
     }
 
     // -- SLM phase --
-    try {
-      await _modelManager.transitionTo(ModelManagerTarget.slmReady);
-    } catch (e) {
-      _emitError(e, 'slm');
-      return;
+    // On voice turns, SLM is already loaded by stopAndProcess().
+    // On text turns, SLM may need to be loaded for the first time.
+    final currentPhase = _modelManager.phase;
+    if (currentPhase is! PipelineSlmReady && currentPhase is! PipelineSlmTtsReady) {
+      try {
+        await _modelManager.transitionTo(ModelManagerTarget.slmReady);
+      } catch (e) {
+        _emitError(e, 'slm');
+        return;
+      }
+      final phase = _modelManager.phase;
+      if (phase is PipelineError) {
+        _emitError(phase.failure, 'slm');
+        return;
+      }
     }
     if (_cancelled) return;
 
-    // Build safe system prompt
+    // Build safe system prompt, then optionally inject long-term memory.
     final safePrompt = _promptGuard.buildSystemPrompt(systemPrompt);
+    final withMemory = await _withMemoryBlock(safePrompt);
 
     // Stream tokens
     final buffer = StringBuffer();
@@ -209,7 +260,7 @@ class ConversationPipeline {
     int firstTokenMs = -1;
     int tokenCount = 0;
     try {
-      await for (final token in _slm.chat(sanitized, systemPrompt: safePrompt)) {
+      await for (final token in _slm.chat(sanitized, systemPrompt: withMemory)) {
         if (_cancelled) return;
         if (firstTokenMs < 0) {
           firstTokenMs = slmWatch.elapsedMilliseconds;
@@ -218,9 +269,9 @@ class ConversationPipeline {
         }
         tokenCount++;
         buffer.write(token);
-        // Strip think blocks from partial output before surfacing to UI.
+        // Strip think blocks and [EN] tags from partial output before surfacing to UI.
         final safePartial = _contentFilter.stripThinkBlocks(buffer.toString());
-        _emit(TurnGenerating(tokensSoFar: safePartial));
+        _emit(TurnGenerating(tokensSoFar: TextSegmenter.stripTagsPartial(safePartial)));
       }
     } catch (e) {
       _emitError(e, 'slm');
@@ -248,20 +299,38 @@ class ConversationPipeline {
       return;
     }
 
-    final responseText = filterResult.text;
+    // Tagged text goes to TTS for per-segment routing.
+    // Display text has [EN]...[/EN] stripped so the user sees clean prose.
+    final taggedText = filterResult.text;
+    final displayText = TextSegmenter.stripTags(taggedText);
 
     _emit(TurnGenerated(
-      fullResponse: responseText,
+      fullResponse: displayText,
       wasFiltered: filterResult.wasFiltered,
     ));
     if (_cancelled) return;
 
-    // -- TTS phase --
+    // Mark turn complete immediately so the user can keep chatting
+    // while TTS synthesises in the background.
+    _emit(const TurnComplete());
+
+    // -- TTS phase (background) --
+    // Run TTS without blocking the next user turn.
+    unawaited(_synthesizeInBackground(taggedText));
+  }
+
+  /// Runs TTS synthesis and emits [TurnAudioReady] when done.
+  ///
+  /// Errors are silently swallowed — a missing play button is preferable
+  /// to blocking the entire conversation turn on a TTS failure.
+  Future<void> _synthesizeInBackground(String taggedText) async {
     try {
-      _emit(const TurnSynthesizing());
       final ttsWatch = Stopwatch()..start();
-      await _modelManager.transitionTo(ModelManagerTarget.slmTtsReady);
-      if (_cancelled) return;
+
+      // Only transition if ModelManager is not busy with the next turn.
+      if (!_modelManager.isTransitioning) {
+        await _modelManager.transitionTo(ModelManagerTarget.slmTtsReady);
+      }
 
       final tempDir = await Directory.systemTemp.createTemp('tts_');
       _turnCounter++;
@@ -269,7 +338,7 @@ class ConversationPipeline {
       _ttsAudioPaths.add(audioPath);
 
       await _tts.synthesizeToFile(
-        responseText,
+        taggedText,
         outputPath: audioPath,
       );
 
@@ -279,23 +348,34 @@ class ConversationPipeline {
 
       _emit(TurnAudioReady(audioPath: audioPath));
     } catch (e) {
-      _emitError(e, 'tts');
-      return;
+      dev.log('[TTS background] synthesis failed: $e',
+          name: 'seedsower.pipeline');
     }
-
-    // Unload TTS, keep SLM for next turn.
-    try {
-      await _modelManager.transitionTo(ModelManagerTarget.slmReady);
-    } catch (_) {
-      // Non-critical: TTS unload failure doesn't block the turn.
-    }
-
-    _emit(const TurnComplete());
   }
 
   // ------------------------------------------------------------------
   // Helpers
   // ------------------------------------------------------------------
+
+  /// Loads long-term memory and appends the `[STUDENT MEMORY]` block to
+  /// [basePrompt]. Returns [basePrompt] unchanged when either the
+  /// repository or the injector is missing (e.g. in unit tests) or when
+  /// the load fails — memory must never block a turn.
+  Future<String> _withMemoryBlock(String basePrompt) async {
+    final repo = _memoryRepository;
+    final injector = _memoryInjector;
+    if (repo == null || injector == null) return basePrompt;
+    try {
+      final memory = await repo.load();
+      return injector.buildSystemPrompt(basePrompt, memory);
+    } catch (e) {
+      dev.log(
+        '[Memory] load failed, falling back to base prompt: $e',
+        name: 'seedsower.memory',
+      );
+      return basePrompt;
+    }
+  }
 
   void _cleanupTtsFiles() {
     for (final path in _ttsAudioPaths) {
