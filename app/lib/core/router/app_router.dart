@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seedsower_ai/l10n/app_localizations.dart';
 import 'package:seedsower_ai/features/conversation/presentation/screens/chat_screen.dart';
+import 'package:seedsower_ai/features/memory/presentation/screens/memory_settings_screen.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_list_screen.dart';
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_play_screen.dart';
@@ -18,6 +19,7 @@ import 'package:seedsower_ai/features/vocabulary/presentation/screens/vocabulary
 abstract final class AppRoutes {
   static const String home = '/';
   static const String settings = '/settings';
+  static const String memorySettings = '/settings/memory';
   static const String deviceInfo = '/device-info';
   static const String onboarding = '/onboarding';
   static const String chat = '/chat';
@@ -41,6 +43,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.settings,
         builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.memorySettings,
+        builder: (context, state) => const MemorySettingsScreen(),
       ),
       GoRoute(
         path: AppRoutes.deviceInfo,

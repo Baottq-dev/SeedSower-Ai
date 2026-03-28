@@ -36,6 +36,12 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.deviceInfo),
           ),
+          ListTile(
+            leading: const Icon(Icons.psychology),
+            title: Text(l10n.memorySettingsTitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.memorySettings),
+          ),
         ],
       ),
     );
