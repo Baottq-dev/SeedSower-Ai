@@ -64,6 +64,34 @@ class SessionSummaryDao extends DatabaseAccessor<AppDatabase>
         .get();
   }
 
+  /// Returns a single session row by [id], or `null` if not found.
+  Future<SessionSummaryTableData?> getById(int id) {
+    return (select(sessionSummaryTable)..where((t) => t.id.equals(id)))
+        .getSingleOrNull();
+  }
+
+  /// Same as [recentSessions] but with a higher default limit (20) for use
+  /// by the chat history drawer.
+  Future<List<SessionSummaryTableData>> allRecentSessions(
+      {int limit = 20}) {
+    return recentSessions(limit: limit);
+  }
+
+  /// Updates the human-readable [title] of [sessionId].
+  Future<void> updateTitle(int sessionId, String title) {
+    return (update(sessionSummaryTable)
+          ..where((t) => t.id.equals(sessionId)))
+        .write(SessionSummaryTableCompanion(title: Value(title)));
+  }
+
+  /// Permanently deletes [sessionId] and all associated chat messages
+  /// (cascade handled by the FK constraint on ChatMessagesTable).
+  Future<void> deleteSession(int sessionId) {
+    return (delete(sessionSummaryTable)
+          ..where((t) => t.id.equals(sessionId)))
+        .go();
+  }
+
   /// Deletes all session summary rows (parental reset).
   Future<void> clear() => delete(sessionSummaryTable).go();
 

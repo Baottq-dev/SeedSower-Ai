@@ -24,4 +24,8 @@ class SessionSummaryTable extends Table {
   IntColumn get turnCount => integer().withDefault(const Constant(0))();
   IntColumn get errorCountTotal =>
       integer().withDefault(const Constant(0))();
+
+  /// Human-readable chat title. Auto-generated from the first student message;
+  /// editable by the user via the chat history drawer.
+  TextColumn get title => text().nullable()();
 }

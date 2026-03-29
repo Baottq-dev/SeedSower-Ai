@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:seedsower_ai/database/daos/chat_messages_dao.dart';
 import 'package:seedsower_ai/database/daos/error_pattern_dao.dart';
 import 'package:seedsower_ai/database/daos/farm_state_dao.dart';
 import 'package:seedsower_ai/database/daos/mission_progress_dao.dart';
@@ -13,6 +14,7 @@ import 'package:seedsower_ai/database/daos/streak_dao.dart';
 import 'package:seedsower_ai/database/daos/student_profile_dao.dart';
 import 'package:seedsower_ai/database/daos/vocabulary_dao.dart';
 import 'package:seedsower_ai/database/tables/achievement_table.dart';
+import 'package:seedsower_ai/database/tables/chat_messages_table.dart';
 import 'package:seedsower_ai/database/tables/coin_transaction_table.dart';
 import 'package:seedsower_ai/database/tables/error_pattern_table.dart';
 import 'package:seedsower_ai/database/tables/farm_state_table.dart';
@@ -37,6 +39,7 @@ part 'app_database.g.dart';
     StudentProfileTable,
     ErrorPatternTable,
     SessionSummaryTable,
+    ChatMessagesTable,
   ],
   daos: [
     MissionProgressDao,
@@ -47,6 +50,7 @@ part 'app_database.g.dart';
     StudentProfileDao,
     ErrorPatternDao,
     SessionSummaryDao,
+    ChatMessagesDao,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -56,7 +60,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -67,6 +71,33 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(studentProfileTable);
             await m.createTable(errorPatternTable);
             await m.createTable(sessionSummaryTable);
+          }
+          if (from < 3) {
+            // Schema v3: chat message persistence for history drawer.
+            await m.createTable(chatMessagesTable);
+          }
+          if (from < 4) {
+            // Schema v4: session title for rename/auto-naming.
+            await m.addColumn(
+                sessionSummaryTable, sessionSummaryTable.title);
+          }
+          if (from < 5) {
+            // Schema v5: persist TTS audio path per chat message.
+            // Guard: only add column when upgrading from v3 or v4 where the
+            // table already existed without audioPath. When upgrading from
+            // v1/v2, createTable (from < 3) uses the current definition which
+            // already includes audioPath.
+            if (from >= 3) {
+              await m.addColumn(
+                  chatMessagesTable, chatMessagesTable.audioPath);
+            }
+          }
+          if (from < 6) {
+            // Schema v6: persist image path for photo messages.
+            if (from >= 3) {
+              await m.addColumn(
+                  chatMessagesTable, chatMessagesTable.imagePath);
+            }
           }
         },
       );
