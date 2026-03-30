@@ -1,3 +1,4 @@
+import 'dart:developer' as dev;
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
@@ -109,9 +110,76 @@ class SttRepositoryImpl implements SttRepository {
     // Read WAV on isolate to avoid blocking UI.
     // sherpa_onnx readWave uses FFI, so transcription must stay on main isolate
     // but we can at least do the file I/O check here.
-    return _whisperService.transcribeSamples(
+    final result = _whisperService.transcribeSamples(
       await Isolate.run(() => _readWavSamples(wavPath)),
     );
+
+    // Validate: reject transcriptions containing non-Latin scripts.
+    // Whisper auto-detect sometimes misidentifies English/Vietnamese speech
+    // as Korean, Chinese, Japanese, Arabic, etc. Since this app only supports
+    // English + Vietnamese (both use Latin script), any non-Latin characters
+    // indicate a language misdetection.
+    final cleaned = _filterNonLatinScript(result.text);
+    if (cleaned != result.text) {
+      dev.log(
+        '[STT] Filtered non-Latin script: "${result.text}" → "$cleaned"',
+        name: 'seedsower.stt',
+      );
+    }
+    if (cleaned.isEmpty) {
+      return const SttResult(text: '', durationMs: 0);
+    }
+    return SttResult(text: cleaned, durationMs: result.durationMs);
+  }
+
+  /// Removes characters from non-Latin scripts (Hangul, CJK, Japanese,
+  /// Arabic, Thai, Cyrillic, Devanagari, etc.).
+  ///
+  /// English and Vietnamese both use Latin characters (+ diacritics),
+  /// so this preserves valid transcriptions while catching Whisper
+  /// language misdetections.
+  static String _filterNonLatinScript(String text) {
+    if (text.isEmpty) return text;
+    // Keep: Basic Latin, Latin Extended (covers Vietnamese diacritics),
+    // Latin Additional, common punctuation, digits, whitespace.
+    // Remove: Hangul (0xAC00-0xD7AF, 0x1100-0x11FF, 0x3130-0x318F),
+    //         CJK (0x4E00-0x9FFF, 0x3400-0x4DBF),
+    //         Hiragana/Katakana (0x3040-0x30FF, 0x31F0-0x31FF),
+    //         Arabic (0x0600-0x06FF), Thai (0x0E00-0x0E7F),
+    //         Cyrillic (0x0400-0x04FF), Devanagari (0x0900-0x097F),
+    //         and other non-Latin blocks.
+    final buffer = StringBuffer();
+    for (final rune in text.runes) {
+      if (_isLatinOrCommon(rune)) {
+        buffer.writeCharCode(rune);
+      }
+    }
+    return buffer.toString().trim();
+  }
+
+  /// Returns true if [rune] is a Latin-script character, digit,
+  /// punctuation, or whitespace — i.e. valid in English/Vietnamese text.
+  static bool _isLatinOrCommon(int rune) {
+    // Basic Latin (ASCII)
+    if (rune <= 0x007F) return true;
+    // Latin-1 Supplement (À-ÿ, common symbols)
+    if (rune >= 0x0080 && rune <= 0x00FF) return true;
+    // Latin Extended-A (Ā-ſ, includes some Vietnamese)
+    if (rune >= 0x0100 && rune <= 0x017F) return true;
+    // Latin Extended-B (ƀ-ɏ)
+    if (rune >= 0x0180 && rune <= 0x024F) return true;
+    // Latin Extended Additional (Ḁ-ỿ, Vietnamese diacritics live here)
+    if (rune >= 0x1E00 && rune <= 0x1EFF) return true;
+    // Combining Diacritical Marks (used with Vietnamese vowels)
+    if (rune >= 0x0300 && rune <= 0x036F) return true;
+    // General Punctuation (en dash, em dash, quotes, ellipsis)
+    if (rune >= 0x2000 && rune <= 0x206F) return true;
+    // IPA Extensions (sometimes appears in pronunciation output)
+    if (rune >= 0x0250 && rune <= 0x02AF) return true;
+    // Spacing Modifier Letters (ˆ ˜ etc.)
+    if (rune >= 0x02B0 && rune <= 0x02FF) return true;
+    // Everything else is non-Latin — reject.
+    return false;
   }
 
   @override

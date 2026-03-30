@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 import 'dart:typed_data';
 
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa;
@@ -40,10 +41,15 @@ class WhisperService {
     required String decoderPath,
     required String tokensPath,
     required String vadModelPath,
-    int numThreads = 2,
-    String language = 'en',
+    int numThreads = 4,
+    String language = '',
   }) async {
     _setState(const SttLoading());
+    final watch = Stopwatch()..start();
+    dev.log(
+      '[Benchmark] STT loadModel start: threads=$numThreads lang=$language',
+      name: 'seedsower.benchmark',
+    );
     try {
       final whisperConfig = sherpa.OfflineWhisperModelConfig(
         encoder: encoderPath,
@@ -78,6 +84,11 @@ class WhisperService {
         bufferSizeInSeconds: 30,
       );
 
+      watch.stop();
+      dev.log(
+        '[Benchmark] STT loaded in ${watch.elapsedMilliseconds}ms',
+        name: 'seedsower.benchmark',
+      );
       _setState(const SttReady());
     } catch (e) {
       _setState(SttError(failure: SttFailed(error: e.toString())));
