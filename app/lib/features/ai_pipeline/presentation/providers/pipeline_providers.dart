@@ -85,14 +85,22 @@ final cloudLlmServiceProvider = Provider<CloudLlmService>((ref) {
         apiKey: AppConstants.groqApiKey,
         model: 'llama-3.3-70b-versatile',
       ),
-    if (AppConstants.openRouterApiKey.isNotEmpty)
+    if (AppConstants.openRouterApiKey.isNotEmpty) ...[
       const CloudLlmProvider(
-        name: 'openrouter',
+        name: 'openrouter-qwen',
         baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
         apiKey: AppConstants.openRouterApiKey,
         model: 'qwen/qwen3-next-80b-a3b-instruct:free',
         extraHeaders: {'HTTP-Referer': 'https://seedsower.ai'},
       ),
+      const CloudLlmProvider(
+        name: 'openrouter-llama',
+        baseUrl: 'https://openrouter.ai/api/v1/chat/completions',
+        apiKey: AppConstants.openRouterApiKey,
+        model: 'meta-llama/llama-3.3-70b-instruct:free',
+        extraHeaders: {'HTTP-Referer': 'https://seedsower.ai'},
+      ),
+    ],
   ];
 
   final dio = Dio(BaseOptions(
@@ -133,16 +141,16 @@ final slmRepositoryProvider = Provider<SlmRepository>((ref) {
   final cloudService = ref.read(cloudLlmServiceProvider);
   final hasCloud = cloudService.providers.isNotEmpty;
 
-  // When cloud is active, the local fallback uses the lightweight model
+  // Local fallback always uses the lightweight model (cloud keys always configured)
   final manifest = getManifestForTier(tier);
   final localRepository = SlmRepositoryImpl(
     llamaService: ref.watch(llamaServiceProvider),
     storageService: ref.watch(storageServiceProvider),
     deviceTier: tier,
-    slmModelOverride: hasCloud ? manifest.cloudFallbackSlmModel : null,
+    slmModelOverride: manifest.cloudFallbackSlmModel,
   );
 
-  // No cloud providers configured → local-only (original behavior)
+  // No cloud providers configured → local-only (should not happen in practice)
   if (!hasCloud) {
     return localRepository;
   }

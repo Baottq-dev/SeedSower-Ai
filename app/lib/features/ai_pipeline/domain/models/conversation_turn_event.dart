@@ -32,13 +32,22 @@ final class TurnGenerating extends ConversationTurnEvent {
 
 /// SLM generation complete.
 final class TurnGenerated extends ConversationTurnEvent {
-  const TurnGenerated({required this.fullResponse, required this.wasFiltered});
+  const TurnGenerated({
+    required this.fullResponse,
+    required this.wasFiltered,
+    required this.turnId,
+  });
 
   /// The final response text (after content filtering).
   final String fullResponse;
 
   /// True if the content filter modified or replaced the original output.
   final bool wasFiltered;
+
+  /// Unique turn identifier. Matches the [TurnAudioReady.turnId] emitted
+  /// when TTS finishes for this turn, allowing the UI to attach audio to
+  /// the correct [AiMessage] even when multiple turns overlap.
+  final int turnId;
 }
 
 /// TTS is synthesizing audio from the AI response.
@@ -47,9 +56,36 @@ final class TurnSynthesizing extends ConversationTurnEvent {
 }
 
 /// TTS audio file is ready for playback.
+///
+/// When [isPartial] is true, this contains only the first segment of the
+/// response (synthesised early for low-latency playback). A [TurnAudioFull]
+/// event will follow once the complete audio is ready.
 final class TurnAudioReady extends ConversationTurnEvent {
-  const TurnAudioReady({required this.audioPath});
+  const TurnAudioReady({
+    required this.audioPath,
+    required this.turnId,
+    this.isPartial = false,
+  });
   final String audioPath;
+
+  /// Matches the [TurnGenerated.turnId] this audio belongs to.
+  final int turnId;
+
+  /// True when this is an early partial clip — a [TurnAudioFull] will follow.
+  final bool isPartial;
+}
+
+/// The complete merged audio for a turn, emitted after [TurnAudioReady] when
+/// the response was split into two parts for streaming synthesis.
+///
+/// The UI should update the message's audio path and persist it, but must NOT
+/// auto-play (the partial clip is already playing or has just finished).
+final class TurnAudioFull extends ConversationTurnEvent {
+  const TurnAudioFull({required this.audioPath, required this.turnId});
+  final String audioPath;
+
+  /// Matches the [TurnGenerated.turnId] this audio belongs to.
+  final int turnId;
 }
 
 /// The full turn (STT → SLM → TTS) completed successfully.
@@ -70,6 +106,14 @@ final class TurnError extends ConversationTurnEvent {
 /// Student input was detected as a prompt injection attempt.
 final class TurnInjectionBlocked extends ConversationTurnEvent {
   const TurnInjectionBlocked();
+}
+
+/// Recording contained no recognisable speech (silence / noise only).
+///
+/// Unlike [TurnError], this is not a failure — the user simply didn't speak.
+/// The UI should show a gentle, non-alarming prompt to try again.
+final class TurnSilenceDetected extends ConversationTurnEvent {
+  const TurnSilenceDetected();
 }
 
 /// SLM output was fully blocked by the content filter.
