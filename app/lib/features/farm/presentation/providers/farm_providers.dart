@@ -6,6 +6,7 @@ import 'package:seedsower_ai/features/farm/domain/models/farm_overview.dart';
 final farmRepositoryProvider = Provider<FarmRepository>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return FarmRepository(
+    database: db,
     farmStateDao: db.farmStateDao,
     streakDao: db.streakDao,
     vocabularyDao: db.vocabularyDao,

@@ -6,6 +6,8 @@ import 'package:seedsower_ai/features/vocabulary/presentation/providers/vocabula
 
 /// Manages a morning harvest (SM-2 review) session.
 class ReviewNotifier extends Notifier<ReviewPhase> {
+  int _generation = 0;
+
   @override
   ReviewPhase build() {
     _loadWords();
@@ -15,10 +17,10 @@ class ReviewNotifier extends Notifier<ReviewPhase> {
   VocabularyService get _service => ref.read(vocabularyServiceProvider);
 
   Future<void> _loadWords() async {
+    final gen = ++_generation;
     final words = await _service.getWordsForReview();
-    state = words.isEmpty
-        ? const ReviewEmpty()
-        : ReviewReady(words: words);
+    if (gen != _generation) return; // stale — provider was refreshed mid-load
+    state = words.isEmpty ? const ReviewEmpty() : ReviewReady(words: words);
   }
 
   /// Transition from ReviewReady to first card.
@@ -61,14 +63,17 @@ class ReviewNotifier extends Notifier<ReviewPhase> {
       );
     } else {
       final coinsEarned = newCorrect * 2;
+      final farmRepo = ref.read(farmRepositoryProvider);
       if (coinsEarned > 0) {
-        await ref.read(farmRepositoryProvider).earnCoins(
-              coinsEarned,
-              'review',
-        referenceId: 'review_${DateTime.now().millisecondsSinceEpoch}',
-            );
-        ref.invalidate(farmOverviewProvider);
+        await farmRepo.earnCoins(
+          coinsEarned,
+          'review',
+          referenceId: 'review_${DateTime.now().millisecondsSinceEpoch}',
+        );
       }
+      // Always record activity so review sessions count toward daily streak.
+      await farmRepo.recordActivity(words: current.totalWords);
+      ref.invalidate(farmOverviewProvider);
       state = ReviewComplete(
         wordsReviewed: current.totalWords,
         correctCount: newCorrect,
