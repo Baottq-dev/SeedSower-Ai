@@ -11,12 +11,14 @@ class ChatInputArea extends StatefulWidget {
     required this.onSendText,
     required this.onMicStart,
     required this.onMicStop,
+    this.onCameraPressed,
   });
 
   final ChatPhase phase;
   final ValueChanged<String> onSendText;
   final VoidCallback onMicStart;
   final VoidCallback onMicStop;
+  final VoidCallback? onCameraPressed;
 
   @override
   State<ChatInputArea> createState() => _ChatInputAreaState();
@@ -24,10 +26,15 @@ class ChatInputArea extends StatefulWidget {
 
 class _ChatInputAreaState extends State<ChatInputArea> {
   final _controller = TextEditingController();
-  bool _isRecording = false;
+
+  /// Derived from the provider phase — no local state needed.
+  bool get _isRecording => widget.phase is ChatRecording;
 
   bool get _inputEnabled =>
-      widget.phase is ChatReady || widget.phase is ChatIdle;
+      widget.phase is ChatReady ||
+      widget.phase is ChatIdle ||
+      widget.phase is ChatError ||
+      widget.phase is ChatSilenceDetected;
 
   @override
   void dispose() {
@@ -42,16 +49,13 @@ class _ChatInputAreaState extends State<ChatInputArea> {
     _controller.clear();
   }
 
-  void _handleMicPress() {
-    if (!_inputEnabled) return;
-    setState(() => _isRecording = true);
-    widget.onMicStart();
-  }
-
-  void _handleMicRelease() {
-    if (!_isRecording) return;
-    setState(() => _isRecording = false);
-    widget.onMicStop();
+  /// Tap once → start recording. Tap again → stop recording.
+  void _handleMicTap() {
+    if (_isRecording) {
+      widget.onMicStop();
+    } else if (_inputEnabled) {
+      widget.onMicStart();
+    }
   }
 
   @override
@@ -74,20 +78,22 @@ class _ChatInputAreaState extends State<ChatInputArea> {
         top: false,
         child: Row(
           children: [
-            // Mic button (hold to record)
+            // Mic button — tap to start, tap again to stop.
             Semantics(
               button: true,
-              label: l10n.tapAndHoldToRecord,
-              child: GestureDetector(
-                onLongPressStart: (_) => _handleMicPress(),
-                onLongPressEnd: (_) => _handleMicRelease(),
+              label: _isRecording ? l10n.stopRecording : l10n.tapAndHoldToRecord,
+              child: InkWell(
+                onTap: _handleMicTap,
+                borderRadius: BorderRadius.circular(22),
                 child: Container(
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
                     color: _isRecording
                         ? AppColors.errorRed
-                        : AppColors.primaryGreen,
+                        : (_inputEnabled
+                            ? AppColors.primaryGreen
+                            : Colors.grey.shade400),
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
@@ -99,15 +105,19 @@ class _ChatInputAreaState extends State<ChatInputArea> {
               ),
             ),
             const SizedBox(width: 8),
-            // Text field
+            // Text field — shows a hint while recording.
             Expanded(
               child: TextField(
                 controller: _controller,
                 enabled: _inputEnabled,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => _handleSend(),
+                style: const TextStyle(color: Colors.black87),
                 decoration: InputDecoration(
-                  hintText: l10n.textInputFallback,
+                  hintText: _isRecording
+                      ? l10n.recordingInProgress
+                      : l10n.typeMessage,
+                  hintStyle: const TextStyle(color: Colors.black38),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(24),
                     borderSide: BorderSide.none,
@@ -123,6 +133,12 @@ class _ChatInputAreaState extends State<ChatInputArea> {
               ),
             ),
             const SizedBox(width: 8),
+            // Camera button
+            IconButton(
+              onPressed: _inputEnabled ? widget.onCameraPressed : null,
+              icon: const Icon(Icons.camera_alt),
+              color: AppColors.earthBrown,
+            ),
             // Send button
             IconButton(
               onPressed: _inputEnabled ? _handleSend : null,

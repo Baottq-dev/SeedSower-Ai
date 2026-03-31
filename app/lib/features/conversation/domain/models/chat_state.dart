@@ -19,7 +19,16 @@ final class ChatReady extends ChatPhase {
 
 /// Microphone is recording student speech.
 final class ChatRecording extends ChatPhase {
-  const ChatRecording();
+  const ChatRecording({required this.startedAt});
+  final DateTime startedAt;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ChatRecording && other.startedAt == startedAt);
+
+  @override
+  int get hashCode => startedAt.hashCode;
 }
 
 /// STT is processing the recorded audio.
@@ -54,12 +63,23 @@ final class ChatError extends ChatPhase {
   int get hashCode => Object.hash(failure, phase);
 }
 
+/// Recording contained no speech — show a gentle retry prompt.
+final class ChatSilenceDetected extends ChatPhase {
+  const ChatSilenceDetected();
+}
+
+/// VisionService is analyzing a captured photo.
+final class ChatProcessingVision extends ChatPhase {
+  const ChatProcessingVision();
+}
+
 /// Immutable view state for [ChatScreen].
 class ChatViewState {
   const ChatViewState({
     this.messages = const [],
     this.phase = const ChatReady(),
     this.partialAiResponse,
+    this.activeSessionId,
   });
 
   /// All messages in the conversation.
@@ -71,13 +91,19 @@ class ChatViewState {
   /// Growing AI response text during streaming (null when not streaming).
   final String? partialAiResponse;
 
+  /// The DB session id currently loaded in the UI — used by the chat
+  /// history drawer to highlight the active session. Null when starting
+  /// fresh (no prior session loaded).
+  final int? activeSessionId;
+
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ChatViewState &&
         listEquals(other.messages, messages) &&
         other.phase == phase &&
-        other.partialAiResponse == partialAiResponse;
+        other.partialAiResponse == partialAiResponse &&
+        other.activeSessionId == activeSessionId;
   }
 
   @override
@@ -85,6 +111,7 @@ class ChatViewState {
         Object.hashAll(messages),
         phase,
         partialAiResponse,
+        activeSessionId,
       );
 
   ChatViewState copyWith({
@@ -92,12 +119,17 @@ class ChatViewState {
     ChatPhase? phase,
     String? partialAiResponse,
     bool clearPartial = false,
+    int? activeSessionId,
+    bool clearActiveSession = false,
   }) {
     return ChatViewState(
       messages: messages ?? this.messages,
       phase: phase ?? this.phase,
       partialAiResponse:
           clearPartial ? null : (partialAiResponse ?? this.partialAiResponse),
+      activeSessionId: clearActiveSession
+          ? null
+          : (activeSessionId ?? this.activeSessionId),
     );
   }
 }

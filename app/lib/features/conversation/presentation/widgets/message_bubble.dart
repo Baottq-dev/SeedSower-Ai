@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:seedsower_ai/core/theme/app_theme.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_message.dart';
@@ -34,6 +36,7 @@ class _StudentBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Align(
       alignment: Alignment.centerRight,
       child: Container(
@@ -50,9 +53,56 @@ class _StudentBubble extends StatelessWidget {
             bottomRight: Radius.circular(4),
           ),
         ),
-        child: Text(
-          message.text,
-          style: Theme.of(context).textTheme.bodyMedium,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (message.imagePath != null) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.file(
+                  File(message.imagePath!),
+                  width: 200,
+                  height: 150,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => const SizedBox(
+                    width: 200,
+                    height: 80,
+                    child: Center(
+                      child: Icon(Icons.broken_image, color: Colors.black38),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 6),
+            ],
+            if (message.transcription != null) ...[
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.mic, size: 14, color: Colors.black45),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      '${l10n.aiHeard} "${message.transcription}"',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.black45,
+                            fontStyle: FontStyle.italic,
+                          ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+            ],
+            if (message.text.isNotEmpty)
+              Text(
+                message.text,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: Colors.black87,
+                    ),
+              ),
+          ],
         ),
       ),
     );
@@ -67,6 +117,11 @@ class _AiBubble extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final displayText = message.isFiltered ? l10n.filteredFallback : message.text;
+
+    // Split text into main content and 💡 pronunciation hints.
+    final parts = _splitHints(displayText);
+
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
@@ -88,9 +143,16 @@ class _AiBubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              message.isFiltered ? l10n.filteredFallback : message.text,
-              style: Theme.of(context).textTheme.bodyMedium,
+              parts.mainText,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Colors.black87,
+                  ),
             ),
+            if (parts.hints.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              for (final hint in parts.hints)
+                _PronunciationHintBox(hint: hint),
+            ],
             if (message.audioPath != null) ...[
               const SizedBox(height: 6),
               Semantics(
@@ -125,6 +187,67 @@ class _AiBubble extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+
+  /// Splits AI response text into main content and 💡 hint lines.
+  static _SplitResult _splitHints(String text) {
+    final lines = text.split('\n');
+    final mainLines = <String>[];
+    final hints = <String>[];
+
+    for (final line in lines) {
+      final trimmed = line.trim();
+      if (trimmed.startsWith('\u{1F4A1}')) {
+        // Remove the 💡 prefix and surrounding whitespace.
+        hints.add(trimmed.substring(2).trim());
+      } else {
+        mainLines.add(line);
+      }
+    }
+
+    return _SplitResult(
+      mainText: mainLines.join('\n').trim(),
+      hints: hints,
+    );
+  }
+}
+
+class _SplitResult {
+  const _SplitResult({required this.mainText, required this.hints});
+  final String mainText;
+  final List<String> hints;
+}
+
+class _PronunciationHintBox extends StatelessWidget {
+  const _PronunciationHintBox({required this.hint});
+  final String hint;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 4),
+      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF9C4), // light yellow
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFFFE082), width: 0.5),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('\u{1F4A1}', style: TextStyle(fontSize: 14)),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text(
+              hint,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Colors.brown.shade700,
+                  ),
+            ),
+          ),
+        ],
       ),
     );
   }
