@@ -67,6 +67,14 @@ sealed class ActivityState {
   const ActivityState();
 }
 
+/// Pre-task schema activation state.
+final class PreTaskState extends ActivityState {
+  const PreTaskState({this.acknowledged = false});
+
+  /// True once the student taps "Start Learning".
+  final bool acknowledged;
+}
+
 /// Flashcard vocabulary warm-up state.
 final class VocabWarmupState extends ActivityState {
   const VocabWarmupState({
@@ -140,4 +148,18 @@ final class ReviewQuizState extends ActivityState {
 
   /// Index of the currently selected answer (for MCQ), null if none selected.
   final int? selectedAnswer;
+}
+
+/// Language Focus post-task grammar review state.
+final class LanguageFocusState extends ActivityState {
+  const LanguageFocusState({
+    this.currentErrorIndex = 0,
+    this.allReviewed = false,
+  });
+
+  /// Index of the error card currently shown.
+  final int currentErrorIndex;
+
+  /// True once the student has swiped through all error cards.
+  final bool allReviewed;
 }

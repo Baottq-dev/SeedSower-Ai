@@ -113,7 +113,46 @@ class VocabItem {
 }
 
 /// Types of activities within a mission.
-enum ActivityType { vocabWarmup, listenInput, roleplay, writePractice, reviewQuiz }
+enum ActivityType {
+  preTask,
+  vocabWarmup,
+  listenInput,
+  roleplay,
+  languageFocus,
+  writePractice,
+  reviewQuiz,
+}
+
+/// A common grammar error used in Language Focus activities.
+class CommonError {
+  const CommonError({
+    required this.wrong,
+    required this.correct,
+    required this.explanationVi,
+    required this.errorCategory,
+  });
+
+  /// The incorrect form students often produce.
+  final String wrong;
+
+  /// The correct form.
+  final String correct;
+
+  /// Vietnamese explanation of why the wrong form is incorrect.
+  final String explanationVi;
+
+  /// Maps to [ErrorCategory.storageKey] for memory tracking.
+  final String errorCategory;
+
+  factory CommonError.fromJson(Map<String, dynamic> json) {
+    return CommonError(
+      wrong: json['wrong'] as String,
+      correct: json['correct'] as String,
+      explanationVi: json['explanationVi'] as String,
+      errorCategory: json['errorCategory'] as String,
+    );
+  }
+}
 
 /// Base class for mission activities.
 sealed class MissionActivity {
@@ -134,12 +173,53 @@ sealed class MissionActivity {
   factory MissionActivity.fromJson(Map<String, dynamic> json) {
     final type = ActivityType.values.byName(json['type'] as String);
     return switch (type) {
+      ActivityType.preTask => PreTaskActivity.fromJson(json),
       ActivityType.vocabWarmup => VocabWarmupActivity.fromJson(json),
       ActivityType.listenInput => ListenInputActivity.fromJson(json),
       ActivityType.roleplay => RoleplayActivity.fromJson(json),
+      ActivityType.languageFocus => LanguageFocusActivity.fromJson(json),
       ActivityType.writePractice => WritePracticeActivity.fromJson(json),
       ActivityType.reviewQuiz => ReviewQuizActivity.fromJson(json),
     };
+  }
+}
+
+/// Schema activation screen shown before the first activity.
+final class PreTaskActivity extends MissionActivity {
+  const PreTaskActivity({
+    required super.id,
+    required super.titleKey,
+    required super.instructionKey,
+    required super.estimatedSeconds,
+    required this.activationQuestion,
+    required this.scenarioContext,
+    required this.missionGoal,
+    required this.grammarPreview,
+  }) : super(type: ActivityType.preTask);
+
+  /// Vietnamese question to activate prior knowledge (e.g. "Em có hay đi chợ không?").
+  final String activationQuestion;
+
+  /// Vietnamese description of today's scenario.
+  final String scenarioContext;
+
+  /// Vietnamese description of what the student will learn.
+  final String missionGoal;
+
+  /// English key structure preview (e.g. "How much? / It costs...").
+  final String grammarPreview;
+
+  factory PreTaskActivity.fromJson(Map<String, dynamic> json) {
+    return PreTaskActivity(
+      id: json['id'] as String,
+      titleKey: json['titleKey'] as String,
+      instructionKey: json['instructionKey'] as String,
+      estimatedSeconds: json['estimatedSeconds'] as int,
+      activationQuestion: json['activationQuestion'] as String,
+      scenarioContext: json['scenarioContext'] as String,
+      missionGoal: json['missionGoal'] as String,
+      grammarPreview: json['grammarPreview'] as String,
+    );
   }
 }
 
@@ -177,11 +257,16 @@ final class ListenInputActivity extends MissionActivity {
     required super.estimatedSeconds,
     required this.listenText,
     required this.questions,
+    this.audioAsset,
   }) : super(type: ActivityType.listenInput);
 
   /// Text that will be spoken by TTS for the student to listen to.
   final String listenText;
   final List<QuizQuestion> questions;
+
+  /// Pre-generated audio asset path, e.g. "assets/missions/a1/audio/a1_listen.wav".
+  /// When non-null, played directly without invoking the on-device TTS model.
+  final String? audioAsset;
 
   factory ListenInputActivity.fromJson(Map<String, dynamic> json) {
     return ListenInputActivity(
@@ -190,6 +275,7 @@ final class ListenInputActivity extends MissionActivity {
       instructionKey: json['instructionKey'] as String,
       estimatedSeconds: json['estimatedSeconds'] as int,
       listenText: json['listenText'] as String,
+      audioAsset: json['audioAsset'] as String?,
       questions: (json['questions'] as List<dynamic>)
           .map((q) => QuizQuestion.fromJson(q as Map<String, dynamic>))
           .toList(),
@@ -261,6 +347,52 @@ final class WritePracticeActivity extends MissionActivity {
   }
 }
 
+/// Post-task grammar reflection shown after roleplay.
+final class LanguageFocusActivity extends MissionActivity {
+  const LanguageFocusActivity({
+    required super.id,
+    required super.titleKey,
+    required super.instructionKey,
+    required super.estimatedSeconds,
+    required this.grammarPoint,
+    required this.grammarPointVi,
+    required this.examples,
+    required this.commonErrors,
+    required this.tip,
+  }) : super(type: ActivityType.languageFocus);
+
+  /// English grammar point name (e.g. "Present Simple — I am / My name is").
+  final String grammarPoint;
+
+  /// Vietnamese translation of the grammar point name.
+  final String grammarPointVi;
+
+  /// Short example sentences demonstrating correct usage.
+  final List<String> examples;
+
+  /// Common errors Vietnamese learners make with this structure.
+  final List<CommonError> commonErrors;
+
+  /// Vietnamese tip summarising the key rule.
+  final String tip;
+
+  factory LanguageFocusActivity.fromJson(Map<String, dynamic> json) {
+    return LanguageFocusActivity(
+      id: json['id'] as String,
+      titleKey: json['titleKey'] as String,
+      instructionKey: json['instructionKey'] as String,
+      estimatedSeconds: json['estimatedSeconds'] as int,
+      grammarPoint: json['grammarPoint'] as String,
+      grammarPointVi: json['grammarPointVi'] as String,
+      examples: (json['examples'] as List<dynamic>).cast<String>(),
+      commonErrors: (json['commonErrors'] as List<dynamic>)
+          .map((e) => CommonError.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      tip: json['tip'] as String,
+    );
+  }
+}
+
 /// Review quiz at the end of a mission.
 final class ReviewQuizActivity extends MissionActivity {
   const ReviewQuizActivity({
@@ -293,10 +425,16 @@ sealed class QuizQuestion {
   const QuizQuestion({
     required this.id,
     required this.promptText,
+    this.errorCategory,
   });
 
   final String id;
   final String promptText;
+
+  /// Optional grammar error category key (maps to [ErrorCategory.storageKey]).
+  /// When present and the student answers incorrectly, the error is recorded
+  /// in long-term memory for adaptive review.
+  final String? errorCategory;
 
   factory QuizQuestion.fromJson(Map<String, dynamic> json) {
     final qType = json['questionType'] as String;
@@ -315,6 +453,7 @@ final class MultipleChoiceQuestion extends QuizQuestion {
     required super.promptText,
     required this.options,
     required this.correctIndex,
+    super.errorCategory,
   });
 
   final List<String> options;
@@ -326,6 +465,7 @@ final class MultipleChoiceQuestion extends QuizQuestion {
       promptText: json['promptText'] as String,
       options: (json['options'] as List<dynamic>).cast<String>(),
       correctIndex: json['correctIndex'] as int,
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
@@ -336,6 +476,7 @@ final class TypeAnswerQuestion extends QuizQuestion {
     required super.promptText,
     required this.acceptedAnswers,
     this.hintVi,
+    super.errorCategory,
   });
 
   final List<String> acceptedAnswers;
@@ -348,6 +489,7 @@ final class TypeAnswerQuestion extends QuizQuestion {
       acceptedAnswers:
           (json['acceptedAnswers'] as List<dynamic>).cast<String>(),
       hintVi: json['hintVi'] as String?,
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
@@ -358,6 +500,7 @@ final class SentenceOrderQuestion extends QuizQuestion {
     required super.promptText,
     required this.shuffledWords,
     required this.correctOrder,
+    super.errorCategory,
   });
 
   final List<String> shuffledWords;
@@ -371,6 +514,7 @@ final class SentenceOrderQuestion extends QuizQuestion {
           (json['shuffledWords'] as List<dynamic>).cast<String>(),
       correctOrder:
           (json['correctOrder'] as List<dynamic>).cast<int>(),
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
@@ -382,10 +526,14 @@ sealed class WriteExercise {
   const WriteExercise({
     required this.id,
     required this.instructionVi,
+    this.errorCategory,
   });
 
   final String id;
   final String instructionVi;
+
+  /// Optional grammar error category key (maps to [ErrorCategory.storageKey]).
+  final String? errorCategory;
 
   factory WriteExercise.fromJson(Map<String, dynamic> json) {
     final wType = json['exerciseType'] as String;
@@ -404,6 +552,7 @@ final class SentenceReorderExercise extends WriteExercise {
     required super.instructionVi,
     required this.words,
     required this.correctSentence,
+    super.errorCategory,
   });
 
   final List<String> words;
@@ -415,6 +564,7 @@ final class SentenceReorderExercise extends WriteExercise {
       instructionVi: json['instructionVi'] as String,
       words: (json['words'] as List<dynamic>).cast<String>(),
       correctSentence: json['correctSentence'] as String,
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
@@ -426,6 +576,7 @@ final class FillBlankExercise extends WriteExercise {
     required this.sentence,
     required this.answer,
     this.hintVi,
+    super.errorCategory,
   });
 
   final String sentence;
@@ -439,6 +590,7 @@ final class FillBlankExercise extends WriteExercise {
       sentence: json['sentence'] as String,
       answer: json['answer'] as String,
       hintVi: json['hintVi'] as String?,
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
@@ -449,6 +601,7 @@ final class TranslateExercise extends WriteExercise {
     required super.instructionVi,
     required this.sourceVi,
     required this.acceptedAnswers,
+    super.errorCategory,
   });
 
   final String sourceVi;
@@ -461,6 +614,7 @@ final class TranslateExercise extends WriteExercise {
       sourceVi: json['sourceVi'] as String,
       acceptedAnswers:
           (json['acceptedAnswers'] as List<dynamic>).cast<String>(),
+      errorCategory: json['errorCategory'] as String?,
     );
   }
 }
