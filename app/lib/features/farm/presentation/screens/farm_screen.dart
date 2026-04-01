@@ -7,6 +7,7 @@ import 'package:seedsower_ai/features/farm/presentation/widgets/farm_stat_card.d
 import 'package:seedsower_ai/features/farm/presentation/widgets/morning_harvest_card.dart';
 import 'package:seedsower_ai/features/farm/presentation/widgets/streak_badge.dart';
 import 'package:seedsower_ai/core/router/app_router.dart';
+import 'package:seedsower_ai/features/shell/main_shell.dart';
 import 'package:seedsower_ai/l10n/app_localizations.dart';
 
 /// Main farm dashboard — the student's home base.
@@ -25,7 +26,7 @@ class FarmScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.settings),
-            onPressed: () => context.go(AppRoutes.settings),
+            onPressed: () => context.push(AppRoutes.settings),
           ),
         ],
       ),
@@ -76,7 +77,9 @@ class FarmScreen extends ConsumerWidget {
                       icon: Icons.menu_book,
                       label: l10n.farmStartLearning,
                       color: AppColors.primaryGreen,
-                      onTap: () => context.go(AppRoutes.missions),
+                      onTap: () => ref
+                          .read(shellTabProvider.notifier)
+                          .setTab(ShellTab.missions),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -85,7 +88,9 @@ class FarmScreen extends ConsumerWidget {
                       icon: Icons.chat,
                       label: l10n.farmFreeChat,
                       color: AppColors.earthBrown,
-                      onTap: () => context.go(AppRoutes.chat),
+                      onTap: () => ref
+                          .read(shellTabProvider.notifier)
+                          .setTab(ShellTab.chat),
                     ),
                   ),
                 ],
