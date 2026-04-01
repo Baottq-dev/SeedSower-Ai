@@ -68,9 +68,14 @@ class ErrorPatternDao extends DatabaseAccessor<AppDatabase>
         .get();
   }
 
-  /// Counts errors recorded within [start]..[end] (both inclusive).
+  /// Counts distinct error categories that had their last occurrence within
+  /// [start]..[end] (both inclusive).
   ///
-  /// Used by session summarizer to compute per-session error totals.
+  /// Each category whose [lastSeenAt] falls in the range is counted as one
+  /// error event for that session. This is an approximation — we don't store
+  /// per-event timestamps — but it is strictly better than summing the
+  /// cumulative [count], which would inflate values across sessions.
+  ///
   /// The range is inclusive on both ends because Drift stores DateTime as
   /// unix seconds — if a session starts, records an error, and ends all
   /// within the same second, an exclusive-end range would drop the error.
@@ -83,7 +88,8 @@ class ErrorPatternDao extends DatabaseAccessor<AppDatabase>
               t.lastSeenAt.isBiggerOrEqualValue(start) &
               t.lastSeenAt.isSmallerOrEqualValue(end)))
         .get();
-    return rows.fold<int>(0, (sum, row) => sum + row.count);
+    // Count distinct categories touched in this range, not their cumulative totals.
+    return rows.length;
   }
 
   /// Deletes all error pattern rows (parental reset).

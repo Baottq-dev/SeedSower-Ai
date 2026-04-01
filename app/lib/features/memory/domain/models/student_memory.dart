@@ -86,20 +86,28 @@ extension SessionModeX on SessionMode {
 /// what the student was doing.
 class SessionSummary {
   const SessionSummary({
+    required this.id,
     required this.startedAt,
     required this.mode,
     this.missionId,
     this.topicKeywords = const [],
     this.turnCount = 0,
     this.errorCount = 0,
+    this.title,
   });
 
+  /// Database row id — used by the chat history drawer to load messages.
+  final int id;
   final DateTime startedAt;
   final SessionMode mode;
   final String? missionId;
   final List<String> topicKeywords;
   final int turnCount;
   final int errorCount;
+
+  /// Human-readable title. Auto-generated from the first student message;
+  /// can be renamed by the user.
+  final String? title;
 }
 
 /// The full long-term memory view assembled from the 3 memory tables.

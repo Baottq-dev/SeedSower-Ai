@@ -74,6 +74,15 @@ class FarmStateDao extends DatabaseAccessor<AppDatabase>
     );
   }
 
+  /// Update the farm level.
+  Future<void> updateLevel(int level) {
+    return (update(farmStateTable)..where((t) => t.id.equals(1))).write(
+      FarmStateTableCompanion(
+        farmLevel: Value(level),
+      ),
+    );
+  }
+
   /// Watch the farm state for real-time UI updates.
   Stream<FarmStateTableData> watchFarmState() {
     return (select(farmStateTable)..where((t) => t.id.equals(1)))

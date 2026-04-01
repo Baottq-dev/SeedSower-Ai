@@ -8,6 +8,11 @@ enum ErrorCategory {
   pronoun,
   wordOrder,
   spelling,
+  pronunciation,
+  verbForm,
+  thirdPersonS,
+  preposition,
+  lexicalChoice,
   other;
 
   /// Serializes to the string stored in the `error_pattern_table.category`
@@ -17,6 +22,8 @@ enum ErrorCategory {
   /// Parses a storage key back into an [ErrorCategory], returning
   /// [ErrorCategory.other] for unknown values (forward-compat).
   static ErrorCategory fromStorageKey(String key) {
+    // Handle legacy alias: JSON uses "plurality", enum uses "plural".
+    if (key == 'plurality') return ErrorCategory.plural;
     for (final value in ErrorCategory.values) {
       if (value.name == key) return value;
     }
@@ -39,6 +46,16 @@ enum ErrorCategory {
         return 'trật tự từ';
       case ErrorCategory.spelling:
         return 'chính tả';
+      case ErrorCategory.pronunciation:
+        return 'phát âm';
+      case ErrorCategory.verbForm:
+        return 'chia động từ';
+      case ErrorCategory.thirdPersonS:
+        return 'ngôi 3 số ít';
+      case ErrorCategory.preposition:
+        return 'giới từ';
+      case ErrorCategory.lexicalChoice:
+        return 'chọn từ';
       case ErrorCategory.other:
         return 'khác';
     }

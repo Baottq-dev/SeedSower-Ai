@@ -152,12 +152,14 @@ class MemoryRepository {
         .whereType<String>()
         .toList(growable: false);
     return SessionSummary(
+      id: row.id,
       startedAt: row.startedAt,
       mode: SessionModeX.fromStorageKey(row.mode),
       missionId: row.missionId,
       topicKeywords: keywords,
       turnCount: row.turnCount,
       errorCount: row.errorCountTotal,
+      title: row.title,
     );
   }
 }
