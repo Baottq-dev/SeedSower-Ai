@@ -3,6 +3,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:seedsower_ai/core/error/result.dart';
 import 'package:seedsower_ai/features/conversation/domain/models/chat_state.dart';
+import 'package:seedsower_ai/features/farm/presentation/providers/farm_providers.dart';
 import 'package:seedsower_ai/features/memory/data/memory_repository.dart';
 import 'package:seedsower_ai/features/memory/domain/models/error_category.dart';
 import 'package:seedsower_ai/features/memory/domain/models/student_memory.dart'
@@ -27,7 +28,10 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
   DateTime? _startTime;
   final List<double> _activityScores = [];
   SessionHandle? _sessionHandle;
-  int _turnCount = 0;
+
+  /// Total actual roleplay turns across all roleplay activities in this mission.
+  /// Incremented via [nextActivity] when a roleplay completes.
+  int _roleplayTurns = 0;
 
   /// Load a mission and transition to the intro screen.
   Future<void> loadMission(String missionId, CefrLevel level) async {
@@ -46,7 +50,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
     _startTime = DateTime.now();
     _activityScores.clear();
-    _turnCount = 0;
+    _roleplayTurns = 0;
 
     // Start a memory session row (fire-and-forget).
     unawaited(_startSession(current.mission.id));
@@ -55,18 +59,39 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
   }
 
   /// Advance to the next activity, or show summary if done.
-  void nextActivity({double activityScore = 1.0}) {
+  ///
+  /// [roleplayTurns] should be supplied when a [RoleplayActivity] completes —
+  /// it is the actual number of conversation turns the student completed.
+  Future<void> nextActivity({
+    double activityScore = 1.0,
+    int roleplayTurns = 0,
+  }) async {
     final current = state;
     if (current is! ActivityInProgress) return;
 
-    _activityScores.add(activityScore);
-    _turnCount++;
+    // Only track scores for activities that actually assess the student.
+    // PreTask / VocabWarmup / LanguageFocus always pass — including them would
+    // inflate avgScore and skew stars/coins.
+    final isScoredActivity = current.activity is! PreTaskActivity &&
+        current.activity is! VocabWarmupActivity &&
+        current.activity is! LanguageFocusActivity;
+    if (isScoredActivity) {
+      _activityScores.add(activityScore);
+    }
+    _roleplayTurns += roleplayTurns;
+
+    // Persist vocabulary as soon as the student finishes the warm-up so that
+    // even abandoned missions result in vocab being saved.
+    if (current.activity is VocabWarmupActivity) {
+      await _persistVocabulary(current.mission);
+    }
+
     final nextIndex = current.activityIndex + 1;
 
     if (nextIndex < current.mission.activities.length) {
       _goToActivity(current.mission, nextIndex);
     } else {
-      _completeMission(current.mission);
+      await _completeMission(current.mission);
     }
   }
 
@@ -132,24 +157,44 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
     final coins = stars * 10 + mission.targetVocabulary.length * 2;
 
-    await _repo.saveMissionProgress(
-      missionId: mission.id,
-      unitId: mission.unitId,
-      status: 3,
-      starsEarned: stars,
-      coinsEarned: coins,
-      bestScore: avgScore,
-    );
-
-    // Persist new vocabulary for SM-2 review.
-    for (final vocab in mission.targetVocabulary) {
-      await _vocabService.learnWord(
-        word: vocab.word,
-        meaning: vocab.meaningVi,
-        phonetic: vocab.phonetic,
-        exampleSentence: vocab.exampleEn,
-        sourceMissionId: mission.id,
+    try {
+      await _repo.saveMissionProgress(
+        missionId: mission.id,
+        unitId: mission.unitId,
+        status: 3,
+        starsEarned: stars,
+        coinsEarned: coins,
+        bestScore: avgScore,
       );
+    } catch (_) {
+      // DB failure must never block the student from seeing their summary.
+    }
+
+    // Vocabulary was already persisted when VocabWarmup completed.
+    // Call again here only if there was no warmup activity (defensive).
+    final hasWarmup = mission.activities.any((a) => a is VocabWarmupActivity);
+    if (!hasWarmup) {
+      try {
+        await _persistVocabulary(mission);
+      } catch (_) {
+        // Vocab persistence failure must not block summary.
+      }
+    }
+
+    // Update farm stats: coins, streak, words, missions completed.
+    try {
+      final farmRepo = ref.read(farmRepositoryProvider);
+      if (coins > 0) {
+        await farmRepo.earnCoins(coins, 'mission', referenceId: mission.id);
+      }
+      await farmRepo.recordActivity(
+        minutes: elapsed ~/ 60,
+        words: mission.targetVocabulary.length,
+        missions: 1,
+      );
+      ref.invalidate(farmOverviewProvider);
+    } catch (_) {
+      // Farm update failure must not block the student from seeing their summary.
     }
 
     // End memory session (fire-and-forget).
@@ -165,6 +210,21 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
     );
   }
 
+  /// Persists all target vocabulary items for SM-2 spaced repetition review.
+  Future<void> _persistVocabulary(Mission mission) {
+    return Future.wait(
+      mission.targetVocabulary.map(
+        (vocab) => _vocabService.learnWord(
+          word: vocab.word,
+          meaning: vocab.meaningVi,
+          phonetic: vocab.phonetic,
+          exampleSentence: vocab.exampleEn,
+          sourceMissionId: mission.id,
+        ),
+      ),
+    );
+  }
+
   /// Ends the memory session row with topic keywords extracted from the
   /// mission's target vocabulary.
   void _endSession(Mission mission) {
@@ -174,7 +234,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
     final keywords =
         mission.targetVocabulary.take(5).map((v) => v.word).toList();
-    final turns = _turnCount;
+    final turns = _roleplayTurns;
 
     unawaited(_endSessionSafe(handle, keywords, turns));
   }
@@ -208,6 +268,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
 
   ActivityState _initialStateFor(MissionActivity activity) {
     return switch (activity) {
+      PreTaskActivity() => const PreTaskState(),
       VocabWarmupActivity(:final vocabItems) => VocabWarmupState(
           currentIndex: 0,
           totalItems: vocabItems.length,
@@ -223,6 +284,7 @@ class MissionPlayNotifier extends Notifier<MissionPlayPhase> {
           minTurns: minTurns,
           maxTurns: maxTurns,
         ),
+      LanguageFocusActivity() => const LanguageFocusState(),
       WritePracticeActivity(:final exercises) => WritePracticeState(
           currentIndex: 0,
           totalExercises: exercises.length,
