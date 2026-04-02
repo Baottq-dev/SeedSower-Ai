@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:seedsower_ai/features/ai_pipeline/presentation/providers/pipeline_providers.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission_play_state.dart';
 import 'package:seedsower_ai/features/missions/presentation/providers/mission_play_provider.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/activity_progress_bar.dart';
+import 'package:seedsower_ai/features/missions/presentation/widgets/language_focus_view.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/mission_summary_card.dart';
+import 'package:seedsower_ai/features/missions/presentation/widgets/pre_task_view.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/quiz_question_view.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/roleplay_view.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/vocab_flashcard.dart';
@@ -43,8 +48,12 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
     final phase = ref.watch(missionPlayProvider);
     final l10n = AppLocalizations.of(context);
 
+    // Use SafeArea only for top/sides. Bottom is handled per-widget using
+    // viewPadding.bottom so MIUI/gesture-nav phones (which report
+    // padding.bottom = 0 when rendering edge-to-edge) still get correct spacing.
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: switch (phase) {
           MissionLoading() => const Center(
               child: CircularProgressIndicator(),
@@ -65,7 +74,7 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
                 ActivityProgressBar(
                   current: activityIndex + 1,
                   total: mission.activities.length,
-                  onClose: () => context.pop(),
+                  onClose: () => _confirmExit(context),
                 ),
                 Expanded(
                   child: _buildActivityView(
@@ -99,6 +108,30 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
     );
   }
 
+  Future<void> _confirmExit(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l10n.missionExitTitle),
+        content: Text(l10n.missionExitMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(l10n.missionExitConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && context.mounted) {
+      context.pop();
+    }
+  }
+
   Widget _buildActivityView(
     MissionActivity activity,
     ActivityState activityState,
@@ -106,6 +139,14 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
     final notifier = ref.read(missionPlayProvider.notifier);
 
     return switch (activity) {
+      PreTaskActivity() => () {
+          final preState = activityState as PreTaskState;
+          return PreTaskView(
+            activity: activity,
+            state: preState,
+            onStart: () => notifier.nextActivity(),
+          );
+        }(),
       VocabWarmupActivity(:final vocabItems) => () {
           final vocabState = activityState as VocabWarmupState;
           return VocabFlashcard(
@@ -137,14 +178,49 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
       RoleplayActivity() => RoleplayView(
           activity: activity,
           state: activityState as RoleplayState,
-          onComplete: (score) => notifier.nextActivity(activityScore: score),
+          onComplete: (score, turns) => notifier.nextActivity(
+            activityScore: score,
+            roleplayTurns: turns,
+          ),
         ),
+      LanguageFocusActivity() => () {
+          final focusState = activityState as LanguageFocusState;
+          return LanguageFocusView(
+            activity: activity,
+            state: focusState,
+            onNext: () {
+              if (focusState.currentErrorIndex + 1 <
+                  activity.commonErrors.length) {
+                notifier.updateActivityState(
+                  LanguageFocusState(
+                    currentErrorIndex: focusState.currentErrorIndex + 1,
+                  ),
+                );
+              } else {
+                notifier.updateActivityState(
+                  LanguageFocusState(
+                    currentErrorIndex: activity.commonErrors.length - 1,
+                    allReviewed: true,
+                  ),
+                );
+              }
+            },
+            onComplete: () => notifier.nextActivity(),
+          );
+        }(),
       WritePracticeActivity(:final exercises) => () {
           final writeState = activityState as WritePracticeState;
           return WriteExerciseView(
             exercises: exercises,
             state: writeState,
             onAnswer: (correct) {
+              final exercise = exercises[writeState.currentIndex];
+              if (!correct) {
+                notifier.recordMistake(
+                  categoryKey: exercise.errorCategory,
+                  wrong: exercise.instructionVi,
+                );
+              }
               final newCorrect =
                   writeState.correctCount + (correct ? 1 : 0);
               if (writeState.currentIndex + 1 < writeState.totalExercises) {
@@ -162,45 +238,228 @@ class _MissionPlayScreenState extends ConsumerState<MissionPlayScreen> {
             },
           );
         }(),
-      ReviewQuizActivity(:final questions) ||
-      ListenInputActivity(:final questions) =>
-        () {
-          ReviewQuizState toQuizState() {
-            if (activityState is ReviewQuizState) {
-              return activityState;
-            }
-            final listen = activityState as ListenInputState;
-            return ReviewQuizState(
-              currentIndex: listen.currentIndex,
-              totalQuestions: questions.length,
-              correctCount: listen.correctCount,
+      ListenInputActivity(:final listenText, :final questions, :final audioAsset) => () {
+          final listenState = activityState as ListenInputState;
+          // Phase 1: show listening text until user taps "Đã nghe"
+          if (!listenState.hasListened) {
+            return _ListenTextView(
+              listenText: listenText,
+              audioAsset: audioAsset,
+              onReady: () => notifier.updateActivityState(
+                ListenInputState(
+                  currentIndex: 0,
+                  totalQuestions: questions.length,
+                  correctCount: 0,
+                  hasListened: true,
+                ),
+              ),
             );
           }
-
-          final quizState = toQuizState();
+          // Phase 2: comprehension questions
+          final quizState = ReviewQuizState(
+            currentIndex: listenState.currentIndex,
+            totalQuestions: questions.length,
+            correctCount: listenState.correctCount,
+          );
           return QuizQuestionView(
             questions: questions,
             state: quizState,
             onAnswer: (correct) {
-              final current = toQuizState();
-              final newCorrect =
-                  current.correctCount + (correct ? 1 : 0);
-              if (current.currentIndex + 1 < current.totalQuestions) {
+              final question = questions[listenState.currentIndex];
+              if (!correct) {
+                notifier.recordMistake(
+                  categoryKey: question.errorCategory,
+                  wrong: question.promptText,
+                );
+              }
+              final newCorrect = listenState.correctCount + (correct ? 1 : 0);
+              if (listenState.currentIndex + 1 < listenState.totalQuestions) {
+                notifier.updateActivityState(
+                  ListenInputState(
+                    currentIndex: listenState.currentIndex + 1,
+                    totalQuestions: listenState.totalQuestions,
+                    correctCount: newCorrect,
+                    hasListened: true,
+                  ),
+                );
+              } else {
+                final score = newCorrect / listenState.totalQuestions;
+                notifier.nextActivity(activityScore: score);
+              }
+            },
+          );
+        }(),
+      ReviewQuizActivity(:final questions) => () {
+          final quizState = activityState as ReviewQuizState;
+          return QuizQuestionView(
+            questions: questions,
+            state: quizState,
+            onAnswer: (correct) {
+              final question = questions[quizState.currentIndex];
+              if (!correct) {
+                notifier.recordMistake(
+                  categoryKey: question.errorCategory,
+                  wrong: question.promptText,
+                );
+              }
+              final newCorrect = quizState.correctCount + (correct ? 1 : 0);
+              if (quizState.currentIndex + 1 < quizState.totalQuestions) {
                 notifier.updateActivityState(
                   ReviewQuizState(
-                    currentIndex: current.currentIndex + 1,
-                    totalQuestions: current.totalQuestions,
+                    currentIndex: quizState.currentIndex + 1,
+                    totalQuestions: quizState.totalQuestions,
                     correctCount: newCorrect,
                   ),
                 );
               } else {
-                final score = newCorrect / current.totalQuestions;
+                final score = newCorrect / quizState.totalQuestions;
                 notifier.nextActivity(activityScore: score);
               }
             },
           );
         }(),
     };
+  }
+}
+
+class _ListenTextView extends ConsumerStatefulWidget {
+  const _ListenTextView({
+    required this.listenText,
+    required this.onReady,
+    this.audioAsset,
+  });
+
+  final String listenText;
+  final VoidCallback onReady;
+  /// Pre-generated asset path (no TTS needed). Null → fall back to on-device TTS.
+  final String? audioAsset;
+
+  @override
+  ConsumerState<_ListenTextView> createState() => _ListenTextViewState();
+}
+
+class _ListenTextViewState extends ConsumerState<_ListenTextView> {
+  final _player = AudioPlayer();
+  bool _isReady = false;   // asset loaded or TTS done
+  bool _isPlaying = false;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_prepare);
+  }
+
+  Future<void> _prepare() async {
+    final asset = widget.audioAsset;
+    try {
+      if (asset != null) {
+        // Pre-generated MP3 bundled in app — loads instantly, no model needed.
+        await _player.setAudioSource(AudioSource.asset(asset));
+      } else {
+        // Fallback: synthesize via on-device TTS model.
+        final tts = ref.read(ttsRepositoryProvider);
+        final dir = await getTemporaryDirectory();
+        final outputPath = '${dir.path}/listen_preview.wav';
+        await tts.synthesizeToFile(widget.listenText, outputPath: outputPath);
+        await _player.setFilePath(outputPath);
+      }
+      if (mounted) setState(() => _isReady = true);
+    } catch (_) {
+      // TTS unavailable — hide button, student reads only.
+    }
+  }
+
+  @override
+  void dispose() {
+    _player.dispose();
+    super.dispose();
+  }
+
+  Future<void> _play() async {
+    if (!_isReady || _isPlaying) return;
+    setState(() => _isPlaying = true);
+    try {
+      await _player.seek(Duration.zero);
+      await _player.play();
+    } catch (_) {
+      // ignore
+      // ignore playback errors
+    } finally {
+      if (mounted) setState(() => _isPlaying = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
+
+    return Padding(
+      padding: EdgeInsets.fromLTRB(24, 24, 24, 24 + bottomPadding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Icon(
+                Icons.headphones,
+                color: theme.colorScheme.primary,
+                size: 28,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                l10n.listenAndRead,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              widget.listenText,
+              style: theme.textTheme.bodyLarge?.copyWith(height: 1.7),
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (!_isReady)
+            const Center(
+              child: SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
+          else
+            OutlinedButton.icon(
+              onPressed: _isPlaying ? null : _play,
+              icon: _isPlaying
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.volume_up),
+              label: Text(l10n.listenPlay),
+            ),
+          const Spacer(),
+          ElevatedButton.icon(
+            onPressed: widget.onReady,
+            icon: const Icon(Icons.check),
+            label: Text(l10n.listenReady),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -214,11 +473,12 @@ class _IntroView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
 
-    return Padding(
-      padding: const EdgeInsets.all(24),
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(24, 40, 24, 24 + bottomPadding),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Icon(
             Icons.rocket_launch,
@@ -243,6 +503,7 @@ class _IntroView extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
+            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
@@ -250,14 +511,15 @@ class _IntroView extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
+            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 48),
           ElevatedButton.icon(
             onPressed: onStart,
             icon: const Icon(Icons.play_arrow),
             label: Text(l10n.missionStart),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           TextButton(
             onPressed: () => context.pop(),
             child: Text(l10n.cancel),
