@@ -43,7 +43,7 @@ class MissionListScreen extends ConsumerWidget {
               return UnitCard(
                 unit: unit,
                 onMissionTap: (mission) {
-                  context.go(
+                  context.push(
                     '${AppRoutes.missions}/${mission.id}'
                     '?level=${mission.cefrLevel.name}',
                   );

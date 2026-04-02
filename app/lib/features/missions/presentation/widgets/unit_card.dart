@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:seedsower_ai/core/theme/app_theme.dart';
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
+import 'package:seedsower_ai/features/missions/presentation/providers/mission_providers.dart';
 import 'package:seedsower_ai/features/missions/presentation/widgets/mission_tile.dart';
 
 /// Expandable card showing a unit header and its missions.
-class UnitCard extends StatelessWidget {
+class UnitCard extends ConsumerWidget {
   const UnitCard({
     super.key,
     required this.unit,
@@ -15,8 +17,10 @@ class UnitCard extends StatelessWidget {
   final void Function(Mission) onMissionTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
+    final progressAsync = ref.watch(unitProgressProvider(unit.id));
+    final progressMap = progressAsync.value ?? {};
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -49,6 +53,7 @@ class UnitCard extends StatelessWidget {
             (mission) => MissionTile(
               mission: mission,
               onTap: () => onMissionTap(mission),
+              status: progressMap[mission.id] ?? MissionStatus.available,
             ),
           ),
         ],

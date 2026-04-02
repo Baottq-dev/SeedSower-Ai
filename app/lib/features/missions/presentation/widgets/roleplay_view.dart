@@ -15,15 +15,16 @@ class RoleplayView extends StatelessWidget {
 
   final RoleplayActivity activity;
   final RoleplayState state;
-  final void Function(double score) onComplete;
+  final void Function(double score, int turns) onComplete;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
+    final bottomPadding = MediaQuery.viewPaddingOf(context).bottom;
 
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: EdgeInsets.fromLTRB(24, 24, 24, 24 + bottomPadding),
       child: Column(
         children: [
           Card(
@@ -66,7 +67,7 @@ class RoleplayView extends StatelessWidget {
           ),
           const Spacer(),
           ElevatedButton(
-            onPressed: () => onComplete(1.0),
+            onPressed: () => onComplete(1.0, state.turnCount),
             child: Text(l10n.missionContinue),
           ),
         ],
