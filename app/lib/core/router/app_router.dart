@@ -7,9 +7,9 @@ import 'package:seedsower_ai/features/memory/presentation/screens/memory_setting
 import 'package:seedsower_ai/features/missions/domain/models/mission.dart';
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_list_screen.dart';
 import 'package:seedsower_ai/features/missions/presentation/screens/mission_play_screen.dart';
+import 'package:seedsower_ai/features/onboarding/presentation/providers/model_download_provider.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/device_info_screen.dart';
 import 'package:seedsower_ai/features/onboarding/presentation/screens/model_download_screen.dart';
-import 'package:seedsower_ai/features/scan/presentation/screens/scan_screen.dart';
 import 'package:seedsower_ai/features/settings/presentation/screens/settings_screen.dart';
 import 'package:seedsower_ai/features/shell/main_shell.dart';
 import 'package:seedsower_ai/features/vocabulary/presentation/screens/morning_harvest_screen.dart';
@@ -28,13 +28,26 @@ abstract final class AppRoutes {
   static const String progress = '/progress';
   static const String review = '/review';
   static const String vocabulary = '/vocabulary';
-  static const String scan = '/scan';
 }
 
 /// GoRouter provider.
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.onboarding,
+    redirect: (context, state) async {
+      // Only intercept the onboarding route.
+      if (state.uri.path != AppRoutes.onboarding) return null;
+
+      // If all models are already downloaded (or skipped), go straight to home.
+      try {
+        final ready = await ref.read(allModelsReadyProvider.future);
+        final skipped = await ref.read(downloadSkippedProvider.future);
+        if (ready || skipped) return AppRoutes.home;
+      } catch (_) {
+        // On any error, fall through to onboarding screen.
+      }
+      return null;
+    },
     routes: [
       GoRoute(
         path: AppRoutes.home,
@@ -80,10 +93,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.vocabulary,
         builder: (context, state) => const VocabularyListScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.scan,
-        builder: (context, state) => const ScanScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
