@@ -55,6 +55,17 @@
           ],
           "activities": [
             {
+              "id": "a1_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Em đã từng chào hỏi người nước ngoài chưa? Em sẽ nói gì đầu tiên?",
+              "scenarioContext": "Hôm nay một du khách người Úc tên Tom ghé thăm làng em. Em là người đầu tiên Tom gặp và cần chào hỏi anh ấy bằng tiếng Anh.",
+              "missionGoal": "Em sẽ học 5 từ vựng chào hỏi + luyện nói câu 'My name is...' và 'Nice to meet you!'",
+              "grammarPreview": "My name is ___. / I am ___. / Nice to meet you!"
+            },
+            {
               "id": "a1_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -99,23 +110,34 @@
               "titleKey": "Listen & Answer",
               "instructionKey": "Nghe đoạn hội thoại và trả lời câu hỏi",
               "estimatedSeconds": 180,
-              "listenText": "Hello! My name is Tom. I'm from Australia. I'm visiting your beautiful village today. Nice to meet you!",
+              "listenText": "Hello! My name is Tom. I am from Australia. I am here in your beautiful village. Nice to meet you!",
               "questions": [
                 {
                   "id": "q1",
                   "questionType": "multipleChoice",
                   "promptText": "What is the visitor's name?",
-                  "options": ["Lan", "Tom", "John", "Nam"],
+                  "options": [
+                    "Lan",
+                    "Tom",
+                    "John",
+                    "Nam"
+                  ],
                   "correctIndex": 1
                 },
                 {
                   "id": "q2",
                   "questionType": "multipleChoice",
                   "promptText": "Where is Tom from?",
-                  "options": ["England", "America", "Australia", "Canada"],
+                  "options": [
+                    "England",
+                    "America",
+                    "Australia",
+                    "Canada"
+                  ],
                   "correctIndex": 2
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a1_listen.mp3"
             },
             {
               "id": "a1_roleplay",
@@ -126,9 +148,44 @@
               "aiRole": "Tom, a friendly Australian tourist visiting the student's village",
               "studentRole": "a local student greeting the tourist",
               "scenario": "Tom just arrived at your village. Greet him, tell him your name, and welcome him to your village.",
-              "targetVocabulary": ["hello", "welcome", "name", "nice", "village"],
+              "targetVocabulary": [
+                "hello",
+                "welcome",
+                "name",
+                "nice",
+                "village"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a1_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Present Simple — I am / My name is",
+              "grammarPointVi": "Thì hiện tại đơn — giới thiệu bản thân",
+              "examples": [
+                "My name is Lan.",
+                "I am twelve years old.",
+                "Nice to meet you!"
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "My name Lan.",
+                  "correct": "My name is Lan.",
+                  "explanationVi": "Phải có động từ 'is' — câu tiếng Anh không được thiếu động từ.",
+                  "errorCategory": "verbForm"
+                },
+                {
+                  "wrong": "I am nice to meet you.",
+                  "correct": "Nice to meet you!",
+                  "explanationVi": "'Nice to meet you' là cụm cố định — không thêm 'I am' vào trước.",
+                  "errorCategory": "verbForm"
+                }
+              ],
+              "tip": "Luôn dùng 'My name is...' và 'I am...' khi giới thiệu — không bỏ 'is' hay 'am'!"
             },
             {
               "id": "a1_write",
@@ -150,14 +207,23 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch câu sau sang tiếng Anh:",
                   "sourceVi": "Rất vui được gặp bạn!",
-                  "acceptedAnswers": ["Nice to meet you!", "Nice to meet you"]
+                  "acceptedAnswers": [
+                    "Nice to meet you!",
+                    "Nice to meet you"
+                  ]
                 },
                 {
                   "id": "w3",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp các từ thành câu đúng:",
-                  "words": ["to", "Welcome", "village", "my"],
-                  "correctSentence": "Welcome to my village"
+                  "words": [
+                    "to",
+                    "Welcome",
+                    "village",
+                    "my"
+                  ],
+                  "correctSentence": "Welcome to my village",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -172,22 +238,37 @@
                   "id": "rq1",
                   "questionType": "multipleChoice",
                   "promptText": "\"Xin chào\" in English is:",
-                  "options": ["Goodbye", "Hello", "Thank you", "Sorry"],
-                  "correctIndex": 1
+                  "options": [
+                    "Goodbye",
+                    "Hello",
+                    "Thank you",
+                    "Sorry"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq2",
                   "questionType": "typeAnswer",
                   "promptText": "Complete: Nice to ___ you!",
-                  "acceptedAnswers": ["meet"],
-                  "hintVi": "gặp"
+                  "acceptedAnswers": [
+                    "meet"
+                  ],
+                  "hintVi": "gặp",
+                  "errorCategory": "verbForm"
                 },
                 {
                   "id": "rq3",
                   "questionType": "multipleChoice",
                   "promptText": "\"Làng quê\" in English is:",
-                  "options": ["city", "town", "village", "house"],
-                  "correctIndex": 2
+                  "options": [
+                    "city",
+                    "town",
+                    "village",
+                    "house"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -237,6 +318,17 @@
           ],
           "activities": [
             {
+              "id": "a2_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Nếu có bạn mới đến lớp từ nước khác, em sẽ giới thiệu bản thân như thế nào?",
+              "scenarioContext": "Hôm nay có một bạn học sinh trao đổi nước ngoài mới đến trường. Bạn ấy muốn biết tên em, em bao nhiêu tuổi và em sống ở đâu.",
+              "missionGoal": "Em sẽ học 5 từ giới thiệu bản thân + luyện câu 'I am ___ years old.' và 'I live in...'",
+              "grammarPreview": "I am a student. / I am ___ years old. / I live in ___."
+            },
+            {
               "id": "a2_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -276,6 +368,130 @@
               ]
             },
             {
+              "id": "a2_listen",
+              "type": "listenInput",
+              "titleKey": "Listen & Answer",
+              "instructionKey": "Nghe và trả lời câu hỏi",
+              "estimatedSeconds": 180,
+              "listenText": "Hello! My name is Mai. I am twelve years old. I am a student. I live in a small village near the river. My school is near my house. Let's be friends!",
+              "questions": [
+                {
+                  "id": "q2a",
+                  "questionType": "multipleChoice",
+                  "promptText": "How old is Mai?",
+                  "options": [
+                    "ten",
+                    "eleven",
+                    "twelve",
+                    "thirteen"
+                  ],
+                  "correctIndex": 2
+                },
+                {
+                  "id": "q2b",
+                  "questionType": "multipleChoice",
+                  "promptText": "Where does Mai live?",
+                  "options": [
+                    "in a big city",
+                    "near the school",
+                    "near the river",
+                    "near the market"
+                  ],
+                  "correctIndex": 2
+                }
+              ],
+              "audioAsset": "assets/missions/a1/audio/a2_listen.mp3"
+            },
+            {
+              "id": "a2_roleplay",
+              "type": "roleplay",
+              "titleKey": "Practice Speaking",
+              "instructionKey": "Giới thiệu bản thân với bạn mới bằng tiếng Anh",
+              "estimatedSeconds": 300,
+              "aiRole": "a new foreign exchange student at your school, curious about your life",
+              "studentRole": "a Vietnamese student introducing yourself for the first time",
+              "scenario": "A new exchange student just arrived at your school. Introduce yourself: tell them your name, how old you are, and where you live. Ask about them too.",
+              "targetVocabulary": [
+                "student",
+                "years old",
+                "live",
+                "school",
+                "friend"
+              ],
+              "minTurns": 3,
+              "maxTurns": 6
+            },
+            {
+              "id": "a2_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Present Simple — I live / I go / I have",
+              "grammarPointVi": "Thì hiện tại đơn — hành động thường ngày",
+              "examples": [
+                "I live in a small village.",
+                "I go to Nguyen Du school.",
+                "I have one brother and one sister."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "I am live in a village.",
+                  "correct": "I live in a village.",
+                  "explanationVi": "Sau 'I' dùng động từ thường trực tiếp — không cần thêm 'am' trước 'live', 'go', 'have'.",
+                  "errorCategory": "verbForm"
+                },
+                {
+                  "wrong": "I am twelve year old.",
+                  "correct": "I am twelve years old.",
+                  "explanationVi": "'Years' cần có chữ 's' vì số lượng nhiều hơn 1.",
+                  "errorCategory": "plurality"
+                }
+              ],
+              "tip": "'I am' + danh từ/tính từ. 'I live/go/have' + không cần 'am'."
+            },
+            {
+              "id": "a2_write",
+              "type": "writePractice",
+              "titleKey": "Writing Practice",
+              "instructionKey": "Luyện viết về bản thân",
+              "estimatedSeconds": 180,
+              "exercises": [
+                {
+                  "id": "w2a",
+                  "exerciseType": "fillBlank",
+                  "instructionVi": "Điền từ còn thiếu:",
+                  "sentence": "I ___ in a small village near the river. (sống)",
+                  "answer": "live",
+                  "hintVi": "sống"
+                },
+                {
+                  "id": "w2b",
+                  "exerciseType": "translate",
+                  "instructionVi": "Dịch sang tiếng Anh:",
+                  "sourceVi": "Tôi là học sinh. Tôi mười hai tuổi.",
+                  "acceptedAnswers": [
+                    "I am a student. I am twelve years old.",
+                    "I'm a student. I'm twelve years old."
+                  ]
+                },
+                {
+                  "id": "w2c",
+                  "exerciseType": "sentenceReorder",
+                  "instructionVi": "Sắp xếp thành câu đúng:",
+                  "words": [
+                    "years",
+                    "am",
+                    "old",
+                    "twelve",
+                    "I"
+                  ],
+                  "correctSentence": "I am twelve years old",
+                  "errorCategory": "wordOrder"
+                }
+              ]
+            },
+            {
               "id": "a2_quiz",
               "type": "reviewQuiz",
               "titleKey": "Review Quiz",
@@ -286,15 +502,37 @@
                   "id": "rq4",
                   "questionType": "multipleChoice",
                   "promptText": "\"Học sinh\" in English is:",
-                  "options": ["teacher", "student", "doctor", "farmer"],
-                  "correctIndex": 1
+                  "options": [
+                    "teacher",
+                    "student",
+                    "doctor",
+                    "farmer"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "article"
                 },
                 {
                   "id": "rq5",
                   "questionType": "typeAnswer",
                   "promptText": "I ___ in a small village. (sống)",
-                  "acceptedAnswers": ["live"],
-                  "hintVi": "sống"
+                  "acceptedAnswers": [
+                    "live"
+                  ],
+                  "hintVi": "sống",
+                  "errorCategory": "verbForm"
+                },
+                {
+                  "id": "rq5b",
+                  "questionType": "multipleChoice",
+                  "promptText": "\"Trường học\" in English is:",
+                  "options": [
+                    "house",
+                    "market",
+                    "school",
+                    "park"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -357,6 +595,17 @@
           ],
           "activities": [
             {
+              "id": "a3_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Khi bán rau ở chợ, em thường nói gì về giá tiền với khách?",
+              "scenarioContext": "Một du khách nước ngoài muốn mua rau ở quầy của em. Khách không biết giá và cần em giúp.",
+              "missionGoal": "Em sẽ học 5 từ về tiền và giá cả + luyện câu 'How much?' và 'It costs...'",
+              "grammarPreview": "How much is this? / It costs ___ dong. / Here is your change."
+            },
+            {
               "id": "a3_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -407,17 +656,28 @@
                   "id": "q3",
                   "questionType": "multipleChoice",
                   "promptText": "What does the tourist want to buy?",
-                  "options": ["mangoes", "tomatoes", "bananas", "onions"],
+                  "options": [
+                    "mangoes",
+                    "tomatoes",
+                    "bananas",
+                    "onions"
+                  ],
                   "correctIndex": 1
                 },
                 {
                   "id": "q4",
                   "questionType": "multipleChoice",
                   "promptText": "How much does the tourist want to buy?",
-                  "options": ["half a kilogram", "two kilograms", "one kilogram", "three kilograms"],
+                  "options": [
+                    "half a kilogram",
+                    "two kilograms",
+                    "one kilogram",
+                    "three kilograms"
+                  ],
                   "correctIndex": 2
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a3_listen.mp3"
             },
             {
               "id": "a3_roleplay",
@@ -428,9 +688,44 @@
               "aiRole": "a tourist shopping at the market who wants to buy vegetables",
               "studentRole": "a vegetable vendor helping the tourist",
               "scenario": "A tourist comes to your stall and asks about prices. Tell them the prices, help them choose, and give them their change.",
-              "targetVocabulary": ["price", "expensive", "cheap", "how much", "change"],
+              "targetVocabulary": [
+                "price",
+                "expensive",
+                "cheap",
+                "how much",
+                "change"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a3_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Questions with 'How much' + prices",
+              "grammarPointVi": "Câu hỏi giá tiền với 'How much'",
+              "examples": [
+                "How much is this?",
+                "It costs ten thousand dong.",
+                "Here is your change."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "How much this costs?",
+                  "correct": "How much does this cost?",
+                  "explanationVi": "Câu hỏi với 'How much' cần đảo ngữ: 'How much + does/is + chủ ngữ'.",
+                  "errorCategory": "wordOrder"
+                },
+                {
+                  "wrong": "This is cheap price.",
+                  "correct": "This is cheap.",
+                  "explanationVi": "'Cheap' là tính từ — dùng trực tiếp không cần thêm 'price'.",
+                  "errorCategory": "lexicalChoice"
+                }
+              ],
+              "tip": "'How much?' dùng để hỏi giá. Trả lời: 'It costs ___ dong.' hoặc 'It is ___.'!"
             },
             {
               "id": "a3_write",
@@ -452,14 +747,24 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Đây là tiền thừa của bạn.",
-                  "acceptedAnswers": ["Here is your change.", "Here is your change"]
+                  "acceptedAnswers": [
+                    "Here is your change.",
+                    "Here is your change"
+                  ]
                 },
                 {
                   "id": "w6",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["very", "These", "are", "cheap", "mangoes"],
-                  "correctSentence": "These mangoes are very cheap"
+                  "words": [
+                    "very",
+                    "These",
+                    "are",
+                    "cheap",
+                    "mangoes"
+                  ],
+                  "correctSentence": "These mangoes are very cheap",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -474,22 +779,37 @@
                   "id": "rq6",
                   "questionType": "multipleChoice",
                   "promptText": "\"Bao nhiêu tiền?\" in English is:",
-                  "options": ["How old?", "How far?", "How much?", "How many?"],
-                  "correctIndex": 2
+                  "options": [
+                    "How old?",
+                    "How far?",
+                    "How much?",
+                    "How many?"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq7",
                   "questionType": "typeAnswer",
                   "promptText": "The opposite of expensive is ___",
-                  "acceptedAnswers": ["cheap"],
-                  "hintVi": "rẻ"
+                  "acceptedAnswers": [
+                    "cheap"
+                  ],
+                  "hintVi": "rẻ",
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq8",
                   "questionType": "multipleChoice",
                   "promptText": "\"Tiền thừa\" in English is:",
-                  "options": ["money", "price", "change", "pay"],
-                  "correctIndex": 2
+                  "options": [
+                    "money",
+                    "price",
+                    "change",
+                    "pay"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -535,14 +855,25 @@
               "phonetic": "/ˈdɒlər/"
             },
             {
-              "word": "receipt",
+              "word": "bill",
               "meaningVi": "hóa đơn",
-              "exampleEn": "Do you need a receipt?",
+              "exampleEn": "Do you need a bill?",
               "exampleVi": "Bạn cần hóa đơn không?",
-              "phonetic": "/rɪˈsiːt/"
+              "phonetic": "/bɪl/"
             }
           ],
           "activities": [
+            {
+              "id": "a4_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Nếu một du khách muốn trả tiền bằng đô la nhưng em bán hàng bằng đồng VN, em sẽ làm gì?",
+              "scenarioContext": "Một du khách muốn đổi tiền và trả tiền bằng đô la. Em cần giải thích về tiền tệ Việt Nam.",
+              "missionGoal": "Em sẽ học 5 từ về tiền + luyện câu 'Can I pay with...?' và 'The total is...'",
+              "grammarPreview": "Can I pay with dollars? / The total is ___. / Here is your bill."
+            },
             {
               "id": "a4_vocab",
               "type": "vocabWarmup",
@@ -575,10 +906,10 @@
                   "phonetic": "/ˈdɒlər/"
                 },
                 {
-                  "word": "receipt",
+                  "word": "bill",
                   "meaningVi": "hóa đơn",
-                  "exampleEn": "Here is your receipt.",
-                  "phonetic": "/rɪˈsiːt/"
+                  "exampleEn": "Here is your bill.",
+                  "phonetic": "/bɪl/"
                 }
               ]
             },
@@ -594,17 +925,28 @@
                   "id": "q5",
                   "questionType": "multipleChoice",
                   "promptText": "What currency does the tourist want to use?",
-                  "options": ["dong", "euro", "dollars", "pounds"],
+                  "options": [
+                    "dong",
+                    "euro",
+                    "dollars",
+                    "pounds"
+                  ],
                   "correctIndex": 2
                 },
                 {
                   "id": "q6",
                   "questionType": "multipleChoice",
                   "promptText": "What is the total price?",
-                  "options": ["100,000 dong", "200,000 dong", "300,000 dong", "50,000 dong"],
+                  "options": [
+                    "100,000 dong",
+                    "200,000 dong",
+                    "300,000 dong",
+                    "50,000 dong"
+                  ],
                   "correctIndex": 1
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a4_listen.mp3"
             },
             {
               "id": "a4_roleplay",
@@ -615,9 +957,38 @@
               "aiRole": "a confused tourist trying to understand Vietnamese currency",
               "studentRole": "a helpful student explaining prices and currency",
               "scenario": "A tourist doesn't understand dong and asks you to help them calculate prices. Explain the total and give them their change.",
-              "targetVocabulary": ["thousand", "total", "pay", "dollar", "receipt"],
+              "targetVocabulary": [
+                "thousand",
+                "total",
+                "pay",
+                "dollar",
+                "bill"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a4_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Modal 'can' for requests",
+              "grammarPointVi": "Dùng 'can' để hỏi xin phép và đề nghị",
+              "examples": [
+                "Can I pay with dollars?",
+                "Can I have the bill?",
+                "You can pay here."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "Can I to pay with dollars?",
+                  "correct": "Can I pay with dollars?",
+                  "explanationVi": "Sau 'can' dùng động từ nguyên thể không có 'to'.",
+                  "errorCategory": "verbForm"
+                }
+              ],
+              "tip": "'Can + I + động từ?' để hỏi xin phép — không có 'to' sau 'can'!"
             },
             {
               "id": "a4_write",
@@ -639,14 +1010,24 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Bạn có cần hóa đơn không?",
-                  "acceptedAnswers": ["Do you need a receipt?", "Do you need a receipt"]
+                  "acceptedAnswers": [
+                    "Do you need a bill?",
+                    "Do you need a bill"
+                  ]
                 },
                 {
                   "id": "w9",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["I", "with", "pay", "dollars", "Can"],
-                  "correctSentence": "Can I pay with dollars"
+                  "words": [
+                    "I",
+                    "with",
+                    "pay",
+                    "dollars",
+                    "Can"
+                  ],
+                  "correctSentence": "Can I pay with dollars",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -661,22 +1042,37 @@
                   "id": "rq9",
                   "questionType": "multipleChoice",
                   "promptText": "\"Tổng cộng\" in English is:",
-                  "options": ["price", "total", "change", "money"],
-                  "correctIndex": 1
+                  "options": [
+                    "price",
+                    "total",
+                    "change",
+                    "money"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq10",
                   "questionType": "typeAnswer",
                   "promptText": "Can I ___ with dollars? (trả tiền)",
-                  "acceptedAnswers": ["pay"],
-                  "hintVi": "trả tiền"
+                  "acceptedAnswers": [
+                    "pay"
+                  ],
+                  "hintVi": "trả tiền",
+                  "errorCategory": "verbForm"
                 },
                 {
                   "id": "rq11",
                   "questionType": "multipleChoice",
                   "promptText": "\"Hóa đơn\" in English is:",
-                  "options": ["receipt", "money", "price", "change"],
-                  "correctIndex": 0
+                  "options": [
+                    "bill",
+                    "money",
+                    "price",
+                    "change"
+                  ],
+                  "correctIndex": 0,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -739,6 +1135,17 @@
           ],
           "activities": [
             {
+              "id": "a5_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Em có muốn giới thiệu gia đình em cho bạn quốc tế không? Em sẽ kể gì đầu tiên?",
+              "scenarioContext": "Bạn trao đổi quốc tế đang xem ảnh gia đình em. Bạn ấy hỏi về từng người trong ảnh.",
+              "missionGoal": "Em sẽ học 5 từ về thành viên gia đình + luyện câu 'He/She is my...' và 'My ___ is a farmer.'",
+              "grammarPreview": "These are my parents. / My brother is 15. / She is my sister."
+            },
+            {
               "id": "a5_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -789,17 +1196,28 @@
                   "id": "q7",
                   "questionType": "multipleChoice",
                   "promptText": "What is the father's job?",
-                  "options": ["teacher", "doctor", "farmer", "driver"],
+                  "options": [
+                    "teacher",
+                    "doctor",
+                    "farmer",
+                    "driver"
+                  ],
                   "correctIndex": 2
                 },
                 {
                   "id": "q8",
                   "questionType": "multipleChoice",
                   "promptText": "Who else lives with the family?",
-                  "options": ["grandfather", "uncle", "grandmother", "cousin"],
+                  "options": [
+                    "grandfather",
+                    "uncle",
+                    "grandmother",
+                    "cousin"
+                  ],
                   "correctIndex": 2
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a5_listen.mp3"
             },
             {
               "id": "a5_roleplay",
@@ -810,9 +1228,44 @@
               "aiRole": "a curious pen pal who wants to learn about Vietnamese family life",
               "studentRole": "a student introducing their family",
               "scenario": "Show your pen pal a family photo. Introduce each member and tell them what they do.",
-              "targetVocabulary": ["parents", "brother", "sister", "grandmother", "farmer"],
+              "targetVocabulary": [
+                "parents",
+                "brother",
+                "sister",
+                "grandmother",
+                "farmer"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a5_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Third-person singular: He/She is / has",
+              "grammarPointVi": "Ngôi thứ ba số ít: He/She is... / He/She has...",
+              "examples": [
+                "My father is a farmer.",
+                "My sister is twelve years old.",
+                "She has long hair."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "My father he is a farmer.",
+                  "correct": "My father is a farmer.",
+                  "explanationVi": "Không lặp chủ ngữ — chọn 'My father' HOẶC 'He', không dùng cả hai.",
+                  "errorCategory": "wordOrder"
+                },
+                {
+                  "wrong": "My sister have one cat.",
+                  "correct": "My sister has one cat.",
+                  "explanationVi": "Với 'he/she/it' dùng 'has' không phải 'have'.",
+                  "errorCategory": "thirdPersonS"
+                }
+              ],
+              "tip": "He/She/It + 'is' hoặc 'has' — thêm 's' cho động từ ngôi thứ ba số ít!"
             },
             {
               "id": "a5_write",
@@ -834,14 +1287,23 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Tôi có một anh trai và một chị gái.",
-                  "acceptedAnswers": ["I have one brother and one sister.", "I have a brother and a sister."]
+                  "acceptedAnswers": [
+                    "I have one brother and one sister.",
+                    "I have a brother and a sister."
+                  ]
                 },
                 {
                   "id": "w12",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["are", "my", "These", "parents"],
-                  "correctSentence": "These are my parents"
+                  "words": [
+                    "are",
+                    "my",
+                    "These",
+                    "parents"
+                  ],
+                  "correctSentence": "These are my parents",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -856,22 +1318,37 @@
                   "id": "rq12",
                   "questionType": "multipleChoice",
                   "promptText": "\"Bố mẹ\" in English is:",
-                  "options": ["grandparents", "parents", "siblings", "family"],
-                  "correctIndex": 1
+                  "options": [
+                    "grandparents",
+                    "parents",
+                    "siblings",
+                    "family"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq13",
                   "questionType": "typeAnswer",
                   "promptText": "My ___ is fifteen years old. (anh trai)",
-                  "acceptedAnswers": ["brother"],
-                  "hintVi": "anh/em trai"
+                  "acceptedAnswers": [
+                    "brother"
+                  ],
+                  "hintVi": "anh/em trai",
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq14",
                   "questionType": "multipleChoice",
                   "promptText": "\"Nông dân\" in English is:",
-                  "options": ["teacher", "doctor", "farmer", "student"],
-                  "correctIndex": 2
+                  "options": [
+                    "teacher",
+                    "doctor",
+                    "farmer",
+                    "student"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -926,6 +1403,17 @@
           ],
           "activities": [
             {
+              "id": "a6_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Nếu dẫn bạn nước ngoài tham quan nhà em, em sẽ giới thiệu phòng nào đầu tiên?",
+              "scenarioContext": "Bạn học người nước ngoài lần đầu tiên đến nhà em. Em dẫn bạn ấy đi tham quan từng phòng.",
+              "missionGoal": "Em sẽ học 5 từ về nhà ở + luyện câu 'This is my...' và 'It is small but comfortable.'",
+              "grammarPreview": "This is the kitchen. / Our house is small. / We have a big garden."
+            },
+            {
               "id": "a6_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -976,17 +1464,28 @@
                   "id": "q9",
                   "questionType": "multipleChoice",
                   "promptText": "How is the house described?",
-                  "options": ["big and expensive", "small but comfortable", "old and broken", "new and modern"],
+                  "options": [
+                    "big and expensive",
+                    "small but comfortable",
+                    "old and broken",
+                    "new and modern"
+                  ],
                   "correctIndex": 1
                 },
                 {
                   "id": "q10",
                   "questionType": "multipleChoice",
                   "promptText": "What do they grow in the garden?",
-                  "options": ["flowers", "fruit", "vegetables", "rice"],
+                  "options": [
+                    "flowers",
+                    "fruit",
+                    "vegetables",
+                    "rice"
+                  ],
                   "correctIndex": 2
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a6_listen.mp3"
             },
             {
               "id": "a6_roleplay",
@@ -997,9 +1496,44 @@
               "aiRole": "a curious foreign classmate visiting a Vietnamese home for the first time",
               "studentRole": "a student giving a home tour",
               "scenario": "Show your classmate around your home. Describe the kitchen, garden, and your room. Answer their questions.",
-              "targetVocabulary": ["kitchen", "garden", "room", "small", "comfortable"],
+              "targetVocabulary": [
+                "kitchen",
+                "garden",
+                "room",
+                "small",
+                "comfortable"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a6_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "There is / There are",
+              "grammarPointVi": "Diễn tả sự tồn tại với 'There is / There are'",
+              "examples": [
+                "There is a big kitchen.",
+                "There are three rooms.",
+                "There is a garden outside."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "There are a kitchen.",
+                  "correct": "There is a kitchen.",
+                  "explanationVi": "'There is' cho số ít, 'There are' cho số nhiều.",
+                  "errorCategory": "plurality"
+                },
+                {
+                  "wrong": "Our house have a garden.",
+                  "correct": "Our house has a garden.",
+                  "explanationVi": "Chủ ngữ số ít ('our house') dùng 'has' không phải 'have'.",
+                  "errorCategory": "thirdPersonS"
+                }
+              ],
+              "tip": "Dùng 'There is' + 1 thứ. Dùng 'There are' + nhiều thứ."
             },
             {
               "id": "a6_write",
@@ -1021,14 +1555,23 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Nhà chúng tôi nhỏ nhưng thoải mái.",
-                  "acceptedAnswers": ["Our house is small but comfortable.", "Our home is small but comfortable."]
+                  "acceptedAnswers": [
+                    "Our house is small but comfortable.",
+                    "Our home is small but comfortable."
+                  ]
                 },
                 {
                   "id": "w15",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["is", "This", "room", "my"],
-                  "correctSentence": "This is my room"
+                  "words": [
+                    "is",
+                    "This",
+                    "room",
+                    "my"
+                  ],
+                  "correctSentence": "This is my room",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -1043,22 +1586,37 @@
                   "id": "rq15",
                   "questionType": "multipleChoice",
                   "promptText": "\"Nhà bếp\" in English is:",
-                  "options": ["bedroom", "bathroom", "kitchen", "living room"],
-                  "correctIndex": 2
+                  "options": [
+                    "bedroom",
+                    "bathroom",
+                    "kitchen",
+                    "living room"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq16",
                   "questionType": "typeAnswer",
                   "promptText": "We grow vegetables in our ___. (vườn)",
-                  "acceptedAnswers": ["garden"],
-                  "hintVi": "vườn"
+                  "acceptedAnswers": [
+                    "garden"
+                  ],
+                  "hintVi": "vườn",
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq17",
                   "questionType": "multipleChoice",
                   "promptText": "\"Thoải mái\" in English is:",
-                  "options": ["beautiful", "clean", "comfortable", "quiet"],
-                  "correctIndex": 2
+                  "options": [
+                    "beautiful",
+                    "clean",
+                    "comfortable",
+                    "quiet"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -1121,6 +1679,17 @@
           ],
           "activities": [
             {
+              "id": "a7_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Nếu phục vụ du khách tại quán ăn, em sẽ hỏi gì đầu tiên?",
+              "scenarioContext": "Một du khách đến quán ăn của gia đình em. Khách không đọc được thực đơn và cần em giúp gọi món.",
+              "missionGoal": "Em sẽ học 5 từ về đồ ăn + luyện câu 'I would like...' và giải thích món ăn Việt Nam.",
+              "grammarPreview": "Can I see the menu? / I would like the noodles. / Is it spicy?"
+            },
+            {
               "id": "a7_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -1171,17 +1740,28 @@
                   "id": "q11",
                   "questionType": "multipleChoice",
                   "promptText": "What does the tourist want to order?",
-                  "options": ["fried rice", "spring rolls", "beef noodles", "banh mi"],
+                  "options": [
+                    "fried rice",
+                    "spring rolls",
+                    "beef noodles",
+                    "banh mi"
+                  ],
                   "correctIndex": 2
                 },
                 {
                   "id": "q12",
                   "questionType": "multipleChoice",
                   "promptText": "Does the tourist like spicy food?",
-                  "options": ["yes, loves it", "no, doesn't like it", "sometimes", "doesn't know"],
+                  "options": [
+                    "yes, loves it",
+                    "no, doesn't like it",
+                    "sometimes",
+                    "doesn't know"
+                  ],
                   "correctIndex": 1
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a7_listen.mp3"
             },
             {
               "id": "a7_roleplay",
@@ -1192,9 +1772,44 @@
               "aiRole": "a tourist at a Vietnamese food stall who needs help ordering",
               "studentRole": "a student helping translate the menu and recommend dishes",
               "scenario": "Help the tourist understand the menu. Recommend popular dishes and tell them which ones are spicy.",
-              "targetVocabulary": ["menu", "order", "spicy", "noodles", "delicious"],
+              "targetVocabulary": [
+                "menu",
+                "order",
+                "spicy",
+                "noodles",
+                "delicious"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a7_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Would like for polite requests",
+              "grammarPointVi": "Dùng 'would like' để gọi món lịch sự",
+              "examples": [
+                "I would like the beef noodles.",
+                "I would like some water, please.",
+                "Would you like something to eat?"
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "I want noodles.",
+                  "correct": "I would like the noodles, please.",
+                  "explanationVi": "'Would like' lịch sự hơn 'want' khi gọi món hoặc nhờ vả.",
+                  "errorCategory": "lexicalChoice"
+                },
+                {
+                  "wrong": "Is this dish have spicy?",
+                  "correct": "Is this dish spicy?",
+                  "explanationVi": "Tính từ đứng sau 'is' — không dùng 'have' khi mô tả tính chất.",
+                  "errorCategory": "verbForm"
+                }
+              ],
+              "tip": "'I would like...' = cách lịch sự để gọi món. Nhớ thêm 'please'!"
             },
             {
               "id": "a7_write",
@@ -1216,14 +1831,24 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Cho tôi xem thực đơn được không?",
-                  "acceptedAnswers": ["Can I see the menu please?", "Can I see the menu?", "May I see the menu?"]
+                  "acceptedAnswers": [
+                    "Can I see the menu please?",
+                    "Can I see the menu?",
+                    "May I see the menu?"
+                  ]
                 },
                 {
                   "id": "w18",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["food", "is", "This", "delicious"],
-                  "correctSentence": "This food is delicious"
+                  "words": [
+                    "food",
+                    "is",
+                    "This",
+                    "delicious"
+                  ],
+                  "correctSentence": "This food is delicious",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -1238,22 +1863,37 @@
                   "id": "rq18",
                   "questionType": "multipleChoice",
                   "promptText": "\"Thực đơn\" in English is:",
-                  "options": ["food", "menu", "dish", "meal"],
-                  "correctIndex": 1
+                  "options": [
+                    "food",
+                    "menu",
+                    "dish",
+                    "meal"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq19",
                   "questionType": "typeAnswer",
                   "promptText": "I would like to ___ the pho. (gọi món)",
-                  "acceptedAnswers": ["order"],
-                  "hintVi": "gọi món"
+                  "acceptedAnswers": [
+                    "order"
+                  ],
+                  "hintVi": "gọi món",
+                  "errorCategory": "verbForm"
                 },
                 {
                   "id": "rq20",
                   "questionType": "multipleChoice",
                   "promptText": "\"Ngon\" in English is:",
-                  "options": ["spicy", "cheap", "delicious", "fresh"],
-                  "correctIndex": 2
+                  "options": [
+                    "spicy",
+                    "cheap",
+                    "delicious",
+                    "fresh"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -1268,14 +1908,14 @@
           "estimatedMinutes": 15,
           "aiRole": "a tourist curious about Vietnamese cuisine",
           "studentRole": "a student explaining Vietnamese food",
-          "scenario": "A tourist is fascinated by Vietnamese food and wants to know what ingredients are used. Explain a simple dish.",
+          "scenario": "A tourist is fascinated by Vietnamese food and wants to know about a simple dish. Explain pho to them.",
           "targetVocabulary": [
             {
-              "word": "ingredients",
-              "meaningVi": "nguyên liệu",
-              "exampleEn": "What ingredients are in this dish?",
-              "exampleVi": "Nguyên liệu trong món này là gì?",
-              "phonetic": "/ɪnˈɡriːdiənts/"
+              "word": "soup",
+              "meaningVi": "món canh / súp",
+              "exampleEn": "Pho is a noodle soup.",
+              "exampleVi": "Phở là một loại súp mì.",
+              "phonetic": "/suːp/"
             },
             {
               "word": "fresh",
@@ -1292,11 +1932,11 @@
               "phonetic": "/swiːt/"
             },
             {
-              "word": "vegetarian",
-              "meaningVi": "ăn chay / không thịt",
-              "exampleEn": "Do you have any vegetarian dishes?",
-              "exampleVi": "Bạn có món ăn chay không?",
-              "phonetic": "/ˌvɛdʒɪˈtɛəriən/"
+              "word": "rice",
+              "meaningVi": "cơm / gạo",
+              "exampleEn": "Pho uses rice noodles.",
+              "exampleVi": "Phở dùng mì gạo.",
+              "phonetic": "/raɪs/"
             },
             {
               "word": "cook",
@@ -1308,6 +1948,17 @@
           ],
           "activities": [
             {
+              "id": "a8_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Món ăn Việt Nam nào em thích nhất? Em có thể mô tả vị của nó bằng 1-2 tính từ không?",
+              "scenarioContext": "Một du khách rất tò mò về phở — họ muốn biết món này là gì và có vị gì.",
+              "missionGoal": "Em sẽ học 5 từ về ẩm thực + luyện câu 'It is a ___ soup.' và 'It tastes sweet and...'",
+              "grammarPreview": "Pho is a noodle soup. / It tastes sweet. / We cook it with fresh beef."
+            },
+            {
               "id": "a8_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -1315,10 +1966,10 @@
               "estimatedSeconds": 120,
               "vocabItems": [
                 {
-                  "word": "ingredients",
-                  "meaningVi": "nguyên liệu",
-                  "exampleEn": "Fresh ingredients.",
-                  "phonetic": "/ɪnˈɡriːdiənts/"
+                  "word": "soup",
+                  "meaningVi": "món canh / súp",
+                  "exampleEn": "Pho is a noodle soup.",
+                  "phonetic": "/suːp/"
                 },
                 {
                   "word": "fresh",
@@ -1333,10 +1984,10 @@
                   "phonetic": "/swiːt/"
                 },
                 {
-                  "word": "vegetarian",
-                  "meaningVi": "ăn chay",
-                  "exampleEn": "Any vegetarian dishes?",
-                  "phonetic": "/ˌvɛdʒɪˈtɛəriən/"
+                  "word": "rice",
+                  "meaningVi": "cơm / gạo",
+                  "exampleEn": "Rice noodles are in pho.",
+                  "phonetic": "/raɪs/"
                 },
                 {
                   "word": "cook",
@@ -1352,23 +2003,34 @@
               "titleKey": "Listen & Answer",
               "instructionKey": "Nghe và trả lời câu hỏi",
               "estimatedSeconds": 180,
-              "listenText": "Pho is a Vietnamese noodle soup. The ingredients are fresh beef, rice noodles, and herbs. It has a sweet and savory taste. We also have vegetarian pho with no meat.",
+              "listenText": "Pho is a Vietnamese noodle soup. We cook it with fresh beef and rice noodles. It has a sweet and savory taste. It is very delicious!",
               "questions": [
                 {
                   "id": "q13",
                   "questionType": "multipleChoice",
                   "promptText": "What type of dish is pho?",
-                  "options": ["fried rice", "noodle soup", "salad", "stir-fry"],
+                  "options": [
+                    "fried rice",
+                    "noodle soup",
+                    "salad",
+                    "stir-fry"
+                  ],
                   "correctIndex": 1
                 },
                 {
                   "id": "q14",
                   "questionType": "multipleChoice",
                   "promptText": "What taste does pho have?",
-                  "options": ["spicy and sour", "sweet and savory", "bitter and salty", "bland and mild"],
+                  "options": [
+                    "spicy and sour",
+                    "sweet and savory",
+                    "bitter and salty",
+                    "bland and mild"
+                  ],
                   "correctIndex": 1
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a8_listen.mp3"
             },
             {
               "id": "a8_roleplay",
@@ -1379,9 +2041,44 @@
               "aiRole": "a tourist curious about what is in Vietnamese dishes",
               "studentRole": "a student proudly explaining Vietnamese cuisine",
               "scenario": "Explain your favorite Vietnamese dish to the tourist. Describe the ingredients and the taste.",
-              "targetVocabulary": ["ingredients", "fresh", "sweet", "vegetarian", "cook"],
+              "targetVocabulary": [
+                "soup",
+                "fresh",
+                "sweet",
+                "rice",
+                "cook"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a8_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Adjective + noun / It tastes + adjective",
+              "grammarPointVi": "Mô tả đồ ăn với tính từ",
+              "examples": [
+                "Pho is a noodle soup.",
+                "It tastes sweet and savory.",
+                "We cook it with fresh beef."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "Pho is soup noodle.",
+                  "correct": "Pho is a noodle soup.",
+                  "explanationVi": "Trong tiếng Anh, tính từ đứng TRƯỚC danh từ: 'noodle soup', không phải 'soup noodle'.",
+                  "errorCategory": "wordOrder"
+                },
+                {
+                  "wrong": "It is taste sweet.",
+                  "correct": "It tastes sweet.",
+                  "explanationVi": "Dùng 'It tastes + tính từ' — không thêm 'is' trước 'taste'.",
+                  "errorCategory": "verbForm"
+                }
+              ],
+              "tip": "Mô tả vị: 'It tastes + tính từ' — sweet, spicy, sour, salty."
             },
             {
               "id": "a8_write",
@@ -1402,15 +2099,26 @@
                   "id": "w20",
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
-                  "sourceVi": "Bạn có món ăn chay không?",
-                  "acceptedAnswers": ["Do you have any vegetarian dishes?", "Do you have vegetarian food?"]
+                  "sourceVi": "Phở là một loại súp mì ngon.",
+                  "acceptedAnswers": [
+                    "Pho is a delicious noodle soup.",
+                    "Pho is a noodle soup."
+                  ]
                 },
                 {
                   "id": "w21",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["cook", "can", "many", "grandmother", "My", "dishes"],
-                  "correctSentence": "My grandmother can cook many dishes"
+                  "words": [
+                    "cook",
+                    "can",
+                    "many",
+                    "grandmother",
+                    "My",
+                    "dishes"
+                  ],
+                  "correctSentence": "My grandmother can cook many dishes",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -1424,23 +2132,38 @@
                 {
                   "id": "rq21",
                   "questionType": "multipleChoice",
-                  "promptText": "\"Nguyên liệu\" in English is:",
-                  "options": ["recipe", "ingredients", "cooking", "flavor"],
-                  "correctIndex": 1
+                  "promptText": "\"Súp\" in English is:",
+                  "options": [
+                    "soup",
+                    "noodles",
+                    "rice",
+                    "food"
+                  ],
+                  "correctIndex": 0,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq22",
                   "questionType": "typeAnswer",
                   "promptText": "We use ___ vegetables every day. (tươi)",
-                  "acceptedAnswers": ["fresh"],
-                  "hintVi": "tươi"
+                  "acceptedAnswers": [
+                    "fresh"
+                  ],
+                  "hintVi": "tươi",
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq23",
                   "questionType": "multipleChoice",
-                  "promptText": "\"Ăn chay\" in English is:",
-                  "options": ["organic", "healthy", "vegetarian", "natural"],
-                  "correctIndex": 2
+                  "promptText": "\"Ngọt\" in English is:",
+                  "options": [
+                    "sour",
+                    "spicy",
+                    "sweet",
+                    "salty"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -1503,6 +2226,17 @@
           ],
           "activities": [
             {
+              "id": "a9_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Nếu có người hỏi đường đến nhà em, em sẽ chỉ đường thế nào bằng tiếng Việt?",
+              "scenarioContext": "Một du khách bị lạc và cần tìm đường đến chợ làng. Em là người duy nhất có thể giúp họ bằng tiếng Anh.",
+              "missionGoal": "Em sẽ học 5 từ chỉ đường + luyện câu ra lệnh như 'Go straight.' và 'Turn left at...'",
+              "grammarPreview": "Go straight. / Turn left at the school. / Cross the bridge."
+            },
+            {
               "id": "a9_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -1553,17 +2287,28 @@
                   "id": "q15",
                   "questionType": "multipleChoice",
                   "promptText": "After going straight, where do you turn?",
-                  "options": ["turn left at the tree", "turn right at the school", "turn left at the bridge", "go straight more"],
+                  "options": [
+                    "turn left at the tree",
+                    "turn right at the school",
+                    "turn left at the bridge",
+                    "go straight more"
+                  ],
                   "correctIndex": 1
                 },
                 {
                   "id": "q16",
                   "questionType": "multipleChoice",
                   "promptText": "What do you cross to reach the market?",
-                  "options": ["a road", "a river", "a bridge", "a field"],
+                  "options": [
+                    "a road",
+                    "a river",
+                    "a bridge",
+                    "a field"
+                  ],
                   "correctIndex": 2
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a9_listen.mp3"
             },
             {
               "id": "a9_roleplay",
@@ -1574,9 +2319,44 @@
               "aiRole": "a lost tourist asking for directions to the market",
               "studentRole": "a helpful student giving clear directions",
               "scenario": "The tourist is lost and needs to find the market. Give them step-by-step directions from your school.",
-              "targetVocabulary": ["turn left", "turn right", "straight", "market", "bridge"],
+              "targetVocabulary": [
+                "turn left",
+                "turn right",
+                "straight",
+                "market",
+                "bridge"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a9_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "Imperative sentences for directions",
+              "grammarPointVi": "Câu ra lệnh khi chỉ đường",
+              "examples": [
+                "Go straight for two minutes.",
+                "Turn right at the school.",
+                "Cross the bridge."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "You should to turn left.",
+                  "correct": "Turn left.",
+                  "explanationVi": "Câu ra lệnh chỉ đường dùng động từ thẳng — ngắn gọn và rõ ràng hơn.",
+                  "errorCategory": "verbForm"
+                },
+                {
+                  "wrong": "Go to straight.",
+                  "correct": "Go straight.",
+                  "explanationVi": "'Straight' là trạng từ chỉ hướng — không cần 'to' trước.",
+                  "errorCategory": "preposition"
+                }
+              ],
+              "tip": "Chỉ đường: bắt đầu bằng động từ. 'Go...', 'Turn...', 'Cross...' — ngắn, rõ, dễ hiểu!"
             },
             {
               "id": "a9_write",
@@ -1598,14 +2378,24 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Qua cầu rồi rẽ trái.",
-                  "acceptedAnswers": ["Cross the bridge and turn left.", "Cross the bridge then turn left."]
+                  "acceptedAnswers": [
+                    "Cross the bridge and turn left.",
+                    "Cross the bridge then turn left."
+                  ]
                 },
                 {
                   "id": "w24",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["right", "at", "Turn", "school", "the"],
-                  "correctSentence": "Turn right at the school"
+                  "words": [
+                    "right",
+                    "at",
+                    "Turn",
+                    "school",
+                    "the"
+                  ],
+                  "correctSentence": "Turn right at the school",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -1620,22 +2410,37 @@
                   "id": "rq24",
                   "questionType": "multipleChoice",
                   "promptText": "\"Rẽ trái\" in English is:",
-                  "options": ["go straight", "turn right", "turn left", "stop here"],
-                  "correctIndex": 2
+                  "options": [
+                    "go straight",
+                    "turn right",
+                    "turn left",
+                    "stop here"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq25",
                   "questionType": "typeAnswer",
                   "promptText": "Go ___ for two minutes. (thẳng)",
-                  "acceptedAnswers": ["straight"],
-                  "hintVi": "thẳng"
+                  "acceptedAnswers": [
+                    "straight"
+                  ],
+                  "hintVi": "thẳng",
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq26",
                   "questionType": "multipleChoice",
                   "promptText": "\"Cầu\" in English is:",
-                  "options": ["road", "river", "bridge", "market"],
-                  "correctIndex": 2
+                  "options": [
+                    "road",
+                    "river",
+                    "bridge",
+                    "market"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
@@ -1690,6 +2495,17 @@
           ],
           "activities": [
             {
+              "id": "a10_pretask",
+              "type": "preTask",
+              "titleKey": "Get Ready",
+              "instructionKey": "Đọc và chuẩn bị",
+              "estimatedSeconds": 60,
+              "activationQuestion": "Địa điểm đẹp nhất gần làng em là gì? Em sẽ giới thiệu thế nào để du khách muốn đến thăm?",
+              "scenarioContext": "Một du khách hỏi em về những nơi thú vị gần làng. Em muốn giới thiệu vài địa điểm đẹp.",
+              "missionGoal": "Em sẽ học 5 từ về địa điểm + luyện câu 'It is ___ minutes away.' và 'You can walk there.'",
+              "grammarPreview": "It is very near. / You can walk there. / Many tourists visit it."
+            },
+            {
               "id": "a10_vocab",
               "type": "vocabWarmup",
               "titleKey": "Learn New Words",
@@ -1740,17 +2556,28 @@
                   "id": "q17",
                   "questionType": "multipleChoice",
                   "promptText": "How far are the rice fields?",
-                  "options": ["two kilometers", "ten minutes walk", "five minutes walk", "one kilometer"],
+                  "options": [
+                    "two kilometers",
+                    "ten minutes walk",
+                    "five minutes walk",
+                    "one kilometer"
+                  ],
                   "correctIndex": 2
                 },
                 {
                   "id": "q18",
                   "questionType": "multipleChoice",
                   "promptText": "What do many tourists visit?",
-                  "options": ["the market", "the school", "the rice fields", "the old temple"],
+                  "options": [
+                    "the market",
+                    "the school",
+                    "the rice fields",
+                    "the old temple"
+                  ],
                   "correctIndex": 3
                 }
-              ]
+              ],
+              "audioAsset": "assets/missions/a1/audio/a10_listen.mp3"
             },
             {
               "id": "a10_roleplay",
@@ -1761,9 +2588,44 @@
               "aiRole": "a tourist who wants to explore the local area and asks about nearby attractions",
               "studentRole": "a student recommending beautiful places near the village",
               "scenario": "Tell the tourist about interesting places near your village — rice fields, a temple, a waterfall. Say how far they are and how to get there.",
-              "targetVocabulary": ["far", "near", "walk", "beautiful", "visit"],
+              "targetVocabulary": [
+                "far",
+                "near",
+                "walk",
+                "beautiful",
+                "visit"
+              ],
               "minTurns": 3,
               "maxTurns": 6
+            },
+            {
+              "id": "a10_focus",
+              "type": "languageFocus",
+              "titleKey": "Grammar Focus",
+              "instructionKey": "Ôn lại ngữ pháp vừa dùng",
+              "estimatedSeconds": 120,
+              "grammarPoint": "There is / You can + verb for recommending",
+              "grammarPointVi": "Dùng 'There is' và 'You can' để giới thiệu địa điểm",
+              "examples": [
+                "There is a beautiful temple near here.",
+                "You can walk there in ten minutes.",
+                "Many tourists visit it every day."
+              ],
+              "commonErrors": [
+                {
+                  "wrong": "It is many tourists visit.",
+                  "correct": "Many tourists visit it.",
+                  "explanationVi": "Chủ ngữ + động từ + tân ngữ — 'many tourists' là chủ ngữ, 'visit' là động từ, 'it' là tân ngữ.",
+                  "errorCategory": "wordOrder"
+                },
+                {
+                  "wrong": "You can to walk there.",
+                  "correct": "You can walk there.",
+                  "explanationVi": "Sau 'can' dùng động từ nguyên thể không có 'to'.",
+                  "errorCategory": "verbForm"
+                }
+              ],
+              "tip": "Giới thiệu địa điểm: 'There is a...' + 'You can walk/visit it.'"
             },
             {
               "id": "a10_write",
@@ -1785,14 +2647,25 @@
                   "exerciseType": "translate",
                   "instructionVi": "Dịch sang tiếng Anh:",
                   "sourceVi": "Nhiều du khách thăm ngôi chùa này.",
-                  "acceptedAnswers": ["Many tourists visit this temple.", "Many tourists visit the temple."]
+                  "acceptedAnswers": [
+                    "Many tourists visit this temple.",
+                    "Many tourists visit the temple."
+                  ]
                 },
                 {
                   "id": "w27",
                   "exerciseType": "sentenceReorder",
                   "instructionVi": "Sắp xếp thành câu đúng:",
-                  "words": ["fields", "are", "rice", "The", "near", "very"],
-                  "correctSentence": "The rice fields are very near"
+                  "words": [
+                    "fields",
+                    "are",
+                    "rice",
+                    "The",
+                    "near",
+                    "very"
+                  ],
+                  "correctSentence": "The rice fields are very near",
+                  "errorCategory": "wordOrder"
                 }
               ]
             },
@@ -1807,22 +2680,37 @@
                   "id": "rq27",
                   "questionType": "multipleChoice",
                   "promptText": "\"Gần\" in English is:",
-                  "options": ["far", "near", "next", "close to"],
-                  "correctIndex": 1
+                  "options": [
+                    "far",
+                    "near",
+                    "next",
+                    "close to"
+                  ],
+                  "correctIndex": 1,
+                  "errorCategory": "lexicalChoice"
                 },
                 {
                   "id": "rq28",
                   "questionType": "typeAnswer",
                   "promptText": "Many tourists ___ this temple. (thăm)",
-                  "acceptedAnswers": ["visit"],
-                  "hintVi": "thăm/đến thăm"
+                  "acceptedAnswers": [
+                    "visit"
+                  ],
+                  "hintVi": "thăm/đến thăm",
+                  "errorCategory": "verbForm"
                 },
                 {
                   "id": "rq29",
                   "questionType": "multipleChoice",
                   "promptText": "\"Đẹp\" in English is:",
-                  "options": ["big", "old", "beautiful", "green"],
-                  "correctIndex": 2
+                  "options": [
+                    "big",
+                    "old",
+                    "beautiful",
+                    "green"
+                  ],
+                  "correctIndex": 2,
+                  "errorCategory": "lexicalChoice"
                 }
               ]
             }
