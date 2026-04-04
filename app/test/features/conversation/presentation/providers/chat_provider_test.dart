@@ -41,6 +41,7 @@ void main() {
 
     when(() => mockPlayer.setFilePath(any())).thenAnswer((_) async => null);
     when(() => mockPlayer.play()).thenAnswer((_) async {});
+    when(() => mockPlayer.stop()).thenAnswer((_) async {});
     when(() => mockPlayer.dispose()).thenAnswer((_) async {});
 
     container = ProviderContainer(
@@ -120,6 +121,7 @@ void main() {
     eventController.add(const TurnGenerated(
       fullResponse: 'Hello there!',
       wasFiltered: false,
+      turnId: 1,
     ));
     await Future<void>.delayed(Duration.zero);
 
@@ -161,12 +163,16 @@ void main() {
     expect(state.phase, isA<ChatReady>());
   });
 
-  test('resetConversation clears messages and calls pipeline', () async {
+  test('newChat clears messages and calls pipeline', () async {
     final notifier = readNotifier();
     await notifier.sendText('Hello');
     expect(readState().messages, isNotEmpty);
 
-    notifier.resetConversation();
+    // Clear any previous resetConversation calls (auto-restore on build
+    // may call loadSession → resetConversation before this point).
+    clearInteractions(mockPipeline);
+
+    notifier.newChat();
 
     expect(readState().messages, isEmpty);
     expect(readState().phase, isA<ChatReady>());

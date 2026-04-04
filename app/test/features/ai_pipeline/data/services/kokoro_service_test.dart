@@ -148,7 +148,7 @@ void main() {
   });
 
   group('unloadModel', () {
-    test('calls free and sets state to TtsNotLoaded', () async {
+    test('resets to TtsNotLoaded and clears loaded flag', () async {
       service = KokoroService(tts: mockTts);
       await service.loadModel(
         modelPath: '/data/tts/model.int8.onnx',
@@ -157,16 +157,16 @@ void main() {
         dataDirPath: '/data/tts/espeak-ng-data',
       );
 
-      when(() => mockTts.free()).thenReturn(null);
       await service.unloadModel();
 
-      verify(() => mockTts.free()).called(1);
+      // Model lives in worker isolates, not in the main isolate — no free().
       expect(service.state, isA<TtsNotLoaded>());
+      expect(service.isLoaded, isFalse);
     });
   });
 
   group('dispose', () {
-    test('frees tts and closes stream', () async {
+    test('resets state and closes stream', () async {
       service = KokoroService(tts: mockTts);
       await service.loadModel(
         modelPath: '/data/tts/model.int8.onnx',
@@ -175,7 +175,6 @@ void main() {
         dataDirPath: '/data/tts/espeak-ng-data',
       );
 
-      when(() => mockTts.free()).thenReturn(null);
       await service.dispose();
 
       expect(service.state, isA<TtsNotLoaded>());

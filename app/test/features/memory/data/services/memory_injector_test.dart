@@ -102,6 +102,7 @@ void main() {
         topErrors: const [],
         recentSessions: [
           SessionSummary(
+            id: 0,
             startedAt: DateTime(2026, 4, 11),
             mode: SessionMode.mission,
             missionId: 'a1-u1-m1',
@@ -120,6 +121,7 @@ void main() {
         topErrors: const [],
         recentSessions: [
           SessionSummary(
+            id: 0,
             startedAt: DateTime(2026, 4, 11),
             mode: SessionMode.freeChat,
           ),
@@ -188,6 +190,7 @@ void main() {
         recentSessions: List.generate(
           3,
           (i) => SessionSummary(
+            id: i,
             startedAt: DateTime(2026, 4, 11 - i),
             mode: SessionMode.freeChat,
             topicKeywords: longKeywords,

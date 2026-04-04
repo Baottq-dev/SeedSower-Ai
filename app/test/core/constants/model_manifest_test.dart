@@ -4,39 +4,24 @@ import 'package:seedsower_ai/core/utils/device_info.dart';
 
 void main() {
   group('getManifestForTier', () {
-    test('tier1Standard returns Tier1Manifest', () {
-      final manifest = getManifestForTier(DeviceTier.tier1Standard);
-      expect(manifest, isA<Tier1Manifest>());
-      expect(manifest.tier, DeviceTier.tier1Standard);
-    });
-
-    test('tier2Optimal returns Tier2Manifest', () {
-      final manifest = getManifestForTier(DeviceTier.tier2Optimal);
-      expect(manifest, isA<Tier2Manifest>());
-      expect(manifest.tier, DeviceTier.tier2Optimal);
-    });
-
-    test('tier3Basic returns Tier3Manifest', () {
-      final manifest = getManifestForTier(DeviceTier.tier3Basic);
-      expect(manifest, isA<Tier3Manifest>());
-      expect(manifest.tier, DeviceTier.tier3Basic);
-    });
-
-    test('unsupported falls back to Tier3Manifest', () {
-      final manifest = getManifestForTier(DeviceTier.unsupported);
-      expect(manifest, isA<Tier3Manifest>());
+    test('always returns Tier2Manifest (MVP: single-tier mode)', () {
+      expect(getManifestForTier(DeviceTier.tier1Standard), isA<Tier2Manifest>());
+      expect(getManifestForTier(DeviceTier.tier2Optimal), isA<Tier2Manifest>());
+      expect(getManifestForTier(DeviceTier.tier3Basic), isA<Tier2Manifest>());
+      expect(getManifestForTier(DeviceTier.unsupported), isA<Tier2Manifest>());
     });
   });
 
   group('Tier1Manifest', () {
     const manifest = Tier1Manifest();
 
-    test('has exactly 3 models ordered TTS -> STT -> SLM', () {
+    test('has exactly 4 models ordered TTS_VI -> TTS -> STT -> SLM', () {
       final models = manifest.allModels;
-      expect(models.length, 3);
-      expect(models[0].type, AiModelType.tts);
-      expect(models[1].type, AiModelType.stt);
-      expect(models[2].type, AiModelType.slm);
+      expect(models.length, 4);
+      expect(models[0].type, AiModelType.ttsVi);
+      expect(models[1].type, AiModelType.tts);
+      expect(models[2].type, AiModelType.stt);
+      expect(models[3].type, AiModelType.slm);
     });
 
     test('totalDownloadSizeBytes equals sum of all models', () {
@@ -44,7 +29,8 @@ void main() {
         manifest.totalDownloadSizeBytes,
         manifest.sttModel.downloadSizeBytes +
             manifest.slmModel.downloadSizeBytes +
-            manifest.ttsModel.downloadSizeBytes,
+            manifest.ttsModel.downloadSizeBytes +
+            manifest.ttsViModel.downloadSizeBytes,
       );
     });
 

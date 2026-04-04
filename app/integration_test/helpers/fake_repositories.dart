@@ -8,6 +8,7 @@ import 'package:seedsower_ai/features/ai_pipeline/domain/models/tts_state.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/slm_repository.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/stt_repository.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/tts_repository.dart';
+import 'package:seedsower_ai/features/conversation/domain/models/chat_message.dart';
 
 /// Tại sao cần các fake repositories này?
 ///
@@ -117,6 +118,9 @@ class FakeSlmRepository implements SlmRepository {
 
   @override
   void resetChat() {}
+
+  @override
+  Future<void> seedHistory(List<ChatMessage> messages, {String? systemPrompt}) async {}
 
   @override
   Future<void> dispose() async {

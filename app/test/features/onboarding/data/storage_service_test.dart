@@ -47,24 +47,25 @@ void main() {
 
     group('checkSufficientStorage', () {
       test('returns Success when storage is sufficient', () async {
-        // Tier 3 manifest: total ~555MB, with 1.1x buffer = ~610MB
-        // Available: 1GB — plenty of space
+        // Tier 2 + cloud fallback SLM: total ~1.23GB, with 1.1x buffer = ~1.35GB
+        // Available: 3GB — plenty of space
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (call) async {
           if (call.method == 'getAvailableStorage') {
-            return 1024 * 1024 * 1024; // 1GB
+            return 3 * 1024 * 1024 * 1024; // 3GB
           }
           return null;
         });
 
-        final manifest = getManifestForTier(DeviceTier.tier3Basic);
-        final result = await storageService.checkSufficientStorage(manifest);
+        final manifest = getManifestForTier(DeviceTier.tier2Optimal);
+        final result =
+            await storageService.checkSufficientStorage(manifest.modelsForDownload());
         expect(result.isSuccess, true);
       });
 
       test('returns Err(InsufficientStorage) when not enough space', () async {
-        // Tier 1 manifest total = ~2.88GB, with 1.1x = ~3.17GB
-        // Available: 500MB — way too little
+        // Tier 2 + cloud fallback SLM: total ~1.23GB, with 1.1x = ~1.35GB
+        // Available: 500MB — too little
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(channel, (call) async {
           if (call.method == 'getAvailableStorage') {
@@ -73,8 +74,10 @@ void main() {
           return null;
         });
 
-        final manifest = getManifestForTier(DeviceTier.tier1Standard);
-        final result = await storageService.checkSufficientStorage(manifest);
+        final manifest = getManifestForTier(DeviceTier.tier2Optimal);
+        final models = manifest.modelsForDownload();
+        final result =
+            await storageService.checkSufficientStorage(models);
 
         expect(result.isError, true);
         final err = result as Err<void>;
@@ -82,11 +85,11 @@ void main() {
 
         final failure = err.failure as InsufficientStorage;
         expect(failure.availableBytes, 500 * 1024 * 1024);
+        final totalBytes =
+            models.fold<int>(0, (sum, m) => sum + m.downloadSizeBytes);
         expect(
           failure.requiredBytes,
-          (manifest.totalDownloadSizeBytes *
-                  AppConstants.storageBufferMultiplier)
-              .ceil(),
+          (totalBytes * AppConstants.storageBufferMultiplier).ceil(),
         );
       });
     });

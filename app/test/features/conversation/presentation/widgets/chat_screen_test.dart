@@ -41,6 +41,7 @@ void main() {
 
     when(() => mockPlayer.setFilePath(any())).thenAnswer((_) async => null);
     when(() => mockPlayer.play()).thenAnswer((_) async {});
+    when(() => mockPlayer.stop()).thenAnswer((_) async {});
     when(() => mockPlayer.dispose()).thenAnswer((_) async {});
   });
 
@@ -96,23 +97,14 @@ void main() {
     eventController.add(const TurnGenerated(
       fullResponse: 'Good morning!',
       wasFiltered: false,
+      turnId: 1,
     ));
     await tester.pumpAndSettle();
 
     expect(find.text('Good morning!'), findsOneWidget);
   });
 
-  testWidgets('reset button shows confirmation dialog', (tester) async {
-    await tester.pumpWidget(buildApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byIcon(Icons.refresh));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Clear conversation history?'), findsOneWidget);
-  });
-
-  testWidgets('confirms reset clears conversation', (tester) async {
+  testWidgets('new chat button clears conversation immediately', (tester) async {
     await tester.pumpWidget(buildApp());
     await tester.pumpAndSettle();
 
@@ -122,10 +114,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Hi'), findsOneWidget);
 
-    // Open reset dialog and confirm.
-    await tester.tap(find.byIcon(Icons.refresh));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(TextButton, 'Reset'));
+    // Tap "New Chat" button — no dialog, clears immediately.
+    await tester.tap(find.byIcon(Icons.add));
     await tester.pumpAndSettle();
 
     // Message list should be gone, empty state returns.

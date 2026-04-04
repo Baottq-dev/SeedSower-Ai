@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:seedsower_ai/core/error/failures.dart';
@@ -8,6 +10,7 @@ import 'package:seedsower_ai/core/safety/prompt_guard.dart';
 import 'package:seedsower_ai/features/ai_pipeline/data/services/conversation_pipeline.dart';
 import 'package:seedsower_ai/features/ai_pipeline/data/services/model_manager.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/models/conversation_turn_event.dart';
+import 'package:seedsower_ai/features/ai_pipeline/domain/models/pipeline_phase.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/models/stt_result.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/slm_repository.dart';
 import 'package:seedsower_ai/features/ai_pipeline/domain/repositories/stt_repository.dart';
@@ -33,6 +36,20 @@ void main() {
 
   setUpAll(() {
     registerFallbackValue(ModelManagerTarget.idle);
+
+    // Mock path_provider so getApplicationCacheDirectory() works in tests.
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (MethodCall methodCall) async {
+        if (methodCall.method == 'getApplicationCacheDirectory') {
+          final dir = Directory.systemTemp.createTempSync('pipeline_test_');
+          return dir.path;
+        }
+        return null;
+      },
+    );
   });
 
   setUp(() {
@@ -44,11 +61,15 @@ void main() {
     promptGuard = PromptGuard();
 
     // Default stubs.
+    when(() => mockManager.phase).thenReturn(const PipelineSlmReady());
+    when(() => mockManager.isTransitioning).thenReturn(false);
     when(() => mockManager.transitionTo(any()))
         .thenAnswer((_) async {});
     when(() => mockStt.recordAndTranscribe())
         .thenAnswer((_) async => const SttResult(text: '', durationMs: 0));
     when(() => mockStt.stopRecording()).thenAnswer((_) async {});
+    when(() => mockStt.loadModel()).thenAnswer((_) async {});
+    when(() => mockStt.unloadModel()).thenAnswer((_) async {});
     when(() => mockStt.transcribeLastRecording())
         .thenAnswer((_) async => const SttResult(text: 'Hello', durationMs: 1000));
     when(() => mockSlm.chat(any(), systemPrompt: any(named: 'systemPrompt')))
@@ -77,22 +98,17 @@ void main() {
       pipeline.turnEvents.listen(events.add);
 
       await pipeline.sendText('How do I say hello?');
-      await Future<void>.delayed(Duration.zero);
+      // Allow background TTS to run.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
-      // Expected: TurnGenerating(s) → TurnGenerated → TurnSynthesizing
-      //         → TurnAudioReady → TurnComplete
+      // Expected: TurnGenerating(s) → TurnGenerated → TurnComplete
+      //         → (background) TurnAudioReady
       expect(events.whereType<TurnGenerating>(), isNotEmpty);
       expect(events.whereType<TurnGenerated>().single.fullResponse,
           'Hello there!');
-      expect(events.whereType<TurnSynthesizing>(), hasLength(1));
-      expect(events.whereType<TurnAudioReady>(), hasLength(1));
       expect(events.whereType<TurnComplete>(), hasLength(1));
-
-      // ModelManager called: slmReady, slmTtsReady, slmReady (unload TTS).
-      verify(() => mockManager.transitionTo(ModelManagerTarget.slmReady))
-          .called(2); // once for SLM, once to unload TTS
-      verify(() => mockManager.transitionTo(ModelManagerTarget.slmTtsReady))
-          .called(1);
+      // TTS runs in background — audio arrives after TurnComplete.
+      expect(events.whereType<TurnAudioReady>(), hasLength(1));
     });
 
     test('sanitizes input before SLM', () async {
@@ -140,22 +156,19 @@ void main() {
 
       await pipeline.startRecording();
       await pipeline.stopAndProcess();
-      await Future<void>.delayed(Duration.zero);
+      // Allow background TTS to run.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
       // Recording → Transcribing → Transcribed → Generating → Generated
-      // → Synthesizing → AudioReady → Complete
+      // → Complete → (background) AudioReady
       expect(events.first, isA<TurnRecording>());
       expect(events.whereType<TurnTranscribing>(), hasLength(1));
       expect(events.whereType<TurnTranscribed>().single.text, 'Hello');
       expect(events.whereType<TurnGenerated>(), hasLength(1));
       expect(events.whereType<TurnComplete>(), hasLength(1));
-
-      // STT model loaded.
-      verify(() => mockManager.transitionTo(ModelManagerTarget.sttReady))
-          .called(1);
     });
 
-    test('empty STT result emits TurnError', () async {
+    test('empty STT result emits TurnSilenceDetected', () async {
       when(() => mockStt.transcribeLastRecording())
           .thenAnswer((_) async => const SttResult(text: '', durationMs: 0));
 
@@ -166,8 +179,7 @@ void main() {
       await pipeline.stopAndProcess();
       await Future<void>.delayed(Duration.zero);
 
-      final error = events.whereType<TurnError>().single;
-      expect(error.phase, 'stt');
+      expect(events.whereType<TurnSilenceDetected>(), hasLength(1));
     });
   });
 
@@ -187,7 +199,7 @@ void main() {
       expect(error.failure, isA<SlmFailed>());
     });
 
-    test('TTS failure emits TurnError with phase tts', () async {
+    test('TTS failure is silently handled in background', () async {
       when(() => mockTts.synthesizeToFile(
             any(),
             speakerId: any(named: 'speakerId'),
@@ -199,13 +211,19 @@ void main() {
       pipeline.turnEvents.listen(events.add);
 
       await pipeline.sendText('Hello');
-      await Future<void>.delayed(Duration.zero);
+      // Allow background TTS to attempt and fail.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
 
-      final error = events.whereType<TurnError>().single;
-      expect(error.phase, 'tts');
+      // TurnComplete still emitted (TTS failure doesn't block the turn).
+      expect(events.whereType<TurnGenerated>(), hasLength(1));
+      expect(events.whereType<TurnComplete>(), hasLength(1));
+      // No TurnAudioReady because TTS failed.
+      expect(events.whereType<TurnAudioReady>(), isEmpty);
     });
 
     test('ModelManager transition failure emits TurnError', () async {
+      // SLM transition failure — blocks the turn.
+      when(() => mockManager.phase).thenReturn(const PipelineIdle());
       when(() => mockManager.transitionTo(ModelManagerTarget.slmReady))
           .thenThrow(Exception('RAM insufficient'));
 
