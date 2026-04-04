@@ -238,7 +238,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get typeMessage => 'Nhập tin nhắn...';
 
   @override
-  String get tapAndHoldToRecord => 'Nhấn giữ để ghi âm';
+  String get tapAndHoldToRecord => 'Nhấn để ghi âm';
+
+  @override
+  String get stopRecording => 'Dừng ghi âm';
+
+  @override
+  String get recordingInProgress => 'Đang ghi âm… nhấn mic để dừng';
 
   @override
   String get aiThinking => 'Đang suy nghĩ...';
@@ -596,4 +602,108 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get memorySaved => 'Đã lưu';
+
+  @override
+  String get chatHistoryTitle => 'Lịch sử chat';
+
+  @override
+  String get chatNewSession => 'Chat mới';
+
+  @override
+  String get chatHistoryEmpty => 'Chưa có đoạn chat nào';
+
+  @override
+  String get chatHistoryToday => 'Hôm nay';
+
+  @override
+  String get chatHistoryYesterday => 'Hôm qua';
+
+  @override
+  String get chatHistoryEarlier => 'Trước đó';
+
+  @override
+  String get chatSessionRename => 'Đổi tên';
+
+  @override
+  String get chatSessionDelete => 'Xóa';
+
+  @override
+  String get chatSessionRenameTitle => 'Đổi tên đoạn chat';
+
+  @override
+  String get chatSessionRenameHint => 'Nhập tên đoạn chat';
+
+  @override
+  String get chatSessionDeleteTitle => 'Xóa đoạn chat?';
+
+  @override
+  String get chatSessionDeleteMessage =>
+      'Đoạn chat này và toàn bộ tin nhắn sẽ bị xóa vĩnh viễn.';
+
+  @override
+  String get save => 'Lưu';
+
+  @override
+  String get noSpeechDetected => 'Không phát hiện giọng nói. Thử lại nhé!';
+
+  @override
+  String get aiHeard => 'AI nghe:';
+
+  @override
+  String get pronunciationHint => 'Mẹo phát âm';
+
+  @override
+  String get analyzingPhoto => 'Đang phân tích ảnh...';
+
+  @override
+  String get takePhoto => 'Chụp ảnh';
+
+  @override
+  String get chooseFromGallery => 'Chọn từ thư viện';
+
+  @override
+  String get preTaskTitle => 'Chuẩn bị';
+
+  @override
+  String get preTaskStartButton => 'Bắt đầu học';
+
+  @override
+  String get preTaskTodayGoal => 'Tình huống hôm nay';
+
+  @override
+  String get preTaskGoalLabel => 'Em sẽ học';
+
+  @override
+  String get preTaskKeyStructure => 'Cấu trúc chính';
+
+  @override
+  String get languageFocusTitle => 'Ngữ pháp bài học';
+
+  @override
+  String get languageFocusContinue => 'Hiểu rồi, luyện viết';
+
+  @override
+  String get languageFocusCommonMistake => 'Lỗi hay gặp';
+
+  @override
+  String get languageFocusSeeAll => 'Xem đáp án đúng';
+
+  @override
+  String get listenAndRead => 'Nghe và đọc';
+
+  @override
+  String get listenPlay => 'Phát âm thanh';
+
+  @override
+  String get listenReady => 'Đã hiểu, trả lời câu hỏi';
+
+  @override
+  String get missionExitTitle => 'Thoát bài học?';
+
+  @override
+  String get missionExitMessage =>
+      'Tiến độ hoạt động hiện tại sẽ không được lưu.';
+
+  @override
+  String get missionExitConfirm => 'Thoát';
 }

@@ -497,8 +497,20 @@ abstract class AppLocalizations {
   /// No description provided for @tapAndHoldToRecord.
   ///
   /// In en, this message translates to:
-  /// **'Hold to record'**
+  /// **'Tap to record'**
   String get tapAndHoldToRecord;
+
+  /// No description provided for @stopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get stopRecording;
+
+  /// No description provided for @recordingInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording… tap mic to stop'**
+  String get recordingInProgress;
 
   /// No description provided for @aiThinking.
   ///
@@ -1183,6 +1195,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get memorySaved;
+
+  /// No description provided for @chatHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat History'**
+  String get chatHistoryTitle;
+
+  /// No description provided for @chatNewSession.
+  ///
+  /// In en, this message translates to:
+  /// **'New Chat'**
+  String get chatNewSession;
+
+  /// No description provided for @chatHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No previous chats'**
+  String get chatHistoryEmpty;
+
+  /// No description provided for @chatHistoryToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get chatHistoryToday;
+
+  /// No description provided for @chatHistoryYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get chatHistoryYesterday;
+
+  /// No description provided for @chatHistoryEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get chatHistoryEarlier;
+
+  /// No description provided for @chatSessionRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get chatSessionRename;
+
+  /// No description provided for @chatSessionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get chatSessionDelete;
+
+  /// No description provided for @chatSessionRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename chat'**
+  String get chatSessionRenameTitle;
+
+  /// No description provided for @chatSessionRenameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter chat name'**
+  String get chatSessionRenameHint;
+
+  /// No description provided for @chatSessionDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete chat?'**
+  String get chatSessionDeleteTitle;
+
+  /// No description provided for @chatSessionDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat and all its messages will be permanently deleted.'**
+  String get chatSessionDeleteMessage;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @noSpeechDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech detected. Try again!'**
+  String get noSpeechDetected;
+
+  /// No description provided for @aiHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'AI heard:'**
+  String get aiHeard;
+
+  /// No description provided for @pronunciationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation tip'**
+  String get pronunciationHint;
+
+  /// No description provided for @analyzingPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing photo...'**
+  String get analyzingPhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @preTaskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Ready'**
+  String get preTaskTitle;
+
+  /// No description provided for @preTaskStartButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Learning'**
+  String get preTaskStartButton;
+
+  /// No description provided for @preTaskTodayGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s scenario'**
+  String get preTaskTodayGoal;
+
+  /// No description provided for @preTaskGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You will learn'**
+  String get preTaskGoalLabel;
+
+  /// No description provided for @preTaskKeyStructure.
+  ///
+  /// In en, this message translates to:
+  /// **'Key structure'**
+  String get preTaskKeyStructure;
+
+  /// No description provided for @languageFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar Focus'**
+  String get languageFocusTitle;
+
+  /// No description provided for @languageFocusContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, let\'s write'**
+  String get languageFocusContinue;
+
+  /// No description provided for @languageFocusCommonMistake.
+  ///
+  /// In en, this message translates to:
+  /// **'Common mistake'**
+  String get languageFocusCommonMistake;
+
+  /// No description provided for @languageFocusSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See correct form'**
+  String get languageFocusSeeAll;
+
+  /// No description provided for @listenAndRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen & Read'**
+  String get listenAndRead;
+
+  /// No description provided for @listenPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play audio'**
+  String get listenPlay;
+
+  /// No description provided for @listenReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, answer questions'**
+  String get listenReady;
+
+  /// No description provided for @missionExitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit mission?'**
+  String get missionExitTitle;
+
+  /// No description provided for @missionExitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress in this activity will not be saved.'**
+  String get missionExitMessage;
+
+  /// No description provided for @missionExitConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get missionExitConfirm;
 }
 
 class _AppLocalizationsDelegate

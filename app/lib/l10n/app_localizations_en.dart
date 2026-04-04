@@ -238,7 +238,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get typeMessage => 'Type a message...';
 
   @override
-  String get tapAndHoldToRecord => 'Hold to record';
+  String get tapAndHoldToRecord => 'Tap to record';
+
+  @override
+  String get stopRecording => 'Stop recording';
+
+  @override
+  String get recordingInProgress => 'Recording… tap mic to stop';
 
   @override
   String get aiThinking => 'Thinking...';
@@ -595,4 +601,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memorySaved => 'Saved';
+
+  @override
+  String get chatHistoryTitle => 'Chat History';
+
+  @override
+  String get chatNewSession => 'New Chat';
+
+  @override
+  String get chatHistoryEmpty => 'No previous chats';
+
+  @override
+  String get chatHistoryToday => 'Today';
+
+  @override
+  String get chatHistoryYesterday => 'Yesterday';
+
+  @override
+  String get chatHistoryEarlier => 'Earlier';
+
+  @override
+  String get chatSessionRename => 'Rename';
+
+  @override
+  String get chatSessionDelete => 'Delete';
+
+  @override
+  String get chatSessionRenameTitle => 'Rename chat';
+
+  @override
+  String get chatSessionRenameHint => 'Enter chat name';
+
+  @override
+  String get chatSessionDeleteTitle => 'Delete chat?';
+
+  @override
+  String get chatSessionDeleteMessage =>
+      'This chat and all its messages will be permanently deleted.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get noSpeechDetected => 'No speech detected. Try again!';
+
+  @override
+  String get aiHeard => 'AI heard:';
+
+  @override
+  String get pronunciationHint => 'Pronunciation tip';
+
+  @override
+  String get analyzingPhoto => 'Analyzing photo...';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get preTaskTitle => 'Get Ready';
+
+  @override
+  String get preTaskStartButton => 'Start Learning';
+
+  @override
+  String get preTaskTodayGoal => 'Today\'s scenario';
+
+  @override
+  String get preTaskGoalLabel => 'You will learn';
+
+  @override
+  String get preTaskKeyStructure => 'Key structure';
+
+  @override
+  String get languageFocusTitle => 'Grammar Focus';
+
+  @override
+  String get languageFocusContinue => 'Got it, let\'s write';
+
+  @override
+  String get languageFocusCommonMistake => 'Common mistake';
+
+  @override
+  String get languageFocusSeeAll => 'See correct form';
+
+  @override
+  String get listenAndRead => 'Listen & Read';
+
+  @override
+  String get listenPlay => 'Play audio';
+
+  @override
+  String get listenReady => 'Got it, answer questions';
+
+  @override
+  String get missionExitTitle => 'Quit mission?';
+
+  @override
+  String get missionExitMessage =>
+      'Your progress in this activity will not be saved.';
+
+  @override
+  String get missionExitConfirm => 'Quit';
 }
