@@ -57,9 +57,10 @@ dependencies:
   permission_handler: ^11.3.0
   wakelock_plus: ^1.2.0
 
-  # Scan to Learn (Phase 4)
+  # Scan to Learn + Vision (Phase 4)
   camera: ^0.11.0
   google_mlkit_text_recognition: ^0.14.0
+  image_picker: ^1.1.0
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +84,7 @@ flutter:
     - assets/images/
     - assets/animations/
     - assets/missions/a1/
+    - assets/missions/a1/audio/
     - assets/missions/a2/
 
 # llamadart native backend configuration

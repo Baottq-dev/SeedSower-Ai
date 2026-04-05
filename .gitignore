@@ -22,6 +22,12 @@ app/android/app/release
 app/android/.gradle/
 app/android/local.properties
 
+# Tools
+tool/
+
+# Logs
+logs/
+
 # iOS
 app/ios/Pods/
 app/ios/.symlinks/

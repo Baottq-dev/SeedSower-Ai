@@ -56,15 +56,16 @@ class ScanNotifier extends Notifier<ScanPhase> {
 
       state = ScanExtractingVocab(rawText: rawText);
 
-      // Ask the SLM to extract vocabulary from the scanned text.
-      final llama = ref.read(llamaServiceProvider);
+      // Use SlmRepository (HybridSlmRepository) which routes to cloud
+      // when online and falls back to local Llama when offline.
+      // This avoids the "Model not loaded" error when the local GGUF
+      // file hasn't been downloaded yet.
+      final slm = ref.read(slmRepositoryProvider);
       final systemPrompt = PromptTemplates.scanVocabulary(scannedText: rawText);
       final buffer = StringBuffer();
-      await for (final chunk in llama.generateStream(
+      await for (final chunk in slm.generateResponse(
         'Extract vocabulary from the scanned text above.',
         systemPrompt: systemPrompt,
-        maxTokens: 256,
-        temperature: 0.3,
       )) {
         buffer.write(chunk);
       }

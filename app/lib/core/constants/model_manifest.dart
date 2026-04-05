@@ -1,7 +1,7 @@
 import 'package:seedsower_ai/core/utils/device_info.dart';
 
 /// AI model type.
-enum AiModelType { stt, slm, tts }
+enum AiModelType { stt, slm, tts, ttsVi }
 
 /// A single downloadable file within a model.
 class ModelFileEntry {
@@ -90,17 +90,33 @@ sealed class TierManifest {
   ModelInfo get slmModel;
   ModelInfo get ttsModel;
 
+  /// Vietnamese TTS model (Piper VITS). Used alongside [ttsModel] for
+  /// bilingual speech synthesis — Kokoro for English, Piper for Vietnamese.
+  ModelInfo get ttsViModel;
+
+  /// Lightweight SLM used as offline fallback when cloud API keys are
+  /// configured. Smaller than [slmModel] to minimize download size since
+  /// cloud handles the primary inference workload.
+  ModelInfo get cloudFallbackSlmModel;
+
   int get totalDownloadSizeBytes =>
       sttModel.downloadSizeBytes +
       slmModel.downloadSizeBytes +
-      ttsModel.downloadSizeBytes;
+      ttsModel.downloadSizeBytes +
+      ttsViModel.downloadSizeBytes;
 
   int get peakRamBytes;
 
   double get peakRamGb => peakRamBytes / (1024 * 1024 * 1024);
 
-  /// Models ordered by download size ascending (TTS → STT → SLM).
-  List<ModelInfo> get allModels => [ttsModel, sttModel, slmModel];
+  /// Models ordered by download size ascending (TTS VI → TTS EN → STT → SLM).
+  List<ModelInfo> get allModels => [ttsViModel, ttsModel, sttModel, slmModel];
+
+  /// Models to download: always uses [cloudFallbackSlmModel] (Qwen3-0.6B)
+  /// since cloud API keys are always configured.
+  List<ModelInfo> modelsForDownload() {
+    return [ttsViModel, ttsModel, sttModel, cloudFallbackSlmModel];
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -205,8 +221,58 @@ final class Tier1Manifest extends TierManifest {
       );
 
   @override
+  ModelInfo get ttsViModel => const ModelInfo(
+        name: 'Piper Vietnamese Medium',
+        type: AiModelType.ttsVi,
+        files: [
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 63 * 1024 * 1024, // ~63MB
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx.json',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024, // ~6KB
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2',
+          fileSizeBytes: 63 * 1024 * 1024, // ~63MB compressed
+          sha256Hash: '',
+          extractedDirName: 'vits-piper-vi_VN-vais1000-medium',
+        ),
+        requiredRamBytes: 150 * 1024 * 1024, // ~150MB
+        description: 'Piper vi_VN-vais1000-medium — Vietnamese TTS via sherpa_onnx',
+      );
+
+  @override
+  ModelInfo get cloudFallbackSlmModel => _cloudFallbackSlm;
+
+  @override
   int get peakRamBytes => 4133852774; // ~3.85GB (SLM + TTS coexist briefly)
 }
+
+/// Shared lightweight SLM for cloud-mode offline fallback across all tiers.
+/// Source: https://huggingface.co/mradermacher/Qwen3-0.6B-GGUF
+const _cloudFallbackSlm = ModelInfo(
+ name: 'Qwen3-0.6B Q4_K_M',
+ type: AiModelType.slm,
+ files: [
+ ModelFileEntry(
+ fileName: 'Qwen3-0.6B.Q4_K_M.gguf',
+ downloadUrl:
+ 'https://huggingface.co/mradermacher/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B.Q4_K_M.gguf',
+ fileSizeBytes: 507904896, // ~484MB
+ sha256Hash: '',
+ ),
+ ],
+ requiredRamBytes: 700 * 1024 * 1024, // ~700MB
+ description: 'Qwen3-0.6B Q4_K_M — Lightweight offline fallback for cloud mode',
+);
 
 // ---------------------------------------------------------------------------
 // Tier 2: 8GB+ device
@@ -308,6 +374,38 @@ final class Tier2Manifest extends TierManifest {
         requiredRamBytes: 150 * 1024 * 1024,
         description: 'Kokoro-82M FP32 — Higher quality 11 English voices',
       );
+
+  @override
+  ModelInfo get ttsViModel => const ModelInfo(
+        name: 'Piper Vietnamese Medium',
+        type: AiModelType.ttsVi,
+        files: [
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 63 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx.json',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024,
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2',
+          fileSizeBytes: 63 * 1024 * 1024,
+          sha256Hash: '',
+          extractedDirName: 'vits-piper-vi_VN-vais1000-medium',
+        ),
+        requiredRamBytes: 150 * 1024 * 1024,
+        description: 'Piper vi_VN-vais1000-medium — Vietnamese TTS via sherpa_onnx',
+      );
+
+  @override
+  ModelInfo get cloudFallbackSlmModel => _cloudFallbackSlm;
 
   @override
   int get peakRamBytes => 4348824166; // SLM+TTS coexist
@@ -414,13 +512,43 @@ final class Tier3Manifest extends TierManifest {
       );
 
   @override
+  ModelInfo get ttsViModel => const ModelInfo(
+        name: 'Piper Vietnamese Medium',
+        type: AiModelType.ttsVi,
+        files: [
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx',
+            downloadUrl: '',
+            fileSizeBytes: 63 * 1024 * 1024,
+            sha256Hash: '',
+          ),
+          ModelFileEntry(
+            fileName: 'vi_VN-vais1000-medium.onnx.json',
+            downloadUrl: '',
+            fileSizeBytes: 6 * 1024,
+            sha256Hash: '',
+          ),
+        ],
+        archive: ArchiveInfo(
+          downloadUrl:
+              'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-vi_VN-vais1000-medium.tar.bz2',
+          fileSizeBytes: 63 * 1024 * 1024,
+          sha256Hash: '',
+          extractedDirName: 'vits-piper-vi_VN-vais1000-medium',
+        ),
+        requiredRamBytes: 150 * 1024 * 1024,
+        description: 'Piper vi_VN-vais1000-medium — Vietnamese TTS via sherpa_onnx',
+      );
+
+  @override
+  ModelInfo get cloudFallbackSlmModel => _cloudFallbackSlm;
+
+  @override
   int get peakRamBytes => 1073741824; // ~1.0GB
 }
 
-/// Returns the appropriate manifest for a device tier.
-TierManifest getManifestForTier(DeviceTier tier) => switch (tier) {
-      DeviceTier.tier1Standard => const Tier1Manifest(),
-      DeviceTier.tier2Optimal => const Tier2Manifest(),
-      DeviceTier.tier3Basic => const Tier3Manifest(),
-      DeviceTier.unsupported => const Tier3Manifest(), // fallback to smallest
-    };
+/// Returns the Tier 2 manifest regardless of device tier.
+///
+/// Tier 1/3 are not tested yet — Tier 2 (8GB+ device) is used for MVP.
+/// Restore the switch statement when multi-tier support is needed.
+TierManifest getManifestForTier(DeviceTier tier) => const Tier2Manifest();

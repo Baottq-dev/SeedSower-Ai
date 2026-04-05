@@ -90,6 +90,25 @@ final class DownloadFailed extends NetworkFailure {
   final int? statusCode;
 }
 
+final class ApiRateLimited extends NetworkFailure {
+  const ApiRateLimited({this.retryAfterSeconds})
+      : super(message: 'API rate limited');
+
+  final int? retryAfterSeconds;
+}
+
+final class ApiAuthFailed extends NetworkFailure {
+  const ApiAuthFailed({required this.providerName})
+      : super(message: 'API authentication failed');
+
+  final String providerName;
+}
+
+final class AllProvidersExhausted extends NetworkFailure {
+  const AllProvidersExhausted()
+      : super(message: 'All cloud providers rate limited');
+}
+
 // -- Storage failures --
 
 sealed class StorageFailure extends Failure {
@@ -139,6 +158,11 @@ final class SlmFailed extends PipelineFailure {
 final class TtsFailed extends PipelineFailure {
   const TtsFailed({required String error})
       : super(message: 'Text-to-speech failed', details: error);
+}
+
+final class VisionFailed extends PipelineFailure {
+  const VisionFailed({required String error})
+      : super(message: 'Image analysis failed', details: error);
 }
 
 final class PipelineTimeout extends PipelineFailure {
