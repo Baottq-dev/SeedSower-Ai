@@ -54,6 +54,11 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
   late ModelDownloadService _service;
   StreamSubscription<DownloadEvent>? _subscription;
 
+  /// Returns the list of models to download (always uses cloud fallback SLM).
+  List<ModelInfo> _modelsToDownload(TierManifest manifest) {
+    return manifest.modelsForDownload();
+  }
+
   @override
   Future<OverallDownloadState> build() async {
     final persistence = await ref.watch(downloadPersistenceProvider.future);
@@ -85,6 +90,7 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
   ) async {
     if (persistence.wasDownloadSkipped()) {
       return const OverallDownloadState(
+        ttsViStatus: ModelNotStarted(),
         ttsStatus: ModelNotStarted(),
         sttStatus: ModelNotStarted(),
         slmStatus: ModelNotStarted(),
@@ -94,7 +100,7 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
 
     // Check each model's status on disk
     var current = const OverallDownloadState.initial();
-    for (final model in manifest.allModels) {
+    for (final model in _modelsToDownload(manifest)) {
       final status = await _service.getModelStatus(model);
       current = current.withStatus(model.type, status);
     }
@@ -132,7 +138,8 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
     state = AsyncData(
       state.requireValue.copyWith(phase: DownloadPhase.checkingStorage),
     );
-    final storageResult = await storage.checkSufficientStorage(manifest);
+    final storageResult =
+        await storage.checkSufficientStorage(_modelsToDownload(manifest));
     if (storageResult case Err(:final failure)) {
       state = AsyncData(
         state.requireValue.copyWith(
@@ -151,7 +158,7 @@ class ModelDownloadNotifier extends AsyncNotifier<OverallDownloadState> {
       state.requireValue.copyWith(phase: DownloadPhase.downloading),
     );
 
-    final stream = _service.downloadAll(manifest.allModels);
+    final stream = _service.downloadAll(_modelsToDownload(manifest));
     _subscription = stream.listen(
       _onDownloadEvent,
       onError: (Object error) {

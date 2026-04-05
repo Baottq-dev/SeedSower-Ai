@@ -159,6 +159,7 @@ class _ModelInfoTile extends StatelessWidget {
       AiModelType.stt => Icons.mic,
       AiModelType.slm => Icons.psychology,
       AiModelType.tts => Icons.volume_up,
+      AiModelType.ttsVi => Icons.translate,
     };
 
     return ListTile(

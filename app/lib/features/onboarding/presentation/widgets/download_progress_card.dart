@@ -25,12 +25,14 @@ class DownloadProgressCard extends StatelessWidget {
       AiModelType.stt => Icons.mic,
       AiModelType.slm => Icons.psychology,
       AiModelType.tts => Icons.volume_up,
+      AiModelType.ttsVi => Icons.translate,
     };
 
     final subtitle = switch (modelType) {
       AiModelType.stt => l10n.sttModelLabel,
       AiModelType.slm => l10n.slmModelLabel,
       AiModelType.tts => l10n.ttsModelLabel,
+      AiModelType.ttsVi => l10n.ttsViModelLabel,
     };
 
     return Card(

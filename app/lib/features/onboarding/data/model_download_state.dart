@@ -148,9 +148,10 @@ final class DownloadError extends DownloadEvent {
 // Aggregate state (visible to UI via provider)
 // ---------------------------------------------------------------------------
 
-/// Overall download state for all three models.
+/// Overall download state for all four models.
 class OverallDownloadState {
   const OverallDownloadState({
+    required this.ttsViStatus,
     required this.ttsStatus,
     required this.sttStatus,
     required this.slmStatus,
@@ -160,12 +161,14 @@ class OverallDownloadState {
 
   /// Initial state: nothing started.
   const OverallDownloadState.initial()
-      : ttsStatus = const ModelNotStarted(),
+      : ttsViStatus = const ModelNotStarted(),
+        ttsStatus = const ModelNotStarted(),
         sttStatus = const ModelNotStarted(),
         slmStatus = const ModelNotStarted(),
         phase = DownloadPhase.notStarted,
         errorFailure = null;
 
+  final ModelDownloadStatus ttsViStatus;
   final ModelDownloadStatus ttsStatus;
   final ModelDownloadStatus sttStatus;
   final ModelDownloadStatus slmStatus;
@@ -177,8 +180,9 @@ class OverallDownloadState {
   /// "Not enough storage") instead of a generic error.
   final Failure? errorFailure;
 
-  /// True when all three models are downloaded and verified.
+  /// True when all four models are downloaded and verified.
   bool get isComplete =>
+      ttsViStatus is ModelComplete &&
       ttsStatus is ModelComplete &&
       sttStatus is ModelComplete &&
       slmStatus is ModelComplete;
@@ -187,6 +191,7 @@ class OverallDownloadState {
   ///
   /// Pass [clearError: true] to reset [errorFailure] to null.
   OverallDownloadState copyWith({
+    ModelDownloadStatus? ttsViStatus,
     ModelDownloadStatus? ttsStatus,
     ModelDownloadStatus? sttStatus,
     ModelDownloadStatus? slmStatus,
@@ -195,6 +200,7 @@ class OverallDownloadState {
     bool clearError = false,
   }) {
     return OverallDownloadState(
+      ttsViStatus: ttsViStatus ?? this.ttsViStatus,
       ttsStatus: ttsStatus ?? this.ttsStatus,
       sttStatus: sttStatus ?? this.sttStatus,
       slmStatus: slmStatus ?? this.slmStatus,
@@ -206,6 +212,7 @@ class OverallDownloadState {
 
   /// Get the status for a specific model type.
   ModelDownloadStatus statusFor(AiModelType type) => switch (type) {
+        AiModelType.ttsVi => ttsViStatus,
         AiModelType.tts => ttsStatus,
         AiModelType.stt => sttStatus,
         AiModelType.slm => slmStatus,
@@ -217,6 +224,7 @@ class OverallDownloadState {
     ModelDownloadStatus status,
   ) =>
       switch (type) {
+        AiModelType.ttsVi => copyWith(ttsViStatus: status),
         AiModelType.tts => copyWith(ttsStatus: status),
         AiModelType.stt => copyWith(sttStatus: status),
         AiModelType.slm => copyWith(slmStatus: status),

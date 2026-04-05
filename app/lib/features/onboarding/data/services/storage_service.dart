@@ -31,15 +31,18 @@ class StorageService {
     }
   }
 
-  /// Checks if the device has enough storage for all models in [manifest].
+  /// Checks if the device has enough storage for a list of [models].
   ///
   /// Applies [AppConstants.storageBufferMultiplier] (1.1x) safety buffer.
   /// Returns [Err] with [InsufficientStorage] if not enough space.
-  Future<Result<void>> checkSufficientStorage(TierManifest manifest) async {
+  ///
+  /// Use [TierManifest.modelsForDownload] to get the correct model list
+  /// (which accounts for cloud fallback SLM when API keys are configured).
+  Future<Result<void>> checkSufficientStorage(List<ModelInfo> models) async {
     final available = await getAvailableStorageBytes();
+    final totalBytes = models.fold<int>(0, (sum, m) => sum + m.downloadSizeBytes);
     final required =
-        (manifest.totalDownloadSizeBytes * AppConstants.storageBufferMultiplier)
-            .ceil();
+        (totalBytes * AppConstants.storageBufferMultiplier).ceil();
 
     if (available < required) {
       return Err(InsufficientStorage(
@@ -72,6 +75,7 @@ class StorageService {
       AiModelType.stt => 'stt',
       AiModelType.slm => 'slm',
       AiModelType.tts => 'tts',
+      AiModelType.ttsVi => 'tts_vi',
     };
     return '$base/$subdir';
   }

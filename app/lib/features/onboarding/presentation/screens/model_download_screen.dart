@@ -57,6 +57,9 @@ class _DownloadBody extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final models = manifest.modelsForDownload();
+    final totalDownloadBytes =
+        models.fold(0, (sum, m) => sum + m.downloadSizeBytes);
 
     // Auto-navigate when already complete or skipped (e.g. on relaunch).
     if (state.phase == DownloadPhase.complete ||
@@ -65,6 +68,9 @@ class _DownloadBody extends ConsumerWidget {
         if (context.mounted) context.go(AppRoutes.home);
       });
     }
+
+    // Find the SLM model to show (may be fallback)
+    final slmModel = models.firstWhere((m) => m.type == AiModelType.slm);
 
     return Column(
       children: [
@@ -81,7 +87,7 @@ class _DownloadBody extends ConsumerWidget {
               // Storage info
               Text(
                 l10n.storageRequired(
-                  '${(manifest.totalDownloadSizeBytes / (1024 * 1024)).toStringAsFixed(0)} MB',
+                  '${(totalDownloadBytes / (1024 * 1024)).toStringAsFixed(0)} MB',
                 ),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: FontWeight.w600,
@@ -90,6 +96,11 @@ class _DownloadBody extends ConsumerWidget {
               const SizedBox(height: 16),
 
               // Progress cards for each model
+              DownloadProgressCard(
+                modelType: AiModelType.ttsVi,
+                modelName: manifest.ttsViModel.name,
+                status: state.ttsViStatus,
+              ),
               DownloadProgressCard(
                 modelType: AiModelType.tts,
                 modelName: manifest.ttsModel.name,
@@ -102,7 +113,7 @@ class _DownloadBody extends ConsumerWidget {
               ),
               DownloadProgressCard(
                 modelType: AiModelType.slm,
-                modelName: manifest.slmModel.name,
+                modelName: slmModel.name,
                 status: state.slmStatus,
               ),
 

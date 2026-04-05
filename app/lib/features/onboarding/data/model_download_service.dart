@@ -392,29 +392,36 @@ class ModelDownloadService {
 
   /// Check if all files for a model are present and complete.
   Future<bool> _isModelComplete(ModelInfo model) async {
-    if (model.isArchive) {
-      // Archive models are complete when the extracted directory exists.
-      final archive = model.archive!;
-      if (_persistence.isComplete(archive.extractedDirName)) return true;
-      final dir = await _storageService.getModelDirectory(model.type);
-      return Directory(p.join(dir, archive.extractedDirName)).existsSync();
-    }
+ if (model.isArchive) {
+ // Archive models are complete when the extracted directory exists.
+ final archive = model.archive!;
+ final dir = await _storageService.getModelDirectory(model.type);
+ final extractedDir = Directory(p.join(dir, archive.extractedDirName));
+ if (extractedDir.existsSync()) return true;
+ // Fall back to persistence flag (handles freshly-extracted state).
+ return _persistence.isComplete(archive.extractedDirName);
+ }
 
-    for (final file in model.files) {
-      final persistKey = file.fileName;
-      if (!_persistence.isComplete(persistKey)) {
-        // Also check actual file on disk
-        final path =
-            await _storageService.getModelFilePath(model.type, file.fileName);
-        if (!await _storageService.isFileComplete(path, file.fileSizeBytes)) {
-          return false;
-        }
-      }
-    }
-    return true;
-  }
-
-  /// Mark all files in a model as complete in persistence.
+ // Always check disk first — persistence may contain stale state from a
+ // previous install or a model with an empty downloadUrl (e.g. cloud fallback
+ // SLM that has no public URL yet). If the file exists with the correct
+ // size, the model is complete regardless of the persistence flag.
+ for (final file in model.files) {
+ final path =
+ await _storageService.getModelFilePath(model.type, file.fileName);
+ if (await _storageService.isFileComplete(path, file.fileSizeBytes)) {
+ // File on disk is valid — mark complete in persistence for next time.
+ await _persistence.setComplete(file.fileName, complete: true);
+ continue;
+ }
+ // File missing or wrong size — only acceptable if persistence already
+ // confirmed it was downloaded (e.g. in-progress check during download).
+ if (!_persistence.isComplete(file.fileName)) {
+ return false;
+ }
+ }
+ return true;
+ } /// Mark all files in a model as complete in persistence.
   Future<void> _markModelComplete(ModelInfo model) async {
     if (model.isArchive) {
       await _persistence.setComplete(
